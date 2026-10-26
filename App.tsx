@@ -19,6 +19,7 @@ import { FluentEmoji, TextWithFluentEmojis } from './utils/fluentEmoji';
 export type ThemeColor = 'pink' | 'sky' | 'dark';
 
 // Region Keywords Constants
+const TPE_KEYWORDS = ['台北', '萬華'];
 const NTP_KEYWORDS = ['新北', '板橋', '三重', '中和', '永和', '新莊', '土城', '蘆洲', '汐止', '樹林', '鶯歌', '三峽', '淡水', '林口', '泰山', '五股', '八里', '深坑', '新店'];
 const TY_KEYWORDS = ['桃園', '中壢', '平鎮', '八德', '楊梅', '蘆竹', '南崁', '大園', '龜山', '龍潭', '觀音', '新屋', '青埔', '大溪', '內壢', 'A7', 'A8', 'A9', 'A10', 'A17', 'A18', 'A19', 'A20'];
 const KLU_KEYWORDS = ['基隆', '七堵', '八堵', '暖暖', '安樂', '信義', '仁愛', '中正', '中山'];
@@ -117,6 +118,7 @@ const App: React.FC = () => {
   // 🏗️ Grouped Regions Logic
   const groupedRegions = useMemo(() => {
     const groups: Record<string, string[]> = {
+      '台北市': [],
       '新北市': [],
       '桃園市': [],
       '新竹縣市': [],
@@ -129,7 +131,10 @@ const App: React.FC = () => {
 
     allRegions.forEach(region => {
       let isMatched = false;
-      if (NTP_KEYWORDS.some(k => region.includes(k))) {
+      if (TPE_KEYWORDS.some(k => region.includes(k))) {
+        groups['台北市'].push(region);
+        isMatched = true;
+      } else if (NTP_KEYWORDS.some(k => region.includes(k))) {
         groups['新北市'].push(region);
         isMatched = true;
       } else if (TY_KEYWORDS.some(k => region.includes(k))) {
@@ -346,7 +351,8 @@ const App: React.FC = () => {
   const getWelcomeRegions = () => {
      if (!welcomeCityKey) return [];
      let mapKey = '';
-     if (welcomeCityKey === 'NTP') mapKey = '新北市';
+     if (welcomeCityKey === 'TPE') mapKey = '台北市';
+     else if (welcomeCityKey === 'NTP') mapKey = '新北市';
      else if (welcomeCityKey === 'TY') mapKey = '桃園市';
      else if (welcomeCityKey === 'HC') mapKey = '新竹縣市';
      else if (welcomeCityKey === 'KLU') mapKey = '基隆市';
@@ -430,12 +436,13 @@ const App: React.FC = () => {
     handleProjectSelect(id);
   };
 
+  const tpeCount = useMemo(() => allProjects.filter(p => TPE_KEYWORDS.some(k => p.region.includes(k))).length, [allProjects]);
   const ntpCount = useMemo(() => allProjects.filter(p => NTP_KEYWORDS.some(k => p.region.includes(k))).length, [allProjects]);
   const tyCount = useMemo(() => allProjects.filter(p => TY_KEYWORDS.some(k => p.region.includes(k))).length, [allProjects]);
   const hcCount = useMemo(() => allProjects.filter(p => HC_KEYWORDS.some(k => p.region.includes(k))).length, [allProjects]);
   const kluCount = useMemo(() => allProjects.filter(p => KLU_KEYWORDS.some(k => p.region.includes(k))).length, [allProjects]);
   const ilaCount = useMemo(() => allProjects.filter(p => ILA_KEYWORDS.some(k => p.region.includes(k))).length, [allProjects]);
-  const otherCount = useMemo(() => allProjects.length - ntpCount - tyCount - hcCount - kluCount - ilaCount, [allProjects, ntpCount, tyCount, hcCount, kluCount, ilaCount]);
+  const otherCount = useMemo(() => allProjects.length - tpeCount - ntpCount - tyCount - hcCount - kluCount - ilaCount, [allProjects, tpeCount, ntpCount, tyCount, hcCount, kluCount, ilaCount]);
 
   const mainContainerClass = theme === 'pink' ? 'bg-[#FFEFF6]' : theme === 'sky' ? 'bg-[#F0F9FF]' : 'bg-night-900';
   const sidebarClass = theme === 'pink' ? 'bg-[#FFEFF6] border-pink-100' : theme === 'sky' ? 'bg-[#F0F9FF] border-sky-100' : 'bg-night-900 border-white/10';
@@ -444,7 +451,7 @@ const App: React.FC = () => {
   const hasAdvancedFilters = !!filters.publicRatioMax || !!filters.totalUnitsMin || !!filters.totalUnitsMax || !!filters.baseAreaMin || !!filters.baseAreaMax || !!filters.managementFeeMax || !!filters.floorHeightMin;
 
   const sidebarTabs = useMemo(() => {
-    const tabs = ['新北市', '桃園市'];
+    const tabs = ['台北市', '新北市', '桃園市'];
     if (hcCount > 0) tabs.push('新竹縣市');
     if (kluCount > 0) tabs.push('基隆市');
     tabs.push('宜蘭縣');
@@ -481,6 +488,14 @@ const App: React.FC = () => {
                  <TextWithFluentEmojis text="請先選擇您想探索的縣市 🐰" />
                </p>
                <div className="grid grid-cols-2 gap-3 w-full">
+                   <button onClick={() => handleWelcomeSelectCity('TPE')} className={`${theme === 'dark' ? 'bg-night-800 border-night-700 hover:bg-night-700' : 'bg-white hover:bg-rose-50 border-rose-100'} border-[3px] p-3 py-4 rounded-2xl flex flex-col items-center justify-center gap-2.5 shadow-sm transition-all hover:scale-105 active:scale-95 group`}>
+                      <div className="flex items-center gap-2">
+                         <div className={`${theme === 'dark' ? 'bg-night-600 text-white' : 'bg-rose-100 text-rose-500 group-hover:bg-rose-500 group-hover:text-white'} w-8 h-8 flex items-center justify-center rounded-full font-bold text-sm transition-colors`}>T</div>
+                         <span className={`font-bold text-[15px] ${theme === 'dark' ? 'text-night-200' : 'text-[#5A463D]'}`}>台北市</span>
+                      </div>
+                      <span className={`${theme === 'dark' ? 'bg-night-700 text-night-300' : 'bg-stone-100 text-stone-500'} px-3 py-1 rounded-full text-[10px] tracking-widest font-bold`}>{tpeCount} 案</span>
+                   </button>
+
                   <button onClick={() => handleWelcomeSelectCity('NTP')} className={`${theme === 'dark' ? 'bg-night-800 border-night-700 hover:bg-night-700' : 'bg-white hover:bg-pink-50 border-pink-100'} border-[3px] p-3 py-4 rounded-2xl flex flex-col items-center justify-center gap-2.5 shadow-sm transition-all hover:scale-105 active:scale-95 group`}>
                      <div className="flex items-center gap-2">
                         <div className={`${theme === 'dark' ? 'bg-night-600 text-white' : 'bg-pink-100 text-pink-500 group-hover:bg-pink-500 group-hover:text-white'} w-8 h-8 flex items-center justify-center rounded-full font-bold text-sm transition-colors`}>N</div>
