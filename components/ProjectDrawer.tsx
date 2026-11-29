@@ -1,3 +1,4 @@
+import { splitAppealTags } from '../utils/appealTags';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { EstateProject, RabbitVerdict } from '../types';
@@ -89,7 +90,7 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
 
   const renderSellingPointTags = (text: string) => {
     // 修正：支援 "1. " 或 "1) " 以及換行符號切割
-    const items = text.split(/(?:\d+[\.\)]\s*|[、；\n]+)/).map(s => s.trim()).filter(s => s.length > 0);
+    const items = splitAppealTags(text);
     return (
       <div className="flex flex-wrap gap-2 mt-2">
         {items.map((item, i) => (

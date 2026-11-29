@@ -48,7 +48,7 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
     const center = L.latLngBounds(group.map(p => L.latLng(p.lat, p.lng))).getCenter();
     const icon = L.divIcon({
       className: 'rabbit-project-cluster', iconSize: [48, 48], iconAnchor: [24, 24],
-      html: `<div style="width:48px;height:48px;border:3px solid white;border-radius:50%;background:#ec4899;color:white;display:flex;align-items:center;justify-content:center;font:bold 16px sans-serif;box-shadow:0 2px 5px #0003">${group.length}</div>`,
+      html: `<div style="width:48px;height:48px;border:3px solid white;border-radius:50%;background:#ec4899;color:white;display:flex;align-items:center;justify-content:center;font-family:'jf-openhuninn',sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 5px #0003">${group.length}</div>`,
     });
     return <SmoothMarker key={key} position={center} icon={icon} eventHandlers={{ click: () => {
       map.fitBounds(L.latLngBounds(group.map(p => L.latLng(p.lat, p.lng))), { padding: [60, 60], maxZoom: 16, animate: true });
