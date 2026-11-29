@@ -1,6 +1,7 @@
 
 import React, { useEffect } from 'react';
 import MapDiagnostics, { recordMapDiagnostic } from './MapDiagnostics';
+import ProjectMarkers from './ProjectMarkers';
 import StableWheelZoom from './StableWheelZoom';
 import { SmoothMarker as Marker } from './SmoothMarker';
 import { MapContainer, TileLayer, useMap, Tooltip } from 'react-leaflet';
@@ -174,7 +175,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
             </Tooltip>
           </Marker>
         ))}
-        {projects.map((project) => {
+        <ProjectMarkers projects={projects} selectedId={selectedId}>{(project) => {
           const isSelected = selectedId === project.id;
           return (
             <Marker 
@@ -201,7 +202,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
               </Tooltip>
             </Marker>
           );
-        })}
+        }}</ProjectMarkers>
       </MapContainer>
       
       {/* Dark Mode Overlay Tint - REMOVED for clarity based on user feedback */}

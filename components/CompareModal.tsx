@@ -418,12 +418,12 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
                 }
 
                 .rabbit-review-banner p:first-of-type {
-                  font-size: 18px !important;
+                  font-size: 22px !important;
                   line-height: 1.35 !important;
                 }
 
                 .rabbit-review-banner p:last-of-type {
-                  font-size: 14px !important;
+                  font-size: 18px !important;
                   line-height: 1.45 !important;
                 }
 
@@ -514,8 +514,8 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
               <div className="rabbit-review-banner mx-auto mt-4 flex max-w-2xl items-center justify-center gap-3 rounded-xl border border-pink-100 bg-pink-50/70 px-4 py-2.5 text-center shadow-sm">
                 <img src={RABBIT_REVIEW_IMAGE} alt="粉粉兔與冰冰共同檢視" className="h-14 w-20 shrink-0 object-contain" />
                 <div className="text-center">
-                  <p className="text-[11px] font-black text-stone-700">粉粉兔與冰冰的看房提醒</p>
-                  <p className={`text-[10px] ${textMuted} font-bold leading-relaxed`}>
+                  <p className="text-base md:text-xl font-black text-stone-700">粉粉兔與冰冰的看房提醒</p>
+                  <p className={`text-sm md:text-lg ${textMuted} font-bold leading-relaxed`}>
                     分數不代表絕對，分數低但價格也較低=合理
                   </p>
                 </div>

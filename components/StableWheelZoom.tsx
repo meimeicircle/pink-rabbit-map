@@ -36,7 +36,7 @@ export default function StableWheelZoom() {
         movingMap._stop();
         gestureFrames = 0;
         gestureActive = true;
-        recordMapDiagnostic('continuous-wheel-start', { zoom: map.getZoom(), version: 7 });
+        recordMapDiagnostic('continuous-wheel-start', { zoom: map.getZoom(), version: 8 });
         movingMap._moveStart(true, false);
       },
       render: zoom => {
@@ -51,7 +51,7 @@ export default function StableWheelZoom() {
         // Commit tile selection once, without emitting viewprereset.
         map.fire('zoom');
         movingMap._moveEnd(true);
-        recordMapDiagnostic('continuous-wheel-end', { zoom: map.getZoom(), frames: gestureFrames, version: 7 });
+        recordMapDiagnostic('continuous-wheel-end', { zoom: map.getZoom(), frames: gestureFrames, version: 8 });
       },
     });
     const reset = () => controller.stop();
@@ -79,7 +79,7 @@ export default function StableWheelZoom() {
     window.addEventListener('blur', reset);
     const visibility = () => { if (document.hidden) reset(); };
     document.addEventListener('visibilitychange', visibility);
-    recordMapDiagnostic('wheel-filter-enabled', { version: 7, pixelsPerLevel: 240, smoothingMs: 85, maxFrameStepMs: 32, leafletVersion: L.version });
+    recordMapDiagnostic('wheel-filter-enabled', { version: 8, pixelsPerLevel: 240, smoothingMs: 85, maxFrameStepMs: 32, leafletVersion: L.version });
     return () => {
       controller.dispose();
       container.removeEventListener('wheel', onWheel);
