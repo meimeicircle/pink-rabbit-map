@@ -24,16 +24,21 @@ export default function MapDiagnostics() {
         ctrlKey: event.ctrlKey, trusted: event.isTrusted, zoom: map.getZoom(),
       });
     };
-    const zoom = (event: { type: string }) => recordMapDiagnostic(event.type, {
+    let moving = false;
+    const zoom = (event: { type: string }) => {
+      if (event.type === "movestart") moving = true;
+      if (event.type === "moveend") moving = false;
+      recordMapDiagnostic(event.type, {
       zoom: map.getZoom(), sinceWheelMs: lastWheel === null ? null : Math.round(performance.now() - lastWheel),
     });
+    };
     const input = (event: Event) => recordMapDiagnostic(event.type,
       event instanceof KeyboardEvent ? { key: event.key } : {});
     container.addEventListener('wheel', wheel, { passive: true, capture: true });
     for (const type of ['pointerdown', 'pointerup', 'dblclick', 'keydown']) container.addEventListener(type, input, true);
     map.on('zoomstart zoom zoomend movestart moveend viewreset viewprereset', zoom);
     recordMapDiagnostic('diagnostics-attached', { zoom: map.getZoom(), minZoom: map.getMinZoom(), maxZoom: map.getMaxZoom() });
-    const timer = window.setInterval(() => refresh(n => n + 1), 300);
+    const timer = window.setInterval(() => { if (!moving) refresh(n => n + 1); }, 300);
     return () => {
       clearInterval(timer);
       container.removeEventListener('wheel', wheel, true);
@@ -44,7 +49,7 @@ export default function MapDiagnostics() {
   }, [map]);
   const download = () => {
     recordMapDiagnostic('export');
-    const data = { version: 5, exportedAt: new Date().toISOString(), userAgent: navigator.userAgent,
+    const data = { version: 6, exportedAt: new Date().toISOString(), userAgent: navigator.userAgent,
       viewport: [innerWidth, innerHeight], devicePixelRatio, dropped, entries };
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
@@ -56,7 +61,7 @@ export default function MapDiagnostics() {
     style={{ position: 'fixed', top: 85, right: 18, zIndex: 6000, width: open ? 340 : 'auto', maxWidth: '90vw', background: '#fff7fb', color: '#3f2535', padding: 12, border: '2px solid #ec4899', borderRadius: 12, fontSize: 12, boxShadow: '0 4px 18px #0003' }}>
     <button style={button} onClick={() => setOpen(!open)}>{open ? '收合診斷面板' : '展開診斷面板'}</button>
     {open && <>
-      <p style={{ margin: '8px 0' }}>診斷版 v5・連續縮放｜縮放 {map.getZoom().toFixed(2)}｜紀錄 {entries.length} 筆</p>
+      <p style={{ margin: '8px 0' }}>診斷版 v6・連續縮放｜縮放 {map.getZoom().toFixed(2)}｜紀錄 {entries.length} 筆</p>
       <p>先清空 → 滑鼠移到地圖滾一格 → 放手等 5 秒 → 若異常按「標記異常」→ 匯出。</p>
       <p style={{ margin: '6px 0' }}>僅記錄於本頁記憶體；不自動上傳。重新整理會清空。</p>
       <div style={{ display: 'flex', gap: 6, margin: '8px 0' }}>

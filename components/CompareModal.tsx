@@ -6,7 +6,7 @@ import html2canvas from 'html2canvas';
 import { ThemeColor } from '../App';
 import { FluentEmoji, TextWithFluentEmojis } from '../utils/fluentEmoji';
 
-const RABBIT_TITLE_IMAGE = '/assets/pk/pk-title.png';
+const RABBIT_TITLE_IMAGE = '/assets/pk/pk-title-banner.png';
 const RABBIT_REVIEW_IMAGE = '/assets/pk/rabbit-review.png';
 const RABBIT_WATERMARK_IMAGE = '/assets/pk/rabbit-laptop.png';
 const BING_WATERMARK_IMAGE = '/assets/pk/bing-map-stamp.png';
@@ -468,8 +468,9 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
             <div className="rabbit-pk-header w-full overflow-hidden border-b border-transparent bg-transparent">
               <img
                 src={RABBIT_TITLE_IMAGE}
-                alt="@threads_看房粉粉兔 粉粉兔殘酷擂台"
-                className="block h-auto w-full object-contain"
+                alt="粉粉兔PK｜@threads_看房粉粉兔"
+                className="block h-auto w-full mx-auto"
+                style={{ maxWidth: 480 }}
               />
             </div>
             <div className="capture-table-shell overflow-x-auto rabbit-scroll">

@@ -33,8 +33,8 @@ export function createContinuousWheelZoom(driver: Driver) {
     if (!active || disposed) return;
     const from = driver.getZoom();
     const idle = now - lastInput;
-    const factor = 1 - Math.exp(-Math.max(0, now - lastFrame) / 45);
-    const next = idle >= 180 || Math.abs(target - from) < 0.0005 ? target : from + (target - from) * factor;
+    const factor = 1 - Math.exp(-Math.min(32, Math.max(0, now - lastFrame)) / 85);
+    const next = Math.abs(target - from) < 0.002 ? target : from + (target - from) * factor;
     lastFrame = now;
     if (next !== from) driver.render(next);
     if (idle >= 100 && next === target) { stop(); return; }
