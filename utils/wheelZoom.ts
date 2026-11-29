@@ -1,57 +1,65 @@
-// Keep fractional zoom, but do not promote sub-pixel wheel noise to a zoom step.
 export function wheelZoomDelta(deltaY: number, deltaMode: number): number {
   const pixels = deltaY * (deltaMode === 1 ? 20 : deltaMode === 2 ? 60 : 1);
   if (!Number.isFinite(pixels) || Math.abs(pixels) < 1) return 0;
   return Math.max(-0.5, Math.min(0.5, -pixels / 240));
 }
 
-type Clock = { now: () => number; later: (fn: () => void, delay: number) => number; cancel: (id: number) => void };
-// At most one native map animation at a time; no frame-by-frame setView calls.
-export function createWheelZoomQueue(clock: Clock, apply: (delta: number) => boolean) {
-  let pending = 0;
-  let direction = 0;
-  let lastInput = -Infinity;
-  let animating = false;
-  let timer: number | null = null;
+type Driver = {
+  now: () => number;
+  requestFrame: (fn: (now: number) => void) => number;
+  cancelFrame: (id: number) => void;
+  getZoom: () => number;
+  minZoom: () => number;
+  maxZoom: () => number;
+  start: () => void;
+  render: (zoom: number) => void;
+  end: () => void;
+};
+// One retargetable gesture, not a queue of independent CSS animations.
+export function createContinuousWheelZoom(driver: Driver) {
+  let active = false;
   let disposed = false;
-  const reset = () => {
-    pending = 0;
-    direction = 0;
-    lastInput = -Infinity;
-    if (timer !== null) clock.cancel(timer);
-    timer = null;
+  let frame: number | null = null;
+  let target = driver.getZoom();
+  let lastInput = 0;
+  let lastFrame = 0;
+  const stop = () => {
+    if (frame !== null) driver.cancelFrame(frame);
+    frame = null;
+    if (active) { active = false; driver.end(); }
   };
-  const schedule = (delay = 80) => {
-    if (!disposed && !animating && timer === null && Math.abs(pending) >= 0.025) {
-      timer = clock.later(flush, delay);
-    }
-  };
-  const flush = () => {
-    timer = null;
-    if (disposed || animating) return;
-    if (clock.now() - lastInput > 250) { reset(); return; }
-    if (Math.abs(pending) < 0.025) return;
-    const delta = pending;
-    pending = 0;
-    animating = true;
-    if (!apply(delta)) animating = false;
+  const tick = (now: number) => {
+    frame = null;
+    if (!active || disposed) return;
+    const from = driver.getZoom();
+    const idle = now - lastInput;
+    const factor = 1 - Math.exp(-Math.max(0, now - lastFrame) / 45);
+    const next = idle >= 180 || Math.abs(target - from) < 0.0005 ? target : from + (target - from) * factor;
+    lastFrame = now;
+    if (next !== from) driver.render(next);
+    if (idle >= 100 && next === target) { stop(); return; }
+    frame = driver.requestFrame(tick);
   };
   return {
     push(delta: number) {
       if (disposed || !Number.isFinite(delta) || delta === 0) return;
-      const now = clock.now();
-      if (now - lastInput > 250 || Math.sign(delta) !== direction) pending = 0;
-      direction = Math.sign(delta);
+      const now = driver.now();
+      const from = driver.getZoom();
+      if (!active) target = from;
+      if (Math.sign(target - from) !== Math.sign(delta)) target = from;
+      target = Math.min(driver.maxZoom(), Math.max(driver.minZoom(), target + delta));
+      // Bound lag even if input arrives faster than drawing.
+      target = Math.min(from + 0.75, Math.max(from - 0.75, target));
+      if (!active && Math.abs(target - from) < 0.00001) return;
       lastInput = now;
-      pending = Math.max(-0.5, Math.min(0.5, pending + delta));
-      schedule();
+      if (!active) {
+        active = true;
+        lastFrame = now;
+        driver.start();
+        frame = driver.requestFrame(tick);
+      }
     },
-    setAnimating(value: boolean) {
-      if (disposed) return;
-      animating = value;
-      if (!value) schedule(0);
-    },
-    reset,
-    dispose() { disposed = true; reset(); },
+    stop,
+    dispose() { stop(); disposed = true; },
   };
 }
