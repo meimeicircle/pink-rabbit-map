@@ -1,6 +1,7 @@
 
 import React, { useEffect } from 'react';
 import MapDiagnostics, { recordMapDiagnostic } from './MapDiagnostics';
+import StableWheelZoom from './StableWheelZoom';
 import { MapContainer, TileLayer, Marker, useMap, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
 import { EstateProject } from '../types';
@@ -144,7 +145,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
 
   return (
     <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} z-0 relative`}>
-      <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={false}>
+      <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={false} scrollWheelZoom={false}>
         <TileLayer 
           key={themeColor} /* FORCE RE-RENDER ON THEME CHANGE */
           /* Removed 'rabbit-map-tiles-dark' class to prevent black inverted map */
@@ -152,7 +153,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
           url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_31t5_1_da9a51a59d4f4ea9f8ab44a8"
           maxZoom={19}
         />
-        <MapDiagnostics /><MapResizer layoutTrigger={mobileView} />
+        <MapDiagnostics /><StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
         <AutoFitBounds projects={projects} />
         <MapController selectedProject={selectedProject} mobileView={mobileView} />
         {showMRT && MRT_STATIONS.map((station, idx) => (
