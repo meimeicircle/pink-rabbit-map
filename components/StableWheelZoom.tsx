@@ -24,6 +24,7 @@ export default function StableWheelZoom() {
     let anchor = map.getSize().divideBy(2);
     let anchorLatLng = map.containerPointToLatLng(anchor);
     let gestureFrames = 0;
+    let gestureActive = false;
     const controller = createContinuousWheelZoom({
       now: () => performance.now(),
       requestFrame: fn => requestAnimationFrame(fn),
@@ -34,7 +35,8 @@ export default function StableWheelZoom() {
       start: () => {
         movingMap._stop();
         gestureFrames = 0;
-        recordMapDiagnostic('continuous-wheel-start', { zoom: map.getZoom(), version: 6 });
+        gestureActive = true;
+        recordMapDiagnostic('continuous-wheel-start', { zoom: map.getZoom(), version: 7 });
         movingMap._moveStart(true, false);
       },
       render: zoom => {
@@ -45,10 +47,11 @@ export default function StableWheelZoom() {
         gestureFrames++;
       },
       end: () => {
+        gestureActive = false;
         // Commit tile selection once, without emitting viewprereset.
         map.fire('zoom');
         movingMap._moveEnd(true);
-        recordMapDiagnostic('continuous-wheel-end', { zoom: map.getZoom(), frames: gestureFrames, version: 6 });
+        recordMapDiagnostic('continuous-wheel-end', { zoom: map.getZoom(), frames: gestureFrames, version: 7 });
       },
     });
     const reset = () => controller.stop();
@@ -61,8 +64,12 @@ export default function StableWheelZoom() {
       if (!delta) return;
       // Complete any existing native double-click zoom before taking control.
       if (movingMap._animatingZoom) movingMap._onZoomTransitionEnd();
-      anchor = map.mouseEventToContainerPoint(event);
-      anchorLatLng = map.containerPointToLatLng(anchor);
+      // Keep the geographic anchor fixed for the whole gesture. Re-reading it
+      // through Leaflet's rounded pixel origin on every wheel event drifts.
+      if (!gestureActive) {
+        anchor = map.mouseEventToContainerPoint(event);
+        anchorLatLng = map.unproject(map.project(map.getCenter()).add(anchor).subtract(map.getSize().divideBy(2)));
+      }
       controller.push(delta);
     };
     container.addEventListener('wheel', onWheel, { passive: false });
@@ -72,7 +79,7 @@ export default function StableWheelZoom() {
     window.addEventListener('blur', reset);
     const visibility = () => { if (document.hidden) reset(); };
     document.addEventListener('visibilitychange', visibility);
-    recordMapDiagnostic('wheel-filter-enabled', { version: 6, pixelsPerLevel: 240, smoothingMs: 85, maxFrameStepMs: 32, leafletVersion: L.version });
+    recordMapDiagnostic('wheel-filter-enabled', { version: 7, pixelsPerLevel: 240, smoothingMs: 85, maxFrameStepMs: 32, leafletVersion: L.version });
     return () => {
       controller.dispose();
       container.removeEventListener('wheel', onWheel);

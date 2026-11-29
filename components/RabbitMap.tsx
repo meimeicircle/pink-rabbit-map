@@ -2,7 +2,8 @@
 import React, { useEffect } from 'react';
 import MapDiagnostics, { recordMapDiagnostic } from './MapDiagnostics';
 import StableWheelZoom from './StableWheelZoom';
-import { MapContainer, TileLayer, Marker, useMap, Tooltip } from 'react-leaflet';
+import { SmoothMarker as Marker } from './SmoothMarker';
+import { MapContainer, TileLayer, useMap, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
 import { EstateProject } from '../types';
 import { getVerdictStyle, RABBIT_AVATAR_URL, SUNGLASSES_URL, MRT_STATIONS } from '../constants';

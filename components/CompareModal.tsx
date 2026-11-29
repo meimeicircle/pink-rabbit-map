@@ -469,8 +469,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
               <img
                 src={RABBIT_TITLE_IMAGE}
                 alt="粉粉兔PK｜@threads_看房粉粉兔"
-                className="block h-auto w-full mx-auto"
-                style={{ maxWidth: 480 }}
+                className="block h-auto w-full mx-auto" style={{ marginTop: '-5%', marginBottom: '-5%' }}
               />
             </div>
             <div className="capture-table-shell overflow-x-auto rabbit-scroll">
