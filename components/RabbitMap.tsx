@@ -145,7 +145,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
 
   return (
     <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} z-0 relative`}>
-      <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={false} scrollWheelZoom={false}>
+      <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={false} scrollWheelZoom={false} zoomSnap={0} zoomDelta={0.5}>
         <TileLayer 
           key={themeColor} /* FORCE RE-RENDER ON THEME CHANGE */
           /* Removed 'rabbit-map-tiles-dark' class to prevent black inverted map */
