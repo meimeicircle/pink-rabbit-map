@@ -1,6 +1,5 @@
 
 import React, { useEffect } from 'react';
-import MapDiagnostics, { recordMapDiagnostic } from './MapDiagnostics';
 import ProjectMarkers from './ProjectMarkers';
 import StableWheelZoom from './StableWheelZoom';
 import { SmoothMarker as Marker } from './SmoothMarker';
@@ -55,7 +54,6 @@ const MapController: React.FC<{ selectedProject: EstateProject | undefined; mobi
         const targetPoint = map.project(targetLatLng, targetZoom);
         const newCenterPoint = L.point(targetPoint.x, targetPoint.y + offsetY); 
         const newCenterLatLng = map.unproject(newCenterPoint, targetZoom);
-        recordMapDiagnostic('auto-flyTo', { targetZoom, projectId: selectedProject.id });
         map.flyTo(newCenterLatLng, targetZoom, { animate: true, duration: 1.0 });
       };
       const delay = mobileView === 'map' ? 300 : 0;
@@ -73,7 +71,6 @@ const AutoFitBounds: React.FC<{ projects: EstateProject[] }> = ({ projects }) =>
     const bounds = L.latLngBounds(projects.map(p => [p.lat, p.lng]));
     if (bounds.isValid()) {
        setTimeout(() => {
-         recordMapDiagnostic('auto-fit', { count: projects.length, targetZoom: projects.length === 1 ? 15 : 'fitBounds max16' });
          if (projects.length === 1) map.setView([projects[0].lat, projects[0].lng], 15, { animate: true });
          else map.fitBounds(bounds, { paddingBottomRight: [0, 100], paddingTopLeft: [50, 50], maxZoom: 16, animate: true });
        }, 500);
@@ -155,13 +152,8 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
           url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_31t5_1_da9a51a59d4f4ea9f8ab44a8"
           maxZoom={19}
           updateWhenZooming={false}
-          eventHandlers={{
-            loading: () => recordMapDiagnostic('tiles-loading'),
-            load: () => recordMapDiagnostic('tiles-loaded'),
-            tileerror: () => recordMapDiagnostic('tile-error'),
-          }}
         />
-        <MapDiagnostics /><StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
+        <StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
         <AutoFitBounds projects={projects} />
         <MapController selectedProject={selectedProject} mobileView={mobileView} />
         {showMRT && MRT_STATIONS.map((station, idx) => (

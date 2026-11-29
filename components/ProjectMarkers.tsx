@@ -3,7 +3,6 @@ import L from 'leaflet';
 import { useMap, Tooltip } from 'react-leaflet';
 import { SmoothMarker } from './SmoothMarker';
 import { EstateProject } from '../types';
-import { recordMapDiagnostic } from './MapDiagnostics';
 
 // Rebuild only after movement ends: no React work on animation frames.
 export default function ProjectMarkers({ projects, selectedId, children }: {
@@ -39,10 +38,6 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
     group.push(project);
     groups.set(key, group);
   }
-  const visibleCount = [...groups.values()].reduce((sum, group) => sum + group.length, 0);
-  useEffect(() => {
-    recordMapDiagnostic('marker-budget', { projects: projects.length, visibleProjects: visibleCount, drawnMarkers: groups.size, zoom, desktop });
-  }, [projects.length, visibleCount, groups.size, zoom, desktop]);
   return <>{[...groups].map(([key, group]) => {
     if (group.length === 1) return <React.Fragment key={key}>{children(group[0])}</React.Fragment>;
     const center = L.latLngBounds(group.map(p => L.latLng(p.lat, p.lng))).getCenter();
