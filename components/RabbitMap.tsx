@@ -1,6 +1,9 @@
 
 import React, { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, useMap, Tooltip } from 'react-leaflet';
+import ProjectMarkers from './ProjectMarkers';
+import StableWheelZoom from './StableWheelZoom';
+import { SmoothMarker as Marker } from './SmoothMarker';
+import { MapContainer, TileLayer, useMap, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
 import { EstateProject } from '../types';
 import { getVerdictStyle, RABBIT_AVATAR_URL, SUNGLASSES_URL, MRT_STATIONS } from '../constants';
@@ -141,15 +144,16 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
 
   return (
     <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} z-0 relative`}>
-      <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={false}>
+      <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={false} scrollWheelZoom={false} zoomSnap={0} zoomDelta={0.5}>
         <TileLayer 
           key={themeColor} /* FORCE RE-RENDER ON THEME CHANGE */
           /* Removed 'rabbit-map-tiles-dark' class to prevent black inverted map */
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
           url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_31t5_1_da9a51a59d4f4ea9f8ab44a8"
           maxZoom={19}
+          updateWhenZooming={false}
         />
-        <MapResizer layoutTrigger={mobileView} />
+        <StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
         <AutoFitBounds projects={projects} />
         <MapController selectedProject={selectedProject} mobileView={mobileView} />
         {showMRT && MRT_STATIONS.map((station, idx) => (
@@ -163,7 +167,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
             </Tooltip>
           </Marker>
         ))}
-        {projects.map((project) => {
+        <ProjectMarkers projects={projects} selectedId={selectedId}>{(project) => {
           const isSelected = selectedId === project.id;
           return (
             <Marker 
@@ -190,7 +194,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
               </Tooltip>
             </Marker>
           );
-        })}
+        }}</ProjectMarkers>
       </MapContainer>
       
       {/* Dark Mode Overlay Tint - REMOVED for clarity based on user feedback */}

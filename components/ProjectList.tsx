@@ -1,3 +1,4 @@
+import { splitAppealTags } from '../utils/appealTags';
 
 import React from 'react';
 import { EstateProject } from '../types';
@@ -41,10 +42,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
   // 訴求文字拆解器
   const renderSellingPoints = (text: string) => {
     // 修正：支援 "1. " 或 "1) " 以及換行符號切割
-    const items = text
-      .split(/(?:\d+[\.\)]\s*|[、；\n]+)/)
-      .map(s => s.trim())
-      .filter(s => s.length > 0);
+    const items = splitAppealTags(text);
 
     return (
       <div className="flex flex-wrap gap-1.5 mt-1">
