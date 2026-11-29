@@ -1,4 +1,4 @@
-import React, { useEffect, useReducer } from 'react';
+import React, { useEffect, useReducer, useState } from 'react';
 import L from 'leaflet';
 import { useMap, Tooltip } from 'react-leaflet';
 import { SmoothMarker } from './SmoothMarker';
@@ -12,6 +12,15 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
   children: (project: EstateProject) => React.ReactNode;
 }) {
   const map = useMap();
+  // Match the application's md breakpoint; update on rotation/window resize.
+  const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 768px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const update = () => setDesktop(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const [, refresh] = useReducer(n => n + 1, 0);
   useEffect(() => {
     const update = () => refresh();
@@ -24,7 +33,7 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
   for (const project of projects) {
     if (project.id !== selectedId && !bounds.contains([project.lat, project.lng])) continue;
     const point = map.project([project.lat, project.lng], Math.floor(zoom));
-    const key = zoom >= 15 || project.id === selectedId
+    const key = !desktop || zoom >= 15 || project.id === selectedId
       ? `project-${project.id}` : `cell-${Math.floor(point.x / 80)}-${Math.floor(point.y / 80)}`;
     const group = groups.get(key) ?? [];
     group.push(project);
@@ -32,8 +41,8 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
   }
   const visibleCount = [...groups.values()].reduce((sum, group) => sum + group.length, 0);
   useEffect(() => {
-    recordMapDiagnostic('marker-budget', { projects: projects.length, visibleProjects: visibleCount, drawnMarkers: groups.size, zoom });
-  }, [projects.length, visibleCount, groups.size, zoom]);
+    recordMapDiagnostic('marker-budget', { projects: projects.length, visibleProjects: visibleCount, drawnMarkers: groups.size, zoom, desktop });
+  }, [projects.length, visibleCount, groups.size, zoom, desktop]);
   return <>{[...groups].map(([key, group]) => {
     if (group.length === 1) return <React.Fragment key={key}>{children(group[0])}</React.Fragment>;
     const center = L.latLngBounds(group.map(p => L.latLng(p.lat, p.lng))).getCenter();
