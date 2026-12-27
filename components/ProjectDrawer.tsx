@@ -15,6 +15,7 @@ import { ThemeColor } from '../App';
 import { FluentEmoji, TextWithFluentEmojis } from '../utils/fluentEmoji';
 
 interface ProjectDrawerProps {
+  onReveal: (id:string) => void;
   project: EstateProject | null;
   onClose: () => void;
   compareList: EstateProject[];
@@ -28,7 +29,7 @@ const penguinPoses = Array.from({length:6},(_,n)=>"/score-run/bing-"+n+".png");
 const rabbitPoses = [0,1,2,3,4,5].map(n => '/score-run/' + n + '.png');
 
 const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ 
-  project, 
+  onReveal, project, 
   onClose,
   compareList,
   onAddToCompare,
@@ -61,10 +62,10 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
 
   useEffect(() => {
     if (!project || analysisStep !== 1) return;
-    const timer = window.setTimeout(() => setAnalysisStep(4),
+    const timer = window.setTimeout(() => { setAnalysisStep(4); onReveal(project.id); },
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2500 / 1.5);
     return () => window.clearTimeout(timer);
-  }, [analysisStep, project]);
+  }, [analysisStep, project, onReveal]);
 
   if (!project) return null;
 

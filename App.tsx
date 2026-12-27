@@ -78,6 +78,11 @@ const App: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [notice, selectedId]);
   
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set());
+  const rememberScore = React.useCallback((id:string) => {
+    setRevealed(prev => prev.has(id) ? prev : new Set(prev).add(id));
+  }, []);
+  const [keepPK, setKeepPK] = useState(false);
   const [compareList, setCompareList] = useState<EstateProject[]>([]);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
   const [isAskModalOpen, setIsAskModalOpen] = useState(false);
@@ -346,10 +351,18 @@ const App: React.FC = () => {
     });
   };
 
-  const handleOpenFilterModal = () => setIsFilterModalOpen(true);
-  const chooseArea = (region: string) => {
+  const handleOpenFilterModal = () => {
+    setKeepPK(false);
+    setIsFilterModalOpen(true);
+  };
+  const chooseArea = (region: string, expandSearch = false) => {
     setProjects(allProjects);
-    setFilters(prev => ({ ...prev, region }));
+    if (expandSearch) {
+      setFilters(prev => ({ ...prev, region }));
+    } else if (region !== filters.region) {
+      setFilters({ ...initialFilters, region });
+      if (!keepPK) handleClearCompare();
+    }
     setSelectedId(null);
     setIsFilterModalOpen(false);
     if (isWelcomeOpen) {
@@ -361,7 +374,7 @@ const App: React.FC = () => {
   const handleSelectInsightRegion = (region: string) => {
     setProjects(allProjects);
 
-    setFilters(prev => ({ ...prev, region }));
+    setFilters({ ...initialFilters, region });
     setSelectedId(null);
     setMobileView('list');
     setIsRegionInsightsOpen(false);
@@ -386,6 +399,13 @@ const App: React.FC = () => {
   const areaPicker = (
     <div className="w-full max-w-sm text-center">
       <p className="text-sm font-bold mb-4">粉粉兔主要收錄新北市和桃園市的建案唷！</p>
+      {!isWelcomeOpen && <div className="text-sm mb-3">
+        <p>換區會清除搜尋和篩選{compareList.length && !keepPK ? '，並清空 PK' : ''}。</p>
+        {compareList.length > 0 && <label className="inline-flex gap-2 items-center py-2 cursor-pointer">
+          <input type="checkbox" checked={keepPK} onChange={e => setKeepPK(e.target.checked)}/>
+          保留已選的 {compareList.length} 案，跨區 PK
+        </label>}
+      </div>}
       <div className="grid grid-cols-2 gap-3">
         {areas.map(area => (
           <button key={area} onClick={() => chooseArea(area)}
@@ -408,7 +428,7 @@ const App: React.FC = () => {
   const emptyHint = !filteredProjects.length && !loading && !isWelcomeOpen && (
     <div role="status" className="text-sm text-center font-bold space-y-2 p-3 rounded-2xl bg-white text-stone-700 shadow-sm">
       {outsideCount > 0 ? (
-        <button className="text-pink-700 py-1" onClick={() => chooseArea('全部')}>
+        <button className="text-pink-700 py-1" onClick={() => chooseArea('全部', true)}>
           {areaName(filters.region)}沒有符合的建案，其他區有 {outsideCount} 案 · 查看全區 →
         </button>
       ) : (
@@ -532,7 +552,7 @@ const App: React.FC = () => {
               {filteredProjects.length > 0 && (filters.search.trim() || hasConditions) && (
                 <div role="status" className="text-xs font-bold flex flex-wrap gap-2 items-center">
                   <span>{areaName(filters.region)} · {filteredProjects.length} 案</span>
-                  {outsideCount > 0 && <button className="rounded-full bg-pink-50 text-pink-700 px-3 py-2" onClick={() => chooseArea('全部')}>其他區還有 {outsideCount} 案 · 查看全區 →</button>}
+                  {outsideCount > 0 && <button className="rounded-full bg-pink-50 text-pink-700 px-3 py-2" onClick={() => chooseArea('全部', true)}>其他區還有 {outsideCount} 案 · 查看全區 →</button>}
                 </div>
               )}
             </div>
@@ -731,7 +751,7 @@ const App: React.FC = () => {
             {loading || isWelcomeOpen ? (
               <div className="flex flex-col items-center justify-center h-64 space-y-6"></div>
             ) : (
-              <ProjectList 
+              <ProjectList revealed={revealed} 
                 projects={filteredProjects} 
                 selectedId={selectedId}
                 onSelect={handleProjectSelect}
@@ -834,7 +854,7 @@ const App: React.FC = () => {
       </main>
 
       {walking && <button className="fixed z-[1500] bottom-8 left-1/2 -translate-x-1/2 bg-white text-pink-700 font-bold px-5 py-3 rounded-full shadow-lg" onClick={() => finishWalk(selectedId!)}>直接看建案 →</button>}
-      <ProjectDrawer 
+      <ProjectDrawer onReveal={rememberScore} 
         project={walking ? null : selectedProject} 
         onClose={handleCloseDrawer}
         compareList={compareList}

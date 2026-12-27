@@ -69,6 +69,8 @@ const MapController: React.FC<{ selectedProject: EstateProject | undefined; mobi
   return null;
 };
 
+const tileUrl = "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_31t5_1_da9a51a59d4f4ea9f8ab44a8";
+
 const AutoFitBounds: React.FC<{ projects: EstateProject[] }> = ({ projects }) => {
   const map = useMap();
   useEffect(() => {
@@ -76,9 +78,9 @@ const AutoFitBounds: React.FC<{ projects: EstateProject[] }> = ({ projects }) =>
     const bounds = L.latLngBounds(projects.map(p => [p.lat, p.lng]));
     if (bounds.isValid()) {
        const timer = setTimeout(() => {
-         if (projects.length === 1) map.setView([projects[0].lat, projects[0].lng], 15, { animate: true });
-         else map.fitBounds(bounds, { paddingBottomRight: [36, 70], paddingTopLeft: [36, 100], maxZoom: 16, animate: true });
-       }, 500);
+         if (projects.length === 1) map.setView([projects[0].lat, projects[0].lng], 15, { animate: false });
+         else map.fitBounds(bounds, { paddingBottomRight: [36, 70], paddingTopLeft: [36, 100], maxZoom: 16, animate: false });
+       }, 160);
        return () => clearTimeout(timer);
     }
   }, [projects, map]);
@@ -129,13 +131,13 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
   return (
     <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} z-0 relative`}>
       <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={true} scrollWheelZoom={false} zoomSnap={0} zoomDelta={0.5}>
-        <TileLayer 
-          key={themeColor} /* FORCE RE-RENDER ON THEME CHANGE */
-          /* Removed 'rabbit-map-tiles-dark' class to prevent black inverted map */
+        {/* Reuse overview tiles while detailed tiles are in flight. */}
+        <TileLayer url={tileUrl} minZoom={10} maxNativeZoom={9} maxZoom={19} zIndex={1} />
+        <TileLayer zIndex={2}
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_31t5_1_da9a51a59d4f4ea9f8ab44a8"
+          url={tileUrl}
           maxZoom={19}
-          updateWhenZooming={false}
+          updateWhenZooming updateWhenIdle={false}
         />
         <Places projects={projects} selected={selectedProject} station={showMRT} toggleStation={onToggleStation}/><Walker theme={themeColor} project={selectedProject} onArrival={onArrival}/><StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
         <AutoFitBounds projects={projects} />

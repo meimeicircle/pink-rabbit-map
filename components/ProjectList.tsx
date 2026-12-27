@@ -8,6 +8,7 @@ import { ThemeColor } from '../App';
 import { FluentEmoji, TextWithFluentEmojis } from '../utils/fluentEmoji';
 
 interface ProjectListProps {
+  revealed: ReadonlySet<string>;
   projects: EstateProject[];
   onSelect: (id: string) => void;
   selectedId: string | null;
@@ -18,7 +19,7 @@ interface ProjectListProps {
 }
 
 const ProjectList: React.FC<ProjectListProps> = ({ 
-  projects, 
+  revealed, projects, 
   onSelect, 
   selectedId,
   compareList,
@@ -166,10 +167,10 @@ const ProjectList: React.FC<ProjectListProps> = ({
                  {/* Score (Bottom Right) */}
                  <div className="mt-2 flex justify-end">
                     <div className={`w-14 h-14 rounded-2xl flex flex-col items-center justify-center bg-gradient-to-br border-2 shadow-sm ${themeColor === 'pink' ? 'from-white to-white border-pink-100' : themeColor === 'sky' ? 'from-white to-white border-sky-100' : 'from-night-700 to-night-700 border-night-600'}`}>
-                        <span className={`text-2xl font-black leading-none ${themeColor === 'pink' ? 'text-pink-300' : themeColor === 'sky' ? 'text-sky-300' : 'text-night-400'}`}>?</span>
+                        {revealed.has(project.id) ? <strong className="text-lg" style={{color:themeColor==='dark'?'#244832':themeColor==='sky'?'#14597c':'#a42c58'}}>{project.score ?? 0}分</strong> : <><span className={`text-2xl font-black leading-none ${themeColor === 'pink' ? 'text-pink-300' : themeColor === 'sky' ? 'text-sky-300' : 'text-night-400'}`}>?</span>
                         <span className={`text-[9px] font-bold mt-0.5 ${themeColor === 'pink' ? 'text-pink-400' : themeColor === 'sky' ? 'text-sky-400' : 'text-night-300'}`}>
                           點擊揭曉
-                        </span>
+                        </span></>}
                     </div>
                  </div>
 

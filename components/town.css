@@ -86,3 +86,10 @@ header.rose-top button {
 }
 
 .poi-pin.station-future{filter:grayscale(1) contrast(.58) brightness(1.36) drop-shadow(0 1px 1px #fff)}
+
+[data-depth=sky] .poi-controls button {color:#27506b;border-color:#abcfe4}
+[data-depth=sky] .poi-controls button[aria-pressed=true] {background:#ddf2ff;border-color:#4084ad;color:#11496d}
+[data-depth=dark] .poi-controls button {color:#34483d;border-color:#a6bcac;background:#f9f9f0}
+[data-depth=dark] .poi-controls button[aria-pressed=true] {background:#405e51;border-color:#375346;color:white}
+[data-depth=sky] .rabbit-project-cluster {--cluster:#297bad}
+[data-depth=dark] .rabbit-project-cluster {--cluster:#405e51}
