@@ -10,7 +10,7 @@ const icon=(k:string,n:number,future=false)=>L.icon({iconUrl:'/town-'+k+'.svg?v=
 const icons:Record<string,L.Icon>={mall:icon('mall',32),shop:icon('shop',30),park:icon('park',28),school:icon('school',31),metro:icon('metro',36),train:icon('train',36)};
 const futureMetro=icon('metro',36,true);
 export const transport=(train:boolean,future:boolean)=>future?futureMetro:icons[train?'train':'metro'];
-export function Places({station,toggleStation,projects,selected,onLayerPick}:{onLayerPick?:()=>void;projects:EstateProject[];selected?:EstateProject;station:boolean;toggleStation?:()=>void}){
+export function Places({station,toggleStation,projects,selected}:{projects:EstateProject[];selected?:EstateProject;station:boolean;toggleStation?:()=>void}){
  const map=useMap(),ref=useRef<HTMLDivElement>(null);
  const [on,set]=useState<string[]>([]);
  const [,refresh]=useReducer(x=>x+1,0);
@@ -36,11 +36,9 @@ export function Places({station,toggleStation,projects,selected,onLayerPick}:{on
  }
  const visible=near?rows.filter(r=>on.includes(r.type)&&bounds.contains([r.lat,r.lng])):[];
  if(on.includes('mall')&&map.getZoom()>=13)visible.push(...malls.filter(r=>bounds.contains([r.lat,r.lng])));
- return <><div ref={ref} className="poi-controls" onClick={event=>{
-   if ((event.target as Element).closest('button')) onLayerPick?.();
- }}>
+ return <><div ref={ref} className="poi-controls">
  {toggleStation && <button type="button" aria-pressed={station} onClick={toggleStation}><img src="/town-metro.svg?v=soft2" alt=""/>車站</button>}
- {Object.entries({shop:'超市',mall:'商場',park:'公園',school:'學校'}).map(([k,title])=><button type="button" key={k} aria-pressed={on.includes(k)} onClick={()=>{set(old=>old.includes(k)?old.filter(t=>t!==k):[...old,k]);const z=k==='mall'?13:15;if(map.getZoom()<z&&!on.includes(k))focusNearby(z)}}><img src={'/town-'+k+'.svg?v=soft2'} alt=""/>{title}</button>)}
+ {Object.entries({shop:'超市',mall:'商場',park:'公園',school:'學校'}).map(([k,title])=><button type="button" key={k} aria-pressed={on.includes(k)} onClick={()=>{set(old=>old.includes(k)?old.filter(t=>t!==k):[...old,k]);const z=k==='mall'?13:15;if(!selected&&map.getZoom()<z&&!on.includes(k))focusNearby(z)}}><img src={'/town-'+k+'.svg?v=soft2'} alt=""/>{title}</button>)}
  <Roads/>{!near&&on.some(k=>k!=='mall'||map.getZoom()<13)&&<button type="button" onClick={()=>focusNearby(15)}>放大查看</button>}
  </div>
  {visible.map(r=><SmoothMarker key={[r.type,r.lat,r.lng,r.name].join(':')} position={[r.lat,r.lng]} icon={icons[r.type]} zIndexOffset={r.type==='mall'?-240:-500} title={r.name}><Tooltip direction="top" offset={[0,-30]}>{r.name}</Tooltip></SmoothMarker>)}</>

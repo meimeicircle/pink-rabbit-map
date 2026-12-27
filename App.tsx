@@ -768,7 +768,7 @@ const App: React.FC = () => {
            <div className="w-full h-full md:p-2">
               {emptyHint && <div className="md:hidden absolute top-24 left-4 right-4 z-[1000]">{emptyHint}</div>}
               {!loading && !isWelcomeOpen && (
-                <RabbitMap onLayerPick={selectedId && !walking ? handleCloseDrawer : undefined} 
+                <RabbitMap detailOpen={!!selectedId && !walking} 
                   projects={filteredProjects} 
                   selectedId={selectedId}
                   onSelect={handleProjectSelect}
