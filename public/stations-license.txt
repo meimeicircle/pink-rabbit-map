@@ -1,0 +1,3 @@
+Station coordinates © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright 2026-12-26T14:42:06Z; LG10-13 approximate based on Taipei DORTS station descriptions https://www.dorts.gov.taipei/cp.aspx?n=6FC32B216EEF396F
+Rail stations, OpenStreetMap contributors ODbL 1.0 2026-12-26T14:49:09Z
+LG14–21 approximate positions based on OSM station structures, intersections and transfer points. G15b approximate at A11.

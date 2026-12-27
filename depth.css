@@ -1,0 +1,50 @@
+/* Depth is restricted to the interactive UI. Keep map tiles and PNG exports flat. */
+[data-depth] {
+  --shade: 149 53 91;
+  --rim: 255 255 255;
+  --tone: 255 229 241;
+  --panel: linear-gradient(155deg,#fff 15%,#fffbfd 94%,#fff5fa);
+}
+[data-depth=sky] { --shade:40 99 145; --tone:224 243 255; --panel:linear-gradient(155deg,#fff,#f5fbff) }
+[data-depth=dark] { --shade:35 30 32; --tone:220 227 219; --rim:255 251 246 }
+[data-depth] {
+  --lift: inset 0 2px 1px rgb(var(--rim)/.94), inset 0 -2px 3px rgb(var(--shade)/.055),
+          0 1px 1px rgb(var(--shade)/.09),0 4px 0 rgb(var(--shade)/.10),0 9px 16px -5px rgb(var(--shade)/.20);
+  --sunken: inset 0 2px 5px rgb(var(--shade)/.12),inset 0 1px 1px rgb(var(--shade)/.06),0 1px 1px rgb(var(--rim)/.95);
+  --pill: inset 0 1px 0 rgb(var(--rim)/.75),inset 0 -1px 1px rgb(var(--shade)/.06),0 1.5px 0 rgb(var(--shade)/.14),0 3px 4px -1px rgb(var(--shade)/.10);
+}
+[data-depth] :is(.raised-card,[data-card-active],.detail-sheet .rounded-3xl,.filter-panel,.phone-filters button,.phone-search>div>div:first-child button,div.rounded-2xl.border-2.p-4,div.rounded-2xl.border-2.p-5,div.rounded-3xl.border-4) {
+  box-shadow:var(--lift);
+}
+[data-depth]:not([data-depth=dark]) :is([data-card-active],.raised-card,.detail-sheet .rounded-3xl.shadow-sm) {background:var(--panel)}
+[data-depth] [data-card-active]+[data-card-active] {margin-top:4px}
+[data-depth] :is(.inset-data,.detail-sheet .shadow-inner,[data-card-active] .grid-cols-2,.phone-search input,.rounded-xl.border-dashed) {
+  box-shadow:var(--sunken);
+}
+[data-depth]:not([data-depth=dark]) :is(.detail-sheet .shadow-inner,[data-card-active] .grid-cols-2) {
+  background:linear-gradient(150deg,rgb(var(--tone)/.42),#faf9fa);
+  border-color:rgb(var(--shade)/.08);
+}
+[data-depth] :is(.raised-label,.tag-item,.rabbit-pick-badge,span.rounded-md.border,span.rounded-full.border,span.rounded-lg.border,span.rounded-xl.border-2,span.rounded-full.px-3,span.rounded-md.px-2,button.rounded-full.border,button.rounded-full.border-2,.poi-controls button,.detail-sheet .rounded-full.shadow-md,[data-card-active] .w-14.rounded-2xl,.phone-sheet .phone-primary,.phone-dock nav [aria-pressed=true]) {
+  background-image:linear-gradient(170deg,rgb(var(--rim)/.22),transparent 48%,rgb(var(--shade)/.045));
+  box-shadow:var(--pill);
+}
+[data-depth] .phone-pk table {box-shadow:var(--lift);border-collapse:separate;border-spacing:0}
+[data-depth] .phone-pk :is(th,td:first-child) {
+  background-image:linear-gradient(175deg,rgb(var(--rim)/.28),transparent 50%,rgb(var(--shade)/.055));
+  box-shadow:inset 0 1px rgb(var(--rim)/.85),inset 0 -2px 2px rgb(var(--shade)/.06);
+}
+[data-depth] .phone-pk td:not(:first-child) {
+  box-shadow:inset 0 2px 4px rgb(var(--shade)/.055),inset 0 -1px rgb(var(--rim)/.65);
+}
+[data-depth] .phone-pk tbody tr:nth-child(even) td:not(:first-child) {
+  background-image:linear-gradient(rgb(var(--tone)/.2),rgb(var(--tone)/.2));
+}
+[data-depth] .phone-pk .tag-container {gap:8px 6px}
+[data-depth] :is(.phone-sheet,.detail-sheet,dialog,.phone-pk > div:first-child) {
+  box-shadow:inset 0 2px 2px rgb(var(--rim)/.85),0 5px 0 rgb(var(--shade)/.15),0 18px 52px rgb(55 31 47/.24);
+}
+[data-depth] :is(.phone-filters button[aria-expanded=true],.phone-primary:active,.poi-controls button[aria-pressed=true]) {box-shadow:var(--sunken)}
+@media(hover:hover) {
+  [data-depth] [data-card-active]:hover {box-shadow:var(--lift),0 12px 22px -6px rgb(var(--shade)/.18)}
+}

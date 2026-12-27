@@ -1,0 +1,116 @@
+.leaflet-tile-pane{filter:saturate(.72) sepia(.09)}
+.v2pin{--tone:#687b97;font: bold 14px jf-openhuninn,sans-serif;text-align:center}
+.v2pin.rose{--tone:#df4972}.v2pin.tea{--tone:#ae7645}
+.v2pin img{width:100%;height:100%;filter:drop-shadow(0 3px 2px #5836273b);transition:transform .2s;transform-origin:bottom}
+.v2pin:not(.chosen):hover img{transform:scale(1.07)}
+.v2pin span{position:absolute;bottom:96%;left:50%;transform:translateX(-50%);white-space:nowrap;border:2px solid white;background:#fffdfa;color:var(--tone);padding:2px 7px;border-radius:20px;box-shadow:0 2px 5px #49262333}
+.v2pin.chosen span{color:white;background:var(--tone);padding:5px 12px;font-size:16px}
+.v2pin:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--tone);border:2px solid white;box-shadow:0 1px 4px #0003}
+.fenwalk{position:absolute;top:0;left:0;z-index:610;pointer-events:none;width:180px;height:98px}
+.fenwalk svg{opacity:0}.fenwalk.go svg{opacity:1}
+.fenwalk div{position:absolute;left:174px;top:8px;width:86px;margin:-77px 0 0 -43px}
+.fenwalk img{width:100%;filter:drop-shadow(0 4px 2px #61312633);animation:restFen 2s ease-in-out infinite alternate;transform-origin:bottom}
+.fenwalk.go div{animation:travelFen 1.45s ease-in-out both}
+.fenwalk.go:not(.arrived) img{animation:stepFen .26s infinite}
+.fenwalk.bravo img{animation:stepFen .36s 2}
+@keyframes restFen{to{transform:scaleY(.964)}}
+@keyframes stepFen{25%{transform:translateY(-7px) rotate(6deg)}75%{transform:translateY(-6px) rotate(-6deg)}}
+@keyframes travelFen{from{transform:translate(-166px,78px)}45%{transform:translate(-95px,49px)}70%{transform:translate(-60px,52px)}to{transform:translate(-38px,42px)}}
+.leaflet-control-zoom.leaflet-bar{border:none;border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #4d312230}
+.leaflet-control-zoom.leaflet-bar a{color:#805456;background:#fffaf7;width:38px;height:38px;line-height:38px}
+@media(max-width:767px){.v2pin:not(.chosen) span{bottom:70%;font-size:11px;padding:1px 4px}.fenwalk div{width:65px;margin:-58px 0 0 -32px}}
+@media(prefers-reduced-motion:reduce){.fenwalk img,.fenwalk.go div{animation:none!important}.fenwalk.go div{transform:translate(-38px,42px)}}
+
+
+
+
+
+@keyframes say{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+
+.poi-pin{filter:saturate(.78) drop-shadow(0 2px 1px #fff) drop-shadow(1px 2px 2px #51322944)}
+.poi-controls{position:absolute;z-index:800;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:calc(100% - 70px)}
+.poi-controls button{display:flex;align-items:center;gap:4px;padding:6px 10px;background:#fffdf9;border:1px solid #eadad3;border-radius:22px;font: bold 14px jf-openhuninn,sans-serif;color:#775646;box-shadow:0 2px 6px #53342320}
+.poi-controls img{width:22px;height:22px}
+.poi-controls button[aria-pressed=true]{border-color:#ef7398;background:#ffebf2;color:#ad315c}
+@media(max-width:767px){.poi-controls button{font-size:12px;padding:5px 7px}.poi-controls img{width:17px;height:17px}}
+
+/* Pink theme: keep compositing off the long, scrolling project list. */
+header.rose-top {
+  background:#fff; border-color:#fce1ee;
+  box-shadow:0 3px 14px #9223570b;
+}
+header.rose-top h1 {color:#e73588}
+header.rose-top button {
+  background:linear-gradient(#fff,#fff8fc);
+  box-shadow:inset 0 1px white,0 2px 0 #fce3ef,0 4px 9px #a12c6410;
+}
+.rose-sidebar[class] {
+  background:radial-gradient(ellipse at 100% 15%,#ffdaea99,transparent 56%),
+    linear-gradient(155deg,#fff0f7,#ffe5ef 65%,#ffedf6);
+  border-color:#fff9;
+  box-shadow:inset -1px 0 #fff,4px 0 20px #8d395310;
+  --petal-shadow: inset 0 1px 1px white,0 2px 0 #eab6ce60,0 5px 12px #9630550c;
+}
+.rose-sidebar .phone-search > div > div:first-child button,
+.rose-sidebar .filter-panel,
+.rose-sidebar .phone-filters button:not([aria-expanded=true]) {
+  background:linear-gradient(115deg,#fffffff7,#ffffffbc);
+  border-color:#ffffffed;box-shadow:var(--petal-shadow);
+}
+.rose-sidebar .filter-panel > button {background:transparent}
+.rose-sidebar .phone-search input {
+  background:#ffffffef; border-color:#f6ccdf;
+  box-shadow:inset 0 2px 4px #9722530a,0 1px 1px #fff;
+}
+.rose-sidebar .phone-search input:focus {border-color:#f383b4}
+.rose-sidebar .phone-search input::placeholder {color:#9b7184}
+.rose-sidebar .phone-search button[type=submit] {
+  background:linear-gradient(150deg,#ff83bd,#e9388b);
+  box-shadow:inset 0 1px 2px #fff9,0 2px 0 #cb317cb0,0 4px 10px #db408439;
+}
+.rose-sidebar [data-card-active] {
+  background:linear-gradient(135deg,#fff 50%,#ffffffea);
+  box-shadow:inset 0 1px 1px #fff,0 2px 1px #ce86a340,0 7px 16px #95245612;
+}
+.rose-sidebar [data-card-active=true] {border-color:#f368a9}
+.rose-sidebar [data-card-active] .grid-cols-2 {
+  background:#fff6fa; border-color:#f9e3ed; box-shadow:inset 0 2px 4px #8b345010;
+}
+.rose-sidebar .phone-filters svg:first-child {color:#d6337a}
+.rose-top + main .poi-controls button[aria-pressed=false] {
+  background:#fffffff2;border-color:#fff;box-shadow:0 2px 0 #e0c7d1aa,0 4px 10px #55303524;color:#624755;
+}
+@media (hover:hover) {
+  .rose-sidebar [data-card-active]:hover,.rose-sidebar .filter-panel:hover {border-color:#f8b3d3}
+}
+
+.poi-pin.station-future{filter:grayscale(1) contrast(.58) brightness(1.36) drop-shadow(0 1px 1px #fff)}
+
+[data-depth=sky] .poi-controls button {color:#27506b;border-color:#abcfe4}
+[data-depth=sky] .poi-controls button[aria-pressed=true] {background:#ddf2ff;border-color:#4084ad;color:#11496d}
+[data-depth=dark] .poi-controls button {color:#34483d;border-color:#a6bcac;background:#f9f9f0}
+[data-depth=dark] .poi-controls button[aria-pressed=true] {background:#405e51;border-color:#375346;color:white}
+[data-depth=sky] .rabbit-project-cluster {--cluster:#297bad}
+[data-depth=dark] .rabbit-project-cluster {--cluster:#405e51}
+
+/* Only the layer buttons sit above the drawer backdrop. */
+.map-with-detail .poi-controls {z-index:1950;pointer-events:none}
+.map-with-detail .poi-controls button {pointer-events:auto}
+@media (max-width:767px) {
+  [data-depth] .detail-sheet {max-height:min(85vh,calc(100dvh - 152px))}
+  .map-with-detail .poi-controls {max-width:calc(100% - 54px);right:5px;gap:4px}
+  .map-with-detail .poi-controls button {padding:5px 6px}
+}
+@media (min-width:768px) and (max-width:1360px) {
+  .town-brand:has(+ main .map-with-detail) > div:last-child {visibility:hidden}
+  .map-with-detail .poi-controls {position:fixed;top:12px;right:12px}
+}
+
+/* The tall penguin sprite has 98 visible units per 86px width vs. 70 for Fen.
+   Center the visible body (slightly right of the source image's midpoint). */
+.fenwalk:not(.arrived) img[src$="/score-run/bing-0.png"] {
+  width: 71.43%;
+  margin-left: 11.8%;
+  margin-top: 2%;
+}

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Share, PlusSquare, MonitorDown, Sparkles } from 'lucide-react';
 import { ICON_DESKTOP_APP, ICON_MOBILE_APP } from '../constants';
 
-const InstallPwaPrompt: React.FC = () => {
+const InstallPwaPrompt: React.FC<{ hidden?: boolean; action: React.MutableRefObject<() => void>; tip: (text: string) => void }> = ({ hidden, action, tip }) => {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
@@ -70,10 +70,20 @@ const InstallPwaPrompt: React.FC = () => {
     sessionStorage.setItem('pwa-prompt-closed', 'true');
   };
 
-  if (!showPrompt) return null;
+  React.useImperativeHandle(action, () => () => {
+    if (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone) {
+      tip('你已經在使用粉粉兔 App 囉！');
+    } else if (deferredPrompt) {
+      tip('');
+      handleInstallClick();
+    } else {
+      tip(isIOS ? '請用 Safari 開啟，點「分享」→「加入主畫面」。' : '請開啟瀏覽器選單，選擇「安裝應用程式」或「加到主畫面」。');
+    }
+  });
+  if (hidden || !showPrompt) return null;
 
   return (
-    <div className={`fixed z-[9999] animate-in slide-in-from-bottom-6 fade-in duration-700 pointer-events-none ${isMobile ? 'bottom-6 left-4 right-4' : 'bottom-8 right-8'}`}>
+    <div className={`fixed z-[9999] animate-in slide-in-from-bottom-6 fade-in duration-700 pointer-events-none ${isMobile ? 'bottom-6 left-4 right-4' : 'bottom-8 right-24 install-desktop'}`}>
       <div className="pointer-events-auto bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_8px_32px_rgba(236,72,153,0.15)] border border-white/50 p-1 pr-2 max-w-sm ml-auto relative overflow-hidden flex items-center gap-3 group hover:shadow-[0_8px_32px_rgba(236,72,153,0.25)] transition-shadow duration-300">
         
         {/* Decorative Background */}

@@ -1,5 +1,6 @@
+import GuideHeading from './GuideHeading';
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BarChart3, Building2, Crown, Layers3, MapPin, Search, Swords, Tags, TrendingUp, Users, X } from 'lucide-react';
+import { ArrowLeft, Building2, Crown, Layers3, MapPin, Search, Swords, Tags, TrendingUp, Users } from 'lucide-react';
 import { EstateProject } from '../types';
 import type { ThemeColor } from '../App';
 import { TextWithFluentEmojis } from '../utils/fluentEmoji';
@@ -210,28 +211,13 @@ const RegionInsightsModal: React.FC<RegionInsightsModalProps> = ({
     <div className={`fixed inset-0 z-[7200] ${theme.overlay} backdrop-blur-sm flex items-end md:items-center justify-center animate-in fade-in duration-200`}>
       <div className="absolute inset-0" onClick={onClose}></div>
 
-      <section className={`relative z-10 w-full md:w-[980px] max-w-[calc(100vw-24px)] h-[88dvh] md:h-[82vh] rounded-t-[2rem] md:rounded-[2rem] border-4 shadow-2xl overflow-hidden flex flex-col ${theme.panel}`}>
+      <section className={`region-window relative z-10 w-full md:w-[980px] max-w-[calc(100vw-24px)] h-[88dvh] md:h-[82vh] rounded-t-[2rem] md:rounded-[2rem] border-4 shadow-2xl overflow-hidden flex flex-col ${theme.panel}`}>
         <header className={`shrink-0 border-b ${theme.header}`}>
-          <div className="p-4 md:p-5 flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-black mb-2 ${theme.chip}`}>
-                <BarChart3 size={15} />
-                區域情報
-              </div>
-              <h2 className={`text-2xl md:text-3xl font-black ${theme.text}`}>
-                {selectedInsight ? `${selectedInsight.region} 分數分布` : '粉粉兔區域情報站'}
-              </h2>
-              <p className={`text-sm font-bold mt-1 ${theme.muted}`}>
-                {selectedInsight ? '以 70 分為基準看差距，點柱子可以直接開建案。' : '先選區域，再看這區建案的分數柱狀圖。'}
-              </p>
-            </div>
-            <button onClick={onClose} className={`p-2 rounded-full transition-colors ${themeColor === 'dark' ? 'hover:bg-night-700 text-night-300' : 'hover:bg-white text-stone-400 hover:text-stone-600'}`}>
-              <X size={22} />
-            </button>
-          </div>
-
+          <GuideHeading theme={themeColor} kind="region" close={onClose}
+            title={selectedInsight ? selectedInsight.region+' 分數分布' : '粉粉兔區域情報站'}
+            hint={selectedInsight ? '以 70 分為基準看差距，點柱子可以直接開建案。' : '先選區域，再看這區建案的分數柱狀圖。'}/>
           {!selectedInsight && (
-            <div className="px-4 md:px-5 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
+            <div className="guide-stats px-4 md:px-5 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
               <SummaryCard label="區域數" value={overall.regions} theme={theme} />
               <SummaryCard label="建案數" value={overall.projects} theme={theme} />
               <SummaryCard label="平均評分" value={formatNumber(overall.avgScore, 1)} theme={theme} />
@@ -290,14 +276,14 @@ const RegionInsightsModal: React.FC<RegionInsightsModalProps> = ({
 };
 
 const SummaryCard: React.FC<{ label: string; value: string | number; theme: ReturnType<typeof getThemeClasses> }> = ({ label, value, theme }) => (
-  <div className={`rounded-2xl border p-3 ${theme.card}`}>
+  <div className={`inset-data rounded-2xl border p-3 ${theme.card}`}>
     <div className={`text-xs font-bold ${theme.muted}`}>{label}</div>
     <div className={`text-2xl font-black ${theme.accent}`}>{value}</div>
   </div>
 );
 
 const RegionCard: React.FC<{ insight: RegionInsight; onOpen: () => void; theme: ReturnType<typeof getThemeClasses> }> = ({ insight, onOpen, theme }) => (
-  <article className={`rounded-[1.5rem] border-2 p-4 shadow-sm ${theme.card}`}>
+  <article className={`region-overview raised-card rounded-[1.5rem] border-2 p-4 shadow-sm ${theme.card}`}>
     <div className="flex items-start justify-between gap-3 mb-3">
       <div className="min-w-0">
         <h3 className={`text-xl font-black ${theme.text} truncate`}>{insight.region}</h3>
@@ -311,7 +297,7 @@ const RegionCard: React.FC<{ insight: RegionInsight; onOpen: () => void; theme: 
       </button>
     </div>
 
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
+    <div className="region-metrics grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
       <Metric icon={<Crown size={16} />} label="均分" value={formatNumber(insight.avgScore, 1)} theme={theme} />
       <Metric icon={<Layers3 size={16} />} label="公設" value={`${formatNumber(insight.avgPublicRatio, 1)}%`} theme={theme} />
       <Metric icon={<Building2 size={16} />} label="基地" value={`${formatNumber(insight.avgBaseArea)}坪`} theme={theme} />
@@ -319,15 +305,15 @@ const RegionCard: React.FC<{ insight: RegionInsight; onOpen: () => void; theme: 
     </div>
 
     {insight.projects.length > 0 && (
-      <div className={`rounded-2xl border p-3 mb-3 ${theme.softCard}`}>
+      <div className={`region-leaders inset-data rounded-2xl border p-3 mb-3 ${theme.softCard}`}>
         <div className={`flex items-center gap-1.5 text-xs font-black mb-2 ${theme.accent}`}>
           <TrendingUp size={14} />
           區域高分案
         </div>
         <div className="flex flex-wrap gap-1.5">
           {insight.projects.slice(0, 3).map(project => (
-            <span key={project.id} className={`rounded-full border px-2.5 py-1 text-xs font-bold ${theme.chip}`}>
-              {project.name} {project.score ? `${project.score}分` : ''}
+            <span key={project.id} className={`rounded-full border px-2.5 py-1 text-xs font-bold raised-label ${theme.chip}`}>
+              {project.name} {project.score ? <b data-rank={project.score >= 90 ? "rose" : project.score >= 80 ? "tea" : "mist"}>{project.score}分</b> : null}
             </span>
           ))}
         </div>
@@ -371,16 +357,16 @@ const RegionDetail: React.FC<{
         </button>
       </div>
 
-      <div className={`rounded-[1.5rem] border-2 p-4 md:p-5 ${theme.card}`}>
+      <div className={`raised-card rounded-[1.5rem] border-2 p-4 md:p-5 ${theme.card}`}>
         <div className="flex items-center justify-between gap-3 mb-4">
           <div>
             <h3 className={`text-xl font-black ${theme.text}`}>{insight.region} 建案分數圖</h3>
             <p className={`text-xs font-bold mt-1 ${theme.muted}`}>70 分為基準線，越高代表比基準多出的分數越多</p>
           </div>
-          <div className={`rounded-2xl px-3 py-2 text-sm font-black ${theme.chip}`}>{insight.count} 案</div>
+          <div className={`rounded-2xl px-3 py-2 text-sm font-black raised-label ${theme.chip}`}>{insight.count} 案</div>
         </div>
 
-        <div className={`rounded-[1.25rem] border p-4 ${theme.chartBg}`}>
+        <div className={`inset-data rounded-[1.25rem] border p-4 ${theme.chartBg}`}>
           <div className="relative overflow-x-auto rabbit-scroll pb-2">
             <div className="relative h-[320px] min-w-max">
               <div className="absolute inset-x-0 top-8 bottom-16 flex flex-col justify-between pointer-events-none">
@@ -434,7 +420,7 @@ const RegionDetail: React.FC<{
             const isInCompare = compareList.some(item => item.id === project.id);
 
             return (
-              <div key={project.id} className={`rounded-2xl border p-3 ${theme.softCard}`}>
+              <div key={project.id} className={`inset-data rounded-2xl border p-3 ${theme.softCard}`}>
                 <div className="flex items-start justify-between gap-3">
                   <button
                     onClick={() => onSelectProject(project.id)}
@@ -472,7 +458,7 @@ const RegionDetail: React.FC<{
 const ProjectFacts: React.FC<{ project: EstateProject; theme: ReturnType<typeof getThemeClasses> }> = ({ project, theme }) => (
   <div className="mt-2 grid grid-cols-2 gap-1.5">
     {getProjectFacts(project).map(item => (
-      <div key={item.label} className={`rounded-xl border px-2 py-1.5 ${theme.chip}`}>
+      <div key={item.label} className={`rounded-xl border px-2 py-1.5 raised-label ${theme.chip}`}>
         <div className={`text-[10px] font-black ${theme.muted}`}>{item.label}</div>
         <div className={`text-xs font-black leading-tight ${theme.text}`}>{item.value}</div>
       </div>
@@ -481,7 +467,7 @@ const ProjectFacts: React.FC<{ project: EstateProject; theme: ReturnType<typeof 
 );
 
 const Metric: React.FC<{ icon: React.ReactNode; label: string; value: string; theme: ReturnType<typeof getThemeClasses> }> = ({ icon, label, value, theme }) => (
-  <div className={`rounded-2xl border p-3 ${theme.softCard}`}>
+  <div className={`inset-data rounded-2xl border p-3 ${theme.softCard}`}>
     <div className={`flex items-center gap-1 text-[11px] font-black ${theme.muted}`}>
       {icon}
       {label}
@@ -491,14 +477,14 @@ const Metric: React.FC<{ icon: React.ReactNode; label: string; value: string; th
 );
 
 const TagSection: React.FC<{ icon: React.ReactNode; title: string; items: string[]; theme: ReturnType<typeof getThemeClasses> }> = ({ icon, title, items, theme }) => (
-  <div className="mb-3 last:mb-0">
+  <div className="region-tags mb-3 last:mb-0">
     <div className={`flex items-center gap-1.5 text-xs font-black mb-2 ${theme.muted}`}>
       {icon}
       {title}
     </div>
     <div className="flex flex-wrap gap-1.5">
       {items.map(item => (
-        <span key={item} className={`rounded-xl border px-2.5 py-1 text-xs font-bold leading-snug ${theme.chip}`}>
+        <span key={item} className={`rounded-xl border px-2.5 py-1 text-xs font-bold leading-snug raised-label ${theme.chip}`}>
           <TextWithFluentEmojis text={item} emojiSize={13} />
         </span>
       ))}

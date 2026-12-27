@@ -6,6 +6,7 @@ import { ThemeColor } from '../App';
 import { FluentEmoji } from '../utils/fluentEmoji';
 
 interface CompareWidgetProps {
+  suggestions?: React.ReactNode;
   compareList: EstateProject[];
   onRemove: (id: string) => void;
   onClear: () => void;
@@ -14,7 +15,7 @@ interface CompareWidgetProps {
   onOpenAsk?: () => void;
 }
 
-const CompareWidget: React.FC<CompareWidgetProps> = ({ compareList, onRemove, onClear, onStart, themeColor }) => {
+const CompareWidget: React.FC<CompareWidgetProps> = ({ suggestions, compareList, onRemove, onClear, onStart, themeColor }) => {
   const [isMinimized, setIsMinimized] = useState(false);
 
   if (compareList.length === 0) return null;
@@ -33,7 +34,7 @@ const CompareWidget: React.FC<CompareWidgetProps> = ({ compareList, onRemove, on
 
   if (isMinimized) {
     return (
-      <div className="fixed bottom-24 right-4 md:right-8 z-[1500] animate-in slide-in-from-bottom-5 duration-300">
+      <div className="fixed bottom-24 right-[76px] md:right-[92px] z-[1500] animate-in slide-in-from-bottom-5 duration-300">
         <button
           onClick={() => setIsMinimized(false)}
           className={`${widgetBg} rounded-full shadow-xl border-4 ${borderColor} p-3 flex items-center gap-2 hover:scale-105 transition-transform`}
@@ -51,8 +52,8 @@ const CompareWidget: React.FC<CompareWidgetProps> = ({ compareList, onRemove, on
   }
 
   return (
-    <div className="fixed bottom-24 right-4 md:right-8 z-[1500] animate-in slide-in-from-bottom-5 duration-300">
-      <div className={`${widgetBg} rounded-3xl shadow-2xl border-4 ${borderColor} p-3 md:p-4 w-[300px] md:w-[340px]`}>
+    <div className="fixed bottom-24 right-[76px] md:right-[92px] z-[1500] animate-in slide-in-from-bottom-5 duration-300">
+      <div className={`${widgetBg} rounded-3xl shadow-2xl border-4 ${borderColor} p-3 md:p-4 w-[300px] max-w-[calc(100vw-84px)] max-h-[calc(100dvh-110px)] overflow-y-auto md:w-[340px]`}>
         
         {/* Header */}
         <div className={`flex justify-between items-center mb-3 border-b ${headerBorder} pb-2`}>
@@ -107,7 +108,7 @@ const CompareWidget: React.FC<CompareWidgetProps> = ({ compareList, onRemove, on
           ))}
         </div>
 
-        {/* Action Button */}
+        {suggestions}
         <button
           onClick={onStart}
           disabled={compareList.length < 2}

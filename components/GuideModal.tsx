@@ -1,3 +1,4 @@
+import GuideHeading from './GuideHeading';
 
 import React from 'react';
 import { X, BookOpen, Swords, FileSpreadsheet, CircleDollarSign, Calculator, Map, AtSign, ExternalLink, MessageCircle, Gamepad2, Search } from 'lucide-react';
@@ -27,15 +28,6 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
   const cardBg = 'bg-stone-50';
   const cardBorder = 'border-stone-200';
   
-  // Header specific colors
-  const headerBgColor = themeColor === 'pink' ? 'bg-pink-50 border-pink-100' : themeColor === 'sky' ? 'bg-sky-50 border-sky-100' : 'bg-night-pink-primary/10 border-night-pink-primary/20';
-  const headerIconBg = 'bg-white';
-  const headerTextMain = 'text-stone-700';
-  const headerSubText = themeColor === 'pink' ? 'text-pink-400' : themeColor === 'sky' ? 'text-sky-400' : 'text-night-pink-primary';
-
-  // Close button
-  const closeBtnClass = themeColor === 'pink' ? 'hover:bg-pink-100' : themeColor === 'sky' ? 'hover:bg-sky-100' : 'hover:bg-night-pink-primary/10';
-
   // Common card style inside content
   const commonCardStyle = `${cardBg} ${cardBorder}`;
 
@@ -53,11 +45,11 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
           </li>
           <li className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-[#d6c09c] shadow-sm border border-white"></span>
-            <span>跑分：<span className="font-bold text-[#b09673]">81~90分</span>，<FluentEmoji emoji="😎" size={14} /> 可以欸！</span>
+            <span>跑分：<span className="font-bold text-[#b09673]">80～89分</span>，<FluentEmoji emoji="😎" size={14} /> 可以欸！</span>
           </li>
           <li className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-gray-400 shadow-sm border border-white"></span>
-            <span>跑分：<span className="font-bold text-gray-500">80分以下</span>，<FluentEmoji emoji="🙈" size={14} /> 還行囉。</span>
+            <span>跑分：<span className="font-bold text-gray-500">未滿80分</span>，<FluentEmoji emoji="🙈" size={14} /> 還行囉。</span>
           </li>
         </ul>
       )
@@ -68,7 +60,7 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
       color: `${commonCardStyle} text-purple-600`,
       content: (
         <div className={`text-xs mt-2 leading-relaxed text-stone-600`}>
-          手機版可以隨時切換「地圖模式」與「列表模式」，點擊地圖上的大頭針，列表會<span className="font-bold text-purple-500">自動滾動</span>到該建案喔！
+          手機版可以隨時切換「地圖模式」與「列表模式」，點擊地圖上的房子，列表會<span className="font-bold text-purple-500">自動滾動</span>到該建案喔！
         </div>
       )
     },
@@ -80,12 +72,12 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
         <div className={`text-xs mt-2 leading-relaxed text-stone-600`}>
           看到喜歡的建案，點擊卡片上的 <span className={`inline-flex items-center px-1 py-0.5 border rounded text-[10px] font-bold mx-1 shadow-sm bg-white border-stone-300`}><Swords size={10} className="mr-0.5"/>加入PK</span>。
           <br/>
-          最多選 <strong>3</strong> 個，右下角會出現比較工具，點擊「開始 PK」就能看到詳細的勝敗分析表喔！
+          最多選 <strong>3</strong> 個，<span className="md:hidden">從底部「PK」打開清單，</span><span className="hidden md:inline">右下角會出現比較工具，</span>點擊「開始 PK」就能看到詳細的勝敗分析表喔！
         </div>
       )
     },
     {
-      title: "網友投稿功能",
+      title: "生活機能",
       icon: (
         <div className="flex items-center -space-x-1">
           <FluentEmoji emoji="🐰" size={20} />
@@ -95,7 +87,7 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
       color: `${commonCardStyle} text-blue-600`,
       content: (
         <div className={`text-xs mt-2 leading-relaxed text-stone-600`}>
-          點擊右上角「網友投稿」，填寫建案資料。粉粉兔會根據建材跟工法等給予評分，並標註您的專屬暱稱與 Emoji 喔！
+          預設只開啟車站。先挑喜歡的建案，再從地圖右上角打開超市、商場、公園、學校或立體道路，才不會讓小房子被擋住喔！
         </div>
       )
     },
@@ -125,38 +117,24 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
     <div className="fixed inset-0 z-[5000] flex items-center justify-center bg-stone-900/50 backdrop-blur-sm p-4 animate-in zoom-in-95 duration-200">
       <div className={`${modalBg} rounded-[2rem] w-full max-w-2xl shadow-2xl border-4 ${themeColor === 'pink' ? 'border-pink-100' : themeColor === 'sky' ? 'border-sky-100' : 'border-night-pink-primary/20'} flex flex-col relative overflow-hidden max-h-[90vh]`}>
         
-        {/* Header */}
-        <div className={`p-4 md:p-5 flex justify-between items-center border-b ${headerBgColor}`}>
-          <div className="flex items-center gap-3">
-             <div className={`${headerIconBg} p-2 rounded-full shadow-sm ${themeColor === 'pink' ? 'text-pink-500' : themeColor === 'sky' ? 'text-sky-500' : 'text-night-pink-primary'}`}>
-                <BookOpen size={24} />
-             </div>
-             <div>
-               <h2 className={`text-lg md:text-xl font-bold ${headerTextMain}`}>粉粉兔教戰手冊</h2>
-               <p className={`text-xs ${headerSubText} font-bold tracking-wider`}>GUIDEBOOK</p>
-             </div>
-          </div>
-          <button onClick={onClose} className={`p-2 rounded-full text-stone-400 hover:text-stone-600 transition-colors ${closeBtnClass}`}>
-            <X size={24} />
-          </button>
-        </div>
-
+        <GuideHeading theme={themeColor} kind="manual" title="粉粉兔教戰手冊" close={onClose}/>
         {/* Content */}
         <div className="p-4 md:p-6 overflow-y-auto rabbit-scroll space-y-6">
            
            {/* 1. TOP SECTION: Follow Us / Social Media */}
            <div className={`${cardBg} border-2 ${cardBorder} rounded-2xl p-5 flex flex-col items-center gap-4 text-center shadow-sm`}>
-              <div className="flex items-center gap-2">
-                 <img src={RABBIT_AVATAR_URL} className="w-8 h-8 object-contain" alt="Rabbit" />
-                 <h3 className={`font-bold ${textMain} text-base`}>
-                   追蹤看房粉粉兔
-                 </h3>
+              <div className="follow-intro">
+                <div className="follow-art" aria-hidden="true">
+                  <img src="/fen-follow.png" alt="" />
+                </div>
+                <div>
+                  <h3 className={`font-bold ${textMain} text-base mb-3`}>追蹤看房粉粉兔</h3>
+                  <p className={`text-xs ${textMuted} leading-relaxed`}>
+                    想看詳細建案懶人包？想要知道粉粉兔怎麼看？<br/>
+                    歡迎追蹤粉粉兔的 Threads 或加入 LINE 官方<FluentEmoji emoji="🐧" size={14} />
+                  </p>
+                </div>
               </div>
-              <p className={`text-xs ${textMuted} leading-relaxed max-w-sm`}>
-                 想看詳細建案懶人包？想要知道粉粉兔怎麼看?<br/>
-                 歡迎追蹤粉粉兔的Threads 或 加入LINE官方<FluentEmoji emoji="🐧" size={14} />
-              </p>
-              
               <div className="flex gap-3 w-full justify-center">
                  <a 
                    href={THREADS_URL} 
@@ -182,7 +160,7 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
            </div>
 
            {/* 2. MIDDLE SECTION: Features Grid */}
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+           <div className="guide-features grid grid-cols-1 md:grid-cols-2 gap-4">
               {features.map((feature, idx) => (
                 <div key={idx} className={`rounded-2xl p-4 border-2 ${feature.color}`}>
                    <div className="flex items-center gap-2 mb-2 font-bold text-lg">

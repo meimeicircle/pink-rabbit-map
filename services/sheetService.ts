@@ -208,7 +208,7 @@ export const parsePasteData = (text: string): EstateProject[] => {
     let rawVerdict = '';
     if (score !== undefined) {
        if (score >= 90) rawVerdict = RabbitVerdict.RECOMMEND; 
-       else if (score >= 81) rawVerdict = RabbitVerdict.NEUTRAL; 
+       else if (score >= 80) rawVerdict = RabbitVerdict.NEUTRAL; 
        else rawVerdict = RabbitVerdict.NOT_RECOMMENDED;
     } else if (idx.verdict !== -1) {
        const v = getVal(idx.verdict);
