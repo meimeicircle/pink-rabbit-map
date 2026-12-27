@@ -106,3 +106,11 @@ header.rose-top button {
   .town-brand:has(+ main .map-with-detail) > div:last-child {visibility:hidden}
   .map-with-detail .poi-controls {position:fixed;top:12px;right:12px}
 }
+
+/* The tall penguin sprite has 98 visible units per 86px width vs. 70 for Fen.
+   Center the visible body (slightly right of the source image's midpoint). */
+.fenwalk:not(.arrived) img[src$="/score-run/bing-0.png"] {
+  width: 71.43%;
+  margin-left: 11.8%;
+  margin-top: 2%;
+}
