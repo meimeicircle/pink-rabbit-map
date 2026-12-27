@@ -22,6 +22,7 @@ L.Icon.Default.mergeOptions({
 });
 
 interface RabbitMapProps {
+  onLayerPick?: () => void;
   projects: EstateProject[];
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -121,7 +122,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
   compareList,
   onAddToCompare,
   onRemoveFromCompare,
-  onArrival, onToggleStation, showMRT,
+  onLayerPick, onArrival, onToggleStation, showMRT,
   themeColor
 }) => {
   
@@ -129,7 +130,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
   const selectedProject = projects.find(p => p.id === selectedId);
 
   return (
-    <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} z-0 relative`}>
+    <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} ${onLayerPick ? "map-with-detail" : "z-0"} relative`}>
       <MapContainer center={defaultCenter} zoom={11} style={{ height: '100%', width: '100%' }} zoomControl={true} scrollWheelZoom={false} zoomSnap={0} zoomDelta={0.5}>
         {/* Reuse overview tiles while detailed tiles are in flight. */}
         <TileLayer url={tileUrl} minZoom={10} maxNativeZoom={9} maxZoom={19} zIndex={1} />
@@ -139,7 +140,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
           maxZoom={19}
           updateWhenZooming updateWhenIdle={false}
         />
-        <Places projects={projects} selected={selectedProject} station={showMRT} toggleStation={onToggleStation}/><Walker theme={themeColor} project={selectedProject} onArrival={onArrival}/><StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
+        <Places onLayerPick={onLayerPick} projects={projects} selected={selectedProject} station={showMRT} toggleStation={onToggleStation}/><Walker theme={themeColor} project={selectedProject} onArrival={onArrival}/><StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
         <AutoFitBounds projects={projects} />
         <MapController selectedProject={selectedProject} mobileView={mobileView} />
         {showMRT && <StationLayer/>}

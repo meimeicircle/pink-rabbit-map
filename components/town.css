@@ -93,3 +93,16 @@ header.rose-top button {
 [data-depth=dark] .poi-controls button[aria-pressed=true] {background:#405e51;border-color:#375346;color:white}
 [data-depth=sky] .rabbit-project-cluster {--cluster:#297bad}
 [data-depth=dark] .rabbit-project-cluster {--cluster:#405e51}
+
+/* Only the layer buttons sit above the drawer backdrop. */
+.map-with-detail .poi-controls {z-index:1950;pointer-events:none}
+.map-with-detail .poi-controls button {pointer-events:auto}
+@media (max-width:767px) {
+  [data-depth] .detail-sheet {max-height:min(85vh,calc(100dvh - 152px))}
+  .map-with-detail .poi-controls {max-width:calc(100% - 54px);right:5px;gap:4px}
+  .map-with-detail .poi-controls button {padding:5px 6px}
+}
+@media (min-width:768px) and (max-width:1360px) {
+  .town-brand:has(+ main .map-with-detail) > div:last-child {visibility:hidden}
+  .map-with-detail .poi-controls {position:fixed;top:12px;right:12px}
+}
