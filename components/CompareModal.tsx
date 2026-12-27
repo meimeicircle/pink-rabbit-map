@@ -1,3 +1,4 @@
+import {nearby,categories} from '../utils/stationText';
 import { splitAppealTags } from '../utils/appealTags';
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -49,6 +50,20 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
     }
   }, [isOpen]);
 
+
+  // Share one export between the preview and the download, including in-flight work.
+  const snapshot = React.useMemo<{job?: Promise<Blob>}>(() => ({}),
+    [isOpen, projects, themeColor, showR2, showR3, userInputs]);
+  const active = useRef(snapshot);
+  React.useLayoutEffect(() => {
+    active.current = snapshot;
+    if (!isOpen) return;
+    const timer = window.setTimeout(() => {
+      prepare().catch(() => { snapshot.job = undefined; });
+    }, showR2 || showR3 ? 650 : 160);
+    return () => window.clearTimeout(timer);
+  }, [snapshot]);
+
   if (!isOpen) return null;
 
   const maxScore = Math.max(...projects.map(p => p.score || 0));
@@ -56,7 +71,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
   // Theme Styles
   const borderColor = themeColor === 'pink' ? 'border-pink-100' : themeColor === 'sky' ? 'border-sky-100' : 'border-night-pink-primary';
   const iconColor = themeColor === 'pink' ? 'text-pink-400' : themeColor === 'sky' ? 'text-sky-400' : 'text-night-pink-primary';
-  const tagClass = themeColor === 'pink' ? 'text-pink-600 bg-pink-50 border-pink-200' : themeColor === 'sky' ? 'text-sky-600 bg-sky-50 border-sky-200' : 'text-white bg-night-pink-primary border-night-pink-primary';
+  const tagClass = themeColor === 'pink' ? 'text-pink-600 bg-pink-50 border-pink-200' : themeColor === 'sky' ? 'text-sky-600 bg-sky-50 border-sky-200' : 'text-white bg-night-600 border-night-600';
   const highlightText = themeColor === 'pink' ? 'text-pink-600' : themeColor === 'sky' ? 'text-sky-600' : 'text-night-pink-primary';
   
   const askBtnClass = themeColor === 'pink' ? 'border-pink-100 text-pink-500 hover:bg-pink-50' : themeColor === 'sky' ? 'border-sky-100 text-sky-500 hover:bg-sky-50' : 'border-night-pink-primary text-night-pink-primary hover:bg-night-pink-primary/10';
@@ -168,7 +183,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
     return (
       <div className="flex flex-wrap gap-1.5 items-start content-start tag-container">
         {items.map((item, i) => (
-          <span key={i} className={`tag-item inline-block max-w-full break-words text-[10px] md:text-xs font-bold border px-2 py-1 rounded-lg leading-snug whitespace-normal ${tagClass}`}>
+          <span key={i} className={`appeal-sage tag-item inline-block max-w-full break-words text-[10px] md:text-xs font-bold border px-2 py-1 rounded-lg leading-snug whitespace-normal ${tagClass}`}>
             <TextWithFluentEmojis text={item} emojiSize={12} />
           </span>
         ))}
@@ -198,6 +213,14 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
         </div>
       )
     },
+    ...categories.map(({key,label},index)=>({
+      id:'near-'+key,label, isCalculator:false,
+      icon:<img width="22" height="22" src={'/'+key+'.png'} alt=""/>,
+      render:(p:EstateProject)=>{
+        const r=nearby(p)[index];
+        return <div className="leading-relaxed"><strong>{r.distance}</strong><div>{r.name}</div></div>
+      }
+    })),
     { id: 'selling', label: '訴求', icon: <Sparkles size={16} />, render: (p: EstateProject) => renderSellingPointTags(p.sellingPoint || '') },
     { id: 'material', label: '建材', icon: <Zap size={16} />, render: (p: EstateProject) => <div className="flex min-w-0 flex-wrap gap-1.5 tag-container">{p.materialTags ? p.materialTags.split('|').map((t, i) => <span key={i} className={`tag-item max-w-full break-words text-[10px] md:text-xs px-2 py-1 rounded border bg-stone-100 border-stone-200 text-stone-600 whitespace-normal leading-tight`}>{t.trim()}</span>) : '-'}</div> },
   ];
@@ -208,15 +231,23 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
     return true;
   });
 
-  const handleCapture = async () => {
-    if (!captureRef.current) return;
-    setIsCapturing(true);
+  function prepare() {
+    return snapshot.job ??= renderImage();
+  }
+
+  async function renderImage() {
+    const target = captureRef.current;
+    if (!target) throw new Error('PK closed');
+    // html2canvas measures the baseline in the host document with a 1px GIF.
+    // Tailwind's block image reset puts that probe below the text.
+    const probeStyle = document.createElement('style');
+    probeStyle.textContent = 'body > div > img[src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"] { display: inline-block !important; }';
 
     try {
       // 關鍵修正：等待所有字型載入完成，避免 fallback 字型導致高度計算錯誤
       await document.fonts.ready;
       await Promise.all(
-        Array.from(captureRef.current.querySelectorAll('img')).map(async (image) => {
+        Array.from(target.querySelectorAll('img')).map(async (image) => {
           if (!image.complete) {
             await new Promise<void>((resolve) => {
               image.addEventListener('load', () => resolve(), { once: true });
@@ -227,7 +258,10 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
         })
       );
 
-      const canvas = await html2canvas(captureRef.current, {
+      document.head.appendChild(probeStyle);
+      if (active.current !== snapshot || !target.isConnected) throw new Error('PK changed');
+      const canvas = await html2canvas(target, {
+        ignoreElements: el => document.body.contains(el) && !el.contains(target) && !target.contains(el),
         scale: 2, // 保持清晰度
         useCORS: true, 
         backgroundColor: null,
@@ -235,6 +269,8 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
         width: 1000, // 用戶指定寬度
         windowWidth: 1000,
         onclone: (clonedDoc) => {
+           clonedDoc.querySelector('[data-depth]')?.removeAttribute('data-depth');
+           clonedDoc.querySelector('.phone-pk')?.classList.remove('phone-pk');
            const element = clonedDoc.querySelector('.rabbit-capture-target') as HTMLElement;
            if (element) {
              // 設定精確的寬度與內距
@@ -312,7 +348,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
                
                th:not(:first-child), td:not(:first-child) { 
                  width: auto !important;
-                 vertical-align: top !important; 
+                 vertical-align: middle !important; 
                }
                
                /* === 案名顯示修正 === */
@@ -326,25 +362,19 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
                   -webkit-line-clamp: unset !important;
                }
 
-               /* === 標籤跑偏終極修正 === */
-               /* 1. 將容器改為 block，避免 Flexbox 在 Canvas 運算中的垂直對齊誤差 */
                .tag-container {
-                  display: block !important;
+                  display: flex !important;
+                  flex-wrap: wrap !important;
+                  align-items: center !important;
+                  gap: 4px !important;
                }
 
-               /* 2. 強制標籤使用 inline-block 與固定行高，確保垂直置中 */
                .tag-item {
-                  display: inline-block !important;
-                  width: auto !important;
-                  height: auto !important;
-                  /* 關鍵：鎖定行高與內距，讓文字乖乖待在中間 */
-                  line-height: 1.5 !important; 
-                  padding: 4px 8px !important;
-                  margin-right: 4px !important;
-                  margin-bottom: 4px !important;
-                  vertical-align: top !important;
-                  white-space: normal !important;
-                  /* 確保字型一致 */
+                  max-width: 100% !important;
+                  overflow-wrap: anywhere !important;
+                  line-height: 1.5 !important;
+                  /* Optical centering for the 12px export font, preserving total height. */
+                  padding: 2px 8px 6px !important;
                   font-family: 'jf-openhuninn', sans-serif !important;
                }
 
@@ -447,13 +477,29 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
         }
       });
       
-      const image = canvas.toDataURL("image/png");
+      const blob = await new Promise<Blob>((resolve,reject) =>
+        canvas.toBlob(data => data ? resolve(data) : reject(new Error('PNG encoding failed')), 'image/png'));
+      return blob;
+    } finally {
+      probeStyle.remove();
+    }
+  }
+
+  const handleCapture = async () => {
+    setIsCapturing(true);
+    try {
+      const blob = await prepare();
+      if (active.current !== snapshot || !captureRef.current) return;
+      const image = URL.createObjectURL(blob);
+      window.setTimeout(() => URL.revokeObjectURL(image), 60000);
       const link = document.createElement('a');
       link.href = image;
       link.download = `粉粉兔PK結果-${new Date().toISOString().slice(0,10)}.png`;
       link.click();
 
     } catch (error) { 
+      snapshot.job = undefined;
+      if (active.current !== snapshot) return;
       console.error("Capture failed:", error); 
       alert("哎呀！截圖失敗了，請重試看看 🐰💦"); 
     } finally { 
@@ -462,7 +508,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
   };
 
   return (
-    <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div className="phone-pk fixed inset-0 z-[3000] flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div className={`${modalBg} rounded-[2rem] w-full max-w-5xl shadow-2xl border-8 ${borderColor} flex flex-col max-h-[90vh] overflow-hidden`}>
         <div className={`flex-1 overflow-y-auto rabbit-scroll ${modalBg} relative`}>
           <div ref={captureRef} className={`rabbit-capture-target ${modalBg}`}>
@@ -495,7 +541,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
                 </thead>
                 <tbody>
                   {visibleRows.map((row, idx) => (
-                    <tr key={idx} className={`hover:bg-stone-50 transition-colors ${row.isCalculator ? 'calculator-row' : ''}`}>
+                    <tr key={idx} data-row={row.id} className={`hover:bg-stone-50 transition-colors ${row.isCalculator ? 'calculator-row' : ''}`}>
                       <td className={`sticky left-0 z-20 w-20 md:w-28 p-2 md:p-4 border-b ${stickyBorder} ${textMuted} font-bold text-xs md:text-sm ${stickyColBg} border-r ${tableBorder} shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]`}>
                         <div className="flex flex-col items-center justify-center gap-1 text-center">
                           <div className={`w-6 h-6 md:w-8 md:h-8 rounded-full ${modalBg} border ${stickyBorder} flex items-center justify-center ${iconColor} shrink-0`}>{row.icon}</div>
@@ -503,7 +549,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
                         </div>
                       </td>
                       {projects.map(p => (
-                        <td key={p.id} className={`min-w-0 break-words p-2 md:p-4 border-b ${stickyBorder} text-xs md:text-sm ${textMain} align-middle ${tableCellBg} border-l ${stickyBorder}`}>{row.render(p)}</td>
+                        <td key={p.id} data-project={p.name} className={`min-w-0 break-words p-2 md:p-4 border-b ${stickyBorder} text-xs md:text-sm ${textMain} align-middle ${tableCellBg} border-l ${stickyBorder}`}>{row.render(p)}</td>
                       ))}
                     </tr>
                   ))}
@@ -511,6 +557,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
               </table>
               </div>
             </div>
+            <p className="text-center px-3 py-2 text-xs leading-relaxed">生活機能為收錄地點中最近的直線距離，不計入跑分。學校位置不代表學區。超市、學校資料 © OpenStreetMap contributors</p>
             <div className="capture-footer-zone px-2 pb-2 md:px-4 md:pb-4">
               <div className="rabbit-review-banner mx-auto mt-4 flex max-w-2xl items-center justify-center gap-3 rounded-xl border border-pink-100 bg-pink-50/70 px-4 py-2.5 text-center shadow-sm">
                 <img src={RABBIT_REVIEW_IMAGE} alt="粉粉兔與冰冰共同檢視" className="h-14 w-20 shrink-0 object-contain" />
@@ -550,7 +597,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
            </div>
            
            <button onClick={onOpenAsk} className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl ${modalBg} border-2 ${askBtnClass} text-xs md:text-sm font-bold transition-colors shadow-sm w-full md:w-auto active:scale-95`}>
-            <MessageCircle size={16} /> 比完還不知道怎麼辦？問粉粉兔
+            <MessageCircle size={16} /> <span className="hidden md:inline">比完還不知道怎麼辦？</span>問粉粉兔
           </button>
           <button onClick={handleCapture} disabled={isCapturing} className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl ${downloadBtnClass} text-white text-xs md:text-sm font-bold transition-colors shadow-md w-full md:w-auto active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed`}>
             {isCapturing ? <><Loader2 size={16} className="animate-spin" /> 正在截圖中...</> : <><Download size={16} /> 下載 PK 結果圖</>}

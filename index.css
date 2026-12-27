@@ -117,8 +117,8 @@ textarea,
 
 /* Dark Mode Dot Pattern - Earth Style */
 .theme-dark .bg-dot-pattern {
-  background-color: #E6DEDC; /* night-800 Warm Greige */
-  background-image: radial-gradient(#728A7A 2px, transparent 2px); /* Sage Green dots */
+  background-color: #F4F5EC;
+  background-image: none;
 }
 
 /* Animations */

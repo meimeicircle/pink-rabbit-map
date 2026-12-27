@@ -28,12 +28,13 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
   }, [map]);
   const bounds = map.getBounds().pad(0.35);
   const zoom = map.getZoom();
+  const cell = desktop ? 80 : 64;
   const groups = new Map<string, EstateProject[]>();
   for (const project of projects) {
     if (project.id !== selectedId && !bounds.contains([project.lat, project.lng])) continue;
     const point = map.project([project.lat, project.lng], Math.floor(zoom));
-    const key = !desktop || zoom >= 15 || project.id === selectedId
-      ? `project-${project.id}` : `cell-${Math.floor(point.x / 80)}-${Math.floor(point.y / 80)}`;
+    const key = zoom >= 15 || project.id === selectedId
+      ? `project-${project.id}` : `cell-${Math.floor(point.x / cell)}-${Math.floor(point.y / cell)}`;
     const group = groups.get(key) ?? [];
     group.push(project);
     groups.set(key, group);
@@ -46,7 +47,9 @@ export default function ProjectMarkers({ projects, selectedId, children }: {
       html: `<div style="width:48px;height:48px;border:3px solid white;border-radius:50%;background:#ec4899;color:white;display:flex;align-items:center;justify-content:center;font-family:'jf-openhuninn',sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 5px #0003">${group.length}</div>`,
     });
     return <SmoothMarker key={key} position={center} icon={icon} eventHandlers={{ click: () => {
-      map.fitBounds(L.latLngBounds(group.map(p => L.latLng(p.lat, p.lng))), { padding: [60, 60], maxZoom: 16, animate: true });
+      const box = L.latLngBounds(group.map(p => L.latLng(p.lat, p.lng)));
+      const fit = map.getBoundsZoom(box, false, L.point(120, 120));
+      map.setView(center, Math.min(16, Math.max(zoom + 1, fit)), { animate: true });
     } }}><Tooltip>{group.length} 個建案，點擊展開</Tooltip></SmoothMarker>;
   })}</>;
 }

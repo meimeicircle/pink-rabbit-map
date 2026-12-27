@@ -1,0 +1,2 @@
+© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright
+Overpass API 2026-12-26T08:21:47Z bbox 24.85,121.1,25.22,121.7. Named supermarkets, schools and parks. Filtered and reduced to representative coordinates.

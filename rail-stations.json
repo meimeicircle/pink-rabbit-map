@@ -1,0 +1,3789 @@
+[
+  {
+    "name": "C9 旅運中心",
+    "lat": 22.6115895,
+    "lng": 120.293397,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C4 凱旋中華",
+    "lat": 22.5936154,
+    "lng": 120.3105357,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C5 夢時代",
+    "lat": 22.595005,
+    "lng": 120.3049144,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "R5 前鎮高中",
+    "lat": 22.5884118,
+    "lng": 120.3217412,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C3 前鎮之星",
+    "lat": 22.5954952,
+    "lng": 120.3153928,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "R6 凱旋",
+    "lat": 22.5970181,
+    "lng": 120.3151134,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C2 凱旋瑞田",
+    "lat": 22.5995092,
+    "lng": 120.3197512,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C7 軟體園區",
+    "lat": 22.6056852,
+    "lng": 120.3008011,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C6 經貿園區",
+    "lat": 22.6008963,
+    "lng": 120.3026381,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "R7 獅甲",
+    "lat": 22.6061802,
+    "lng": 120.3078782,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C8 高雄展覽館",
+    "lat": 22.6100962,
+    "lng": 120.2980099,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "R4 高雄國際機場",
+    "lat": 22.5701158,
+    "lng": 120.3416274,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R4A 草衙",
+    "lat": 22.5805475,
+    "lng": 120.3287686,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R3 小港",
+    "lat": 22.5645135,
+    "lng": 120.3538755,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C1 籬仔內",
+    "lat": 22.604578,
+    "lng": 120.3246121,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C37 輕軌機廠",
+    "lat": 22.6084757,
+    "lng": 120.3260515,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C36 凱旋二聖",
+    "lat": 22.6125106,
+    "lng": 120.3271484,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C12 駁二大義",
+    "lat": 22.6185185,
+    "lng": 120.2841742,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "O1 哈瑪星",
+    "lat": 22.621369,
+    "lng": 120.2748048,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "C14 哈瑪星",
+    "lat": 22.621589,
+    "lng": 120.2758281,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "O2 鹽埕埔",
+    "lat": 22.6241553,
+    "lng": 120.2840775,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "C13 駁二蓬萊",
+    "lat": 22.6204568,
+    "lng": 120.2798991,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C11 真愛碼頭",
+    "lat": 22.6193151,
+    "lng": 120.2894448,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C10 光榮碼頭",
+    "lat": 22.6167333,
+    "lng": 120.293176,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C16 文武聖殿",
+    "lat": 22.6295585,
+    "lng": 120.2806821,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C15 壽山公園",
+    "lat": 22.6265013,
+    "lng": 120.2786571,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C17 鼓山區公所",
+    "lat": 22.6359442,
+    "lng": 120.2825895,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "O4 前金",
+    "lat": 22.6289683,
+    "lng": 120.2946284,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "三塊厝",
+    "lat": 22.6392309,
+    "lng": 120.2939211,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "R8 三多商圈",
+    "lat": 22.6141528,
+    "lng": 120.3044216,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R9 中央公園",
+    "lat": 22.6248724,
+    "lng": 120.3011177,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C33 衛生局",
+    "lat": 22.625171,
+    "lng": 120.3236535,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "O5/R10 美麗島",
+    "lat": 22.6313941,
+    "lng": 120.3018602,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線／高雄紅線"
+  },
+  {
+    "name": "R11 高雄車站",
+    "lat": 22.6393352,
+    "lng": 120.3026522,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "O6 信義國小",
+    "lat": 22.6307269,
+    "lng": 120.3114522,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "O7 文化中心",
+    "lat": 22.6302695,
+    "lng": 120.3176229,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "C32 凱旋公園",
+    "lat": 22.6294128,
+    "lng": 120.322824,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "民族",
+    "lat": 22.6387002,
+    "lng": 120.3150956,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "鼓山",
+    "lat": 22.641978,
+    "lng": 120.2809263,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "C18 輕軌鼓山站",
+    "lat": 22.6420117,
+    "lng": 120.281081,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "美術館",
+    "lat": 22.6519869,
+    "lng": 120.2815509,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "C20 臺鐵美術館",
+    "lat": 22.6521144,
+    "lng": 120.2817491,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C19 馬卡道",
+    "lat": 22.6470564,
+    "lng": 120.2814412,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C21A 內惟藝術中心",
+    "lat": 22.6549695,
+    "lng": 120.2828409,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C22 聯合醫院",
+    "lat": 22.654805,
+    "lng": 120.2910873,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C21 美術館",
+    "lat": 22.6549882,
+    "lng": 120.2872544,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C23 龍華國小",
+    "lat": 22.6544819,
+    "lng": 120.2950847,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "高雄",
+    "lat": 22.6395321,
+    "lng": 120.3025585,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "R12 後驛",
+    "lat": 22.6477388,
+    "lng": 120.3032208,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R13 凹子底",
+    "lat": 22.6571226,
+    "lng": 120.3030787,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C24 愛河之心",
+    "lat": 22.6561709,
+    "lng": 120.303253,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C25 新上國小",
+    "lat": 22.6566418,
+    "lng": 120.3088043,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "R14 巨蛋",
+    "lat": 22.6656214,
+    "lng": 120.3032563,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "C26 大順民族",
+    "lat": 22.6554849,
+    "lng": 120.3154233,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C27 灣仔內",
+    "lat": 22.653543,
+    "lng": 120.31888,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C35 凱旋武昌",
+    "lat": 22.6168915,
+    "lng": 120.3268268,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C34 五權國小",
+    "lat": 22.6211709,
+    "lng": 120.32518,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "O10 衛武營",
+    "lat": 22.6251886,
+    "lng": 120.3407993,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "O11 鳳山西站",
+    "lat": 22.6253627,
+    "lng": 120.3480491,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "O8 五塊厝",
+    "lat": 22.6294745,
+    "lng": 120.3276476,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "C31 聖功醫院",
+    "lat": 22.6327993,
+    "lng": 120.3256124,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "O9 苓雅運動園區",
+    "lat": 22.6272511,
+    "lng": 120.3346396,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "C30 科工館",
+    "lat": 22.6369232,
+    "lng": 120.3271428,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "科工館",
+    "lat": 22.6370618,
+    "lng": 120.3262783,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "正義",
+    "lat": 22.6341158,
+    "lng": 120.3427383,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "O12 鳳山",
+    "lat": 22.6259919,
+    "lng": 120.3552091,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "O13 大東",
+    "lat": 22.6251921,
+    "lng": 120.3633605,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "O14 鳳山國中",
+    "lat": 22.6246291,
+    "lng": 120.3718273,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "鳳山",
+    "lat": 22.6315973,
+    "lng": 120.3566769,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "C29 樹德家商",
+    "lat": 22.6438161,
+    "lng": 120.3263305,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "C28 高雄高工",
+    "lat": 22.6497954,
+    "lng": 120.3241552,
+    "lineColor": "#80b941",
+    "lineName": "高雄環狀輕軌"
+  },
+  {
+    "name": "東海",
+    "lat": 22.3989423,
+    "lng": 120.5723161,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "林邊",
+    "lat": 22.4314927,
+    "lng": 120.5150275,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "佳冬",
+    "lat": 22.4138262,
+    "lng": 120.5475793,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "枋山",
+    "lat": 22.2672252,
+    "lng": 120.6595623,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "加祿",
+    "lat": 22.330937,
+    "lng": 120.6249792,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "內獅",
+    "lat": 22.306243,
+    "lng": 120.6436142,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "枋寮",
+    "lat": 22.3682489,
+    "lng": 120.5952894,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "鎮安",
+    "lat": 22.4579911,
+    "lng": 120.5111516,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南州",
+    "lat": 22.4918686,
+    "lng": 120.5120035,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "崁頂",
+    "lat": 22.5131585,
+    "lng": 120.5148442,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "潮州",
+    "lat": 22.5499793,
+    "lng": 120.5360618,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "OT1 大寮",
+    "lat": 22.6221173,
+    "lng": 120.3905893,
+    "lineColor": "#ef8933",
+    "lineName": "高雄橘線"
+  },
+  {
+    "name": "後庄",
+    "lat": 22.6404643,
+    "lng": 120.3910467,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "九曲堂",
+    "lat": 22.6559651,
+    "lng": 120.4212016,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "竹田",
+    "lat": 22.5865768,
+    "lng": 120.5397507,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "西勢",
+    "lat": 22.6162442,
+    "lng": 120.5265105,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "麟洛",
+    "lat": 22.6346885,
+    "lng": 120.5142967,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "歸來",
+    "lat": 22.6522748,
+    "lng": 120.5027937,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "內惟",
+    "lat": 22.6658791,
+    "lng": 120.2869788,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "左營(舊城)",
+    "lat": 22.6739898,
+    "lng": 120.2937537,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "R15 生態園區",
+    "lat": 22.6764628,
+    "lng": 120.3063428,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "新左營",
+    "lat": 22.6875679,
+    "lng": 120.3073523,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "R16 左營",
+    "lat": 22.6881662,
+    "lng": 120.309019,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R17 世運",
+    "lat": 22.7017541,
+    "lng": 120.3025096,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R18 油廠國小",
+    "lat": 22.7087537,
+    "lng": 120.3023063,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R19 楠梓科技園區",
+    "lat": 22.7187124,
+    "lng": 120.3071682,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R20 後勁",
+    "lat": 22.7223496,
+    "lng": 120.3162548,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R21 都會公園",
+    "lat": 22.7296101,
+    "lng": 120.3209273,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R22 青埔",
+    "lat": 22.7444067,
+    "lng": 120.3177237,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "R22A 橋頭糖廠",
+    "lat": 22.7535555,
+    "lng": 120.3145546,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "橋頭",
+    "lat": 22.7610975,
+    "lng": 120.3102547,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "R23 橋頭火車站",
+    "lat": 22.7609322,
+    "lng": 120.3106932,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "楠梓",
+    "lat": 22.7271409,
+    "lng": 120.324127,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "路竹",
+    "lat": 22.8538605,
+    "lng": 120.2666339,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "R24 岡山高醫",
+    "lat": 22.7807473,
+    "lng": 120.3017302,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "岡山",
+    "lat": 22.7923148,
+    "lng": 120.3004673,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "RK1 岡山車站",
+    "lat": 22.7926035,
+    "lng": 120.2990592,
+    "lineColor": "#dc3454",
+    "lineName": "高雄紅線"
+  },
+  {
+    "name": "大湖",
+    "lat": 22.8783412,
+    "lng": 120.254112,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "仁德",
+    "lat": 22.9233962,
+    "lng": 120.2405179,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "中洲",
+    "lat": 22.9039058,
+    "lng": 120.2526302,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "保安",
+    "lat": 22.9330439,
+    "lng": 120.2317049,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "長榮大學",
+    "lat": 22.9071796,
+    "lng": 120.2723678,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "沙崙",
+    "lat": 22.9238769,
+    "lng": 120.2863296,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "臺南",
+    "lat": 22.9971401,
+    "lng": 120.2133241,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大橋",
+    "lat": 23.0193759,
+    "lng": 120.2242931,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "永康",
+    "lat": 23.0385558,
+    "lng": 120.2534441,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新市",
+    "lat": 23.0682229,
+    "lng": 120.2897209,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "六塊厝",
+    "lat": 22.665782,
+    "lng": 120.4648193,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "屏東",
+    "lat": 22.6688534,
+    "lng": 120.4861261,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南科",
+    "lat": 23.1072447,
+    "lng": 120.3019684,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "善化",
+    "lat": 23.1330374,
+    "lng": 120.3066223,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "拔林",
+    "lat": 23.1727888,
+    "lng": 120.3213224,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "隆田",
+    "lat": 23.1927466,
+    "lng": 120.3194897,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "林鳳營",
+    "lat": 23.242596,
+    "lng": 120.3211345,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "柳營",
+    "lat": 23.2774311,
+    "lng": 120.3225151,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新營",
+    "lat": 23.306398,
+    "lng": 120.3233376,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "後壁",
+    "lat": 23.3661495,
+    "lng": 120.3603524,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南靖",
+    "lat": 23.4131904,
+    "lng": 120.3868344,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "水上",
+    "lat": 23.4337049,
+    "lng": 120.3996323,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "嘉義",
+    "lat": 23.4799042,
+    "lng": 120.4415839,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "嘉北",
+    "lat": 23.4998419,
+    "lng": 120.4484233,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "民雄",
+    "lat": 23.5552283,
+    "lng": 120.4316823,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大林",
+    "lat": 23.6008136,
+    "lng": 120.455979,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "石龜",
+    "lat": 23.6395621,
+    "lng": 120.4709579,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "斗南",
+    "lat": 23.6726985,
+    "lng": 120.481102,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "斗六",
+    "lat": 23.7118077,
+    "lng": 120.5411553,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "石榴",
+    "lat": 23.7317382,
+    "lng": 120.5797964,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "社頭",
+    "lat": 23.8958254,
+    "lng": 120.5804852,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "林內",
+    "lat": 23.7597748,
+    "lng": 120.6145629,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "二水",
+    "lat": 23.813291,
+    "lng": 120.6183999,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "源泉",
+    "lat": 23.7984833,
+    "lng": 120.6421333,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "田中",
+    "lat": 23.8583694,
+    "lng": 120.5915688,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "濁水",
+    "lat": 23.8345345,
+    "lng": 120.704792,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "龍泉",
+    "lat": 23.8352758,
+    "lng": 120.7500417,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "集集",
+    "lat": 23.8262675,
+    "lng": 120.7849582,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "永靖",
+    "lat": 23.9281922,
+    "lng": 120.5716408,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "員林",
+    "lat": 23.9593485,
+    "lng": 120.5696323,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大村",
+    "lat": 23.9900522,
+    "lng": 120.5605718,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "花壇",
+    "lat": 24.0249917,
+    "lng": 120.537228,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "彰化",
+    "lat": 24.081673,
+    "lng": 120.538205,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "追分",
+    "lat": 24.1202267,
+    "lng": 120.5701241,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "成功",
+    "lat": 24.1143357,
+    "lng": 120.5905597,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新烏日",
+    "lat": 24.1097839,
+    "lng": 120.6142522,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "119 高鐵臺中站",
+    "lat": 24.1100718,
+    "lng": 120.6140045,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "烏日",
+    "lat": 24.1089116,
+    "lng": 120.6224069,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "118 烏日",
+    "lat": 24.1088771,
+    "lng": 120.6248657,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "117 九德",
+    "lat": 24.1109492,
+    "lng": 120.6343411,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "116 九張犁",
+    "lat": 24.114382,
+    "lng": 120.6399052,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "大慶",
+    "lat": 24.1194255,
+    "lng": 120.6487741,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "115 大慶",
+    "lat": 24.1190562,
+    "lng": 120.6475045,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "114 豐樂公園",
+    "lat": 24.1323601,
+    "lng": 120.6464415,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "五權",
+    "lat": 24.1288086,
+    "lng": 120.666686,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大肚",
+    "lat": 24.1543321,
+    "lng": 120.5421809,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "龍井",
+    "lat": 24.1975317,
+    "lng": 120.5431394,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "沙鹿",
+    "lat": 24.2371296,
+    "lng": 120.5573677,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "清水",
+    "lat": 24.2635258,
+    "lng": 120.5688397,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "112 文心森林公園",
+    "lat": 24.1454324,
+    "lng": 120.6467169,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "113 南屯",
+    "lat": 24.1405491,
+    "lng": 120.6466919,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "111 水安宮",
+    "lat": 24.1532394,
+    "lng": 120.6467803,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "臺中",
+    "lat": 24.1370662,
+    "lng": 120.6868667,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "110 市政府",
+    "lat": 24.1620975,
+    "lng": 120.6492346,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "109 文心櫻花",
+    "lat": 24.1677802,
+    "lng": 120.6538902,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "108 文華高中",
+    "lat": 24.1715045,
+    "lng": 120.6606519,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "106 文心崇德",
+    "lat": 24.1721885,
+    "lng": 120.6849892,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "107 文心中清",
+    "lat": 24.1736991,
+    "lng": 120.6705879,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "精武",
+    "lat": 24.1493262,
+    "lng": 120.6978007,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "太原",
+    "lat": 24.1641899,
+    "lng": 120.6999517,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "105 四維國小",
+    "lat": 24.1712587,
+    "lng": 120.6932542,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "松竹",
+    "lat": 24.1798722,
+    "lng": 120.7019548,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "104 松竹",
+    "lat": 24.1807297,
+    "lng": 120.7013972,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "103 舊社",
+    "lat": 24.1822896,
+    "lng": 120.707311,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "頭家厝",
+    "lat": 24.1952609,
+    "lng": 120.7039417,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "103a 北屯總站",
+    "lat": 24.1888758,
+    "lng": 120.7087759,
+    "lineColor": "#77ae49",
+    "lineName": "台中捷運綠線"
+  },
+  {
+    "name": "潭子",
+    "lat": 24.212502,
+    "lng": 120.7058646,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "栗林",
+    "lat": 24.2345999,
+    "lng": 120.7106275,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "臺中港",
+    "lat": 24.304341,
+    "lng": 120.6026813,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "豐原",
+    "lat": 24.2545422,
+    "lng": 120.7236842,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "后里",
+    "lat": 24.3092058,
+    "lng": 120.733107,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "泰安",
+    "lat": 24.3312191,
+    "lng": 120.741782,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大甲",
+    "lat": 24.3442542,
+    "lng": 120.6272898,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "日南",
+    "lat": 24.3778315,
+    "lng": 120.6543999,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "苑裡",
+    "lat": 24.443494,
+    "lng": 120.6512083,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "三義",
+    "lat": 24.4205666,
+    "lng": 120.7742376,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "通霄",
+    "lat": 24.4917497,
+    "lng": 120.6783718,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "銅鑼",
+    "lat": 24.4863255,
+    "lng": 120.7860071,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新埔",
+    "lat": 24.5402681,
+    "lng": 120.6955034,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南勢",
+    "lat": 24.5226332,
+    "lng": 120.7914276,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "白沙屯",
+    "lat": 24.5649309,
+    "lng": 120.7079453,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "龍港",
+    "lat": 24.611907,
+    "lng": 120.758119,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "後龍",
+    "lat": 24.6162489,
+    "lng": 120.7872242,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大武",
+    "lat": 22.3654846,
+    "lng": 120.9006493,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "瀧溪",
+    "lat": 22.4609113,
+    "lng": 120.9420192,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "金崙",
+    "lat": 22.5313295,
+    "lng": 120.967496,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "太麻里",
+    "lat": 22.6189626,
+    "lng": 121.004692,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "知本",
+    "lat": 22.7101703,
+    "lng": 121.0606572,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "康樂",
+    "lat": 22.7644726,
+    "lng": 121.093311,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "臺東",
+    "lat": 22.7934597,
+    "lng": 121.1224316,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "山里",
+    "lat": 22.8618154,
+    "lng": 121.1379913,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "鹿野",
+    "lat": 22.9123929,
+    "lng": 121.1371405,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "瑞源",
+    "lat": 22.9560275,
+    "lng": 121.1592121,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "瑞和",
+    "lat": 22.9799736,
+    "lng": 121.1560924,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "關山",
+    "lat": 23.0456214,
+    "lng": 121.1644913,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "海端",
+    "lat": 23.1021207,
+    "lng": 121.1773012,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "池上",
+    "lat": 23.1263204,
+    "lng": 121.2194323,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "富里",
+    "lat": 23.1791523,
+    "lng": 121.2484471,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "東竹",
+    "lat": 23.225984,
+    "lng": 121.2782583,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "東里",
+    "lat": 23.2724277,
+    "lng": 121.303996,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "玉里",
+    "lat": 23.3315585,
+    "lng": 121.3115556,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "三民",
+    "lat": 23.4246636,
+    "lng": 121.3452414,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "瑞穗",
+    "lat": 23.497742,
+    "lng": 121.3765669,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "水里",
+    "lat": 23.8186994,
+    "lng": 120.8532677,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "車埕",
+    "lat": 23.832783,
+    "lng": 120.8663269,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "富源",
+    "lat": 23.5803194,
+    "lng": 121.3802659,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大富",
+    "lat": 23.6060341,
+    "lng": 121.3894157,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "光復",
+    "lat": 23.6663549,
+    "lng": 121.4211642,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "萬榮",
+    "lat": 23.7120001,
+    "lng": 121.4188366,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "鳳林",
+    "lat": 23.746295,
+    "lng": 121.4467128,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南平",
+    "lat": 23.7824277,
+    "lng": 121.4580926,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "林榮新光",
+    "lat": 23.8025895,
+    "lng": 121.4620218,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "豐田",
+    "lat": 23.8485329,
+    "lng": 121.4959813,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "壽豐",
+    "lat": 23.868919,
+    "lng": 121.5108113,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "平和",
+    "lat": 23.8826735,
+    "lng": 121.5207286,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "志學",
+    "lat": 23.9078171,
+    "lng": 121.5292809,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "吉安",
+    "lat": 23.9678249,
+    "lng": 121.5827939,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "花蓮",
+    "lat": 23.9926399,
+    "lng": 121.6009524,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "北埔",
+    "lat": 24.0327547,
+    "lng": 121.6013502,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "景美",
+    "lat": 24.0903947,
+    "lng": 121.610607,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "苗栗",
+    "lat": 24.5692318,
+    "lng": 120.8222649,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "豐富",
+    "lat": 24.6043992,
+    "lng": 120.826295,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大山",
+    "lat": 24.6456915,
+    "lng": 120.8036297,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "造橋",
+    "lat": 24.641736,
+    "lng": 120.8674346,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "談文",
+    "lat": 24.6565554,
+    "lng": 120.8582251,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "竹南",
+    "lat": 24.6865595,
+    "lng": 120.8807486,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "崎頂",
+    "lat": 24.7230754,
+    "lng": 120.8717398,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "榮華",
+    "lat": 24.7482649,
+    "lng": 121.0833716,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "竹東",
+    "lat": 24.7383207,
+    "lng": 121.0949025,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "內灣",
+    "lat": 24.7053464,
+    "lng": 121.1826789,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "橫山",
+    "lat": 24.7203673,
+    "lng": 121.1177404,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "九讚頭",
+    "lat": 24.7203987,
+    "lng": 121.1359862,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "合興",
+    "lat": 24.717275,
+    "lng": 121.1556969,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "富貴(南河)",
+    "lat": 24.715234,
+    "lng": 121.167674,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新城 (太魯閣)",
+    "lat": 24.1280488,
+    "lng": 121.6407022,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "崇德",
+    "lat": 24.1717336,
+    "lng": 121.6556882,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "和仁",
+    "lat": 24.2415832,
+    "lng": 121.7124635,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "和平",
+    "lat": 24.2978451,
+    "lng": 121.754702,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "漢本",
+    "lat": 24.3338033,
+    "lng": 121.7681257,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "武塔",
+    "lat": 24.4487324,
+    "lng": 121.7758937,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南澳",
+    "lat": 24.463079,
+    "lng": 121.8013418,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "東澳",
+    "lat": 24.5177786,
+    "lng": 121.830712,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "冬山",
+    "lat": 24.6368241,
+    "lng": 121.7920744,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "蘇澳新",
+    "lat": 24.6082494,
+    "lng": 121.828149,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新馬",
+    "lat": 24.6157324,
+    "lng": 121.8226786,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "羅東",
+    "lat": 24.6779776,
+    "lng": 121.7745987,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "中里",
+    "lat": 24.6950761,
+    "lng": 121.7752264,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "二結",
+    "lat": 24.7060004,
+    "lng": 121.7742103,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "宜蘭",
+    "lat": 24.7545601,
+    "lng": 121.7583109,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "永樂",
+    "lat": 24.5683884,
+    "lng": 121.8445574,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "蘇澳",
+    "lat": 24.5951769,
+    "lng": 121.8514536,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "香山",
+    "lat": 24.7629187,
+    "lng": 120.9140702,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "三姓橋",
+    "lat": 24.7872315,
+    "lng": 120.9282199,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新竹",
+    "lat": 24.8014026,
+    "lng": 120.971678,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "北新竹",
+    "lat": 24.8086305,
+    "lng": 120.9837899,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "千甲",
+    "lat": 24.8066166,
+    "lng": 121.00341,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新豐",
+    "lat": 24.8692766,
+    "lng": 120.9965344,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "竹中",
+    "lat": 24.7817132,
+    "lng": 121.0312003,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新莊",
+    "lat": 24.7880929,
+    "lng": 121.0219578,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "上員",
+    "lat": 24.7775928,
+    "lng": 121.0560224,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "六家",
+    "lat": 24.8071256,
+    "lng": 121.0394141,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "竹北",
+    "lat": 24.8391265,
+    "lng": 121.009226,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "湖口",
+    "lat": 24.9028021,
+    "lng": 121.043748,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "北湖",
+    "lat": 24.9224913,
+    "lng": 121.0559002,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "新富",
+    "lat": 24.931095,
+    "lng": 121.0675566,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "富岡",
+    "lat": 24.9340905,
+    "lng": 121.0828217,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "楊梅",
+    "lat": 24.9143522,
+    "lng": 121.1465072,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "埔心",
+    "lat": 24.9196092,
+    "lng": 121.1835301,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "平鎮",
+    "lat": 24.9429075,
+    "lng": 121.2145426,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "A19 桃園體育園區",
+    "lat": 25.0017441,
+    "lng": 121.2032715,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A18 高鐵桃園站",
+    "lat": 25.0137163,
+    "lng": 121.2141381,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A15 大園",
+    "lat": 25.0558139,
+    "lng": 121.2106496,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A22 老街溪",
+    "lat": 24.9585814,
+    "lng": 121.2193715,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "中壢",
+    "lat": 24.9533168,
+    "lng": 121.2261602,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "A21 環北",
+    "lat": 24.9671663,
+    "lng": 121.2208004,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "G01 建德興豐",
+    "lat": 24.9306709,
+    "lng": 121.2810719,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G02 仁德公園",
+    "lat": 24.9373746,
+    "lng": 121.2891699,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G03 巧克力",
+    "lat": 24.9432255,
+    "lng": 121.2974617,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G04 大湳",
+    "lat": 24.9559352,
+    "lng": 121.2989494,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G05 小大湳",
+    "lat": 24.96884,
+    "lng": 121.3013505,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "LB07 臺北大學",
+    "lat": 24.9389867,
+    "lng": 121.3671197,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB10 國華",
+    "lat": 24.9546642,
+    "lng": 121.3424459,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB12 鶯桃福德",
+    "lat": 24.966771,
+    "lng": 121.329867,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB11 永吉公園",
+    "lat": 24.9607647,
+    "lng": 121.3345021,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "鳳鳴",
+    "lat": 24.9724968,
+    "lng": 121.3367973,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "LB09 陶瓷老街",
+    "lat": 24.9525706,
+    "lng": 121.3495187,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "鶯歌",
+    "lat": 24.9545549,
+    "lng": 121.3551602,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "LB08 鶯歌車站",
+    "lat": 24.9531975,
+    "lng": 121.3564686,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB06 三峽",
+    "lat": 24.9389404,
+    "lng": 121.376487,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB05 龍埔",
+    "lat": 24.9398681,
+    "lng": 121.3846739,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB04 橫溪",
+    "lat": 24.9374685,
+    "lng": 121.3912466,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB03 長壽山",
+    "lat": 24.9441813,
+    "lng": 121.4026011,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "LB02 媽祖田",
+    "lat": 24.9534326,
+    "lng": 121.412114,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "BL01 頂埔",
+    "lat": 24.9597337,
+    "lng": 121.4194769,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "LB01 頂埔",
+    "lat": 24.9595744,
+    "lng": 121.4193821,
+    "lineColor": "#59abd6",
+    "lineName": "三鶯線"
+  },
+  {
+    "name": "BL02 永寧",
+    "lat": 24.9668719,
+    "lng": 121.4362698,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "K01 雙城",
+    "lat": 24.9463253,
+    "lng": 121.4896615,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "K02 玫瑰中國城",
+    "lat": 24.95092,
+    "lng": 121.49406,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "K03 台北小城",
+    "lat": 24.9536931,
+    "lng": 121.4993694,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "K04 耕莘安康院區",
+    "lat": 24.9544744,
+    "lng": 121.5046917,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "K05 景文科大",
+    "lat": 24.9555559,
+    "lng": 121.5104159,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "K06 安康",
+    "lat": 24.9651575,
+    "lng": 121.5172987,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "K07 陽光運動公園",
+    "lat": 24.9723085,
+    "lng": 121.5195115,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "G01 新店",
+    "lat": 24.9580672,
+    "lng": 121.5376308,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "G03A 小碧潭",
+    "lat": 24.9717696,
+    "lng": 121.5305995,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "G02 新店區公所",
+    "lat": 24.9673862,
+    "lng": 121.5413511,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "A20 興南",
+    "lat": 24.9800328,
+    "lng": 121.2164356,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "內壢",
+    "lat": 24.9725599,
+    "lng": 121.2583532,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "A17 領航",
+    "lat": 25.0241007,
+    "lng": 121.2210937,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "G06 陽明運動公園",
+    "lat": 24.980891,
+    "lng": 121.3062944,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G07 桃園車站",
+    "lat": 24.9893416,
+    "lng": 121.3135656,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "桃園",
+    "lat": 24.988726,
+    "lng": 121.3137769,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "G08 景福宮",
+    "lat": 24.9967838,
+    "lng": 121.3098001,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G09 中正力行",
+    "lat": 25.003476,
+    "lng": 121.3055278,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G10 中正大興",
+    "lat": 25.0123135,
+    "lng": 121.3003214,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G11 藝文特區",
+    "lat": 25.017392,
+    "lng": 121.2979487,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "A16 橫山",
+    "lat": 25.0364919,
+    "lng": 121.2157962,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A14a 機場旅館",
+    "lat": 25.0691793,
+    "lng": 121.2206257,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A13 機場第二航廈",
+    "lat": 25.0772273,
+    "lng": 121.2322564,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "G15 水尾",
+    "lat": 25.063188,
+    "lng": 121.2654376,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G12 蘆興埤",
+    "lat": 25.0283387,
+    "lng": 121.292827,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G14 蘆竹中正北",
+    "lat": 25.0498673,
+    "lng": 121.2758044,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "G13 南竹中正北",
+    "lat": 25.0390938,
+    "lng": 121.2822852,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "山佳",
+    "lat": 24.9726886,
+    "lng": 121.3925867,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "南樹林",
+    "lat": 24.9803684,
+    "lng": 121.4083869,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "樹林",
+    "lat": 24.9913497,
+    "lng": 121.4244132,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "O21 迴龍",
+    "lat": 25.0220786,
+    "lng": 121.4119025,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "A8 長庚醫院",
+    "lat": 25.0604744,
+    "lng": 121.3707965,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A9 林口",
+    "lat": 25.0657846,
+    "lng": 121.3614372,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A7 體育大學",
+    "lat": 25.0413317,
+    "lng": 121.3854083,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "O20 丹鳳",
+    "lat": 25.0289264,
+    "lng": 121.4226568,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "A6 泰山貴和",
+    "lat": 25.0333454,
+    "lng": 121.4229634,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A12 機場第一航廈",
+    "lat": 25.080498,
+    "lng": 121.2383976,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "G15a 菓林",
+    "lat": 25.0780092,
+    "lng": 121.2595723,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "A11 坑口",
+    "lat": 25.0864909,
+    "lng": 121.2663561,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A10 山鼻",
+    "lat": 25.0808055,
+    "lng": 121.2847775,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "V26 淡水漁人碼頭",
+    "lat": 25.1820049,
+    "lng": 121.4186124,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "BL03 土城",
+    "lat": 24.9731817,
+    "lng": 121.444391,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BL04 海山",
+    "lat": 24.9853177,
+    "lng": 121.4487858,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BL05 亞東醫院",
+    "lat": 24.9975221,
+    "lng": 121.4523632,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "浮洲",
+    "lat": 25.0041917,
+    "lng": 121.4447619,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "BL06 府中",
+    "lat": 25.0087697,
+    "lng": 121.4592803,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BL07 板橋",
+    "lat": 25.0144988,
+    "lng": 121.462992,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "板橋",
+    "lat": 25.0138099,
+    "lng": 121.4641275,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "Y16 板橋",
+    "lat": 25.0151874,
+    "lng": 121.464592,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "Y15 板新",
+    "lat": 25.0145313,
+    "lng": 121.472418,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "BL08 新埔",
+    "lat": 25.0234603,
+    "lng": 121.4683057,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "K08 新和國小",
+    "lat": 24.9834417,
+    "lng": 121.518589,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "Y08 十四張",
+    "lat": 24.9844703,
+    "lng": 121.5275892,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "K09 十四張",
+    "lat": 24.9843634,
+    "lng": 121.5273077,
+    "lineColor": "#9bad39",
+    "lineName": "安坑輕軌"
+  },
+  {
+    "name": "O01 南勢角",
+    "lat": 24.9900264,
+    "lng": 121.5088518,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "Y10 景平",
+    "lat": 24.9921502,
+    "lng": 121.5161735,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "O02 景安",
+    "lat": 24.9937859,
+    "lng": 121.5050464,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "Y11 景安",
+    "lat": 24.9933996,
+    "lng": 121.5057104,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "Y09 秀朗橋",
+    "lat": 24.9903315,
+    "lng": 121.5249012,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "Y13 橋和",
+    "lat": 25.0046042,
+    "lng": 121.4902458,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "Y14 中原",
+    "lat": 25.0081782,
+    "lng": 121.4842739,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "Y12 中和",
+    "lat": 25.0023167,
+    "lng": 121.4958503,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "O03 永安市場",
+    "lat": 25.0024105,
+    "lng": 121.5109003,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O04 頂溪",
+    "lat": 25.0136014,
+    "lng": 121.515472,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "G08 台電大樓",
+    "lat": 25.0206688,
+    "lng": 121.5282083,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "O19 輔大",
+    "lat": 25.032722,
+    "lng": 121.4352746,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O18 新莊",
+    "lat": 25.0363332,
+    "lng": 121.4533591,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "Y17 新埔民生",
+    "lat": 25.0261266,
+    "lng": 121.4666661,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "BL09 江子翠",
+    "lat": 25.0304238,
+    "lng": 121.4727783,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "Y18 頭前庄",
+    "lat": 25.0399026,
+    "lng": 121.4603193,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "O17 頭前庄",
+    "lat": 25.0395009,
+    "lng": 121.4613873,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "Y19 幸福",
+    "lat": 25.0499888,
+    "lng": 121.459967,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "O16 先嗇宮",
+    "lat": 25.0464284,
+    "lng": 121.4716805,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "A5 泰山",
+    "lat": 25.0532646,
+    "lng": 121.4395522,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "A4 新莊副都心",
+    "lat": 25.05921,
+    "lng": 121.4457893,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "Y20 新北產業園區",
+    "lat": 25.0612686,
+    "lng": 121.4598089,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "A3 新北產業園區",
+    "lat": 25.061706,
+    "lng": 121.4589414,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "萬華",
+    "lat": 25.0334399,
+    "lng": 121.4999266,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "BL10 龍山寺",
+    "lat": 25.0352844,
+    "lng": 121.4995813,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "G11 小南門",
+    "lat": 25.035901,
+    "lng": 121.5108064,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "O05／G09 古亭",
+    "lat": 25.0267154,
+    "lng": 121.5227215,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線／松山新店線"
+  },
+  {
+    "name": "R08／G10 中正紀念堂",
+    "lat": 25.0336955,
+    "lng": 121.5175455,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線／松山新店線"
+  },
+  {
+    "name": "O06／R07 東門",
+    "lat": 25.0338425,
+    "lng": 121.5292584,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線／淡水信義線"
+  },
+  {
+    "name": "G12／BL11 西門",
+    "lat": 25.0427128,
+    "lng": 121.5086081,
+    "lineColor": "#008659",
+    "lineName": "松山新店線／板南線"
+  },
+  {
+    "name": "R09 台大醫院",
+    "lat": 25.0416464,
+    "lng": 121.5161808,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "G13 北門",
+    "lat": 25.0493991,
+    "lng": 121.5103289,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "A1 台北車站",
+    "lat": 25.0487037,
+    "lng": 121.5143449,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "R10／BL12 台北車站",
+    "lat": 25.0462432,
+    "lng": 121.5174745,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線／板南線"
+  },
+  {
+    "name": "臺北",
+    "lat": 25.0479308,
+    "lng": 121.5170046,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "BL13 善導寺",
+    "lat": 25.0447619,
+    "lng": 121.5234226,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "A2 三重",
+    "lat": 25.0546641,
+    "lng": 121.482813,
+    "lineColor": "#8246af",
+    "lineName": "機場線"
+  },
+  {
+    "name": "O15 三重",
+    "lat": 25.0559777,
+    "lng": 121.4853768,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O14 菜寮",
+    "lat": 25.0602676,
+    "lng": 121.4921055,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O13 台北橋",
+    "lat": 25.0631779,
+    "lng": 121.5005513,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O51 三和國中",
+    "lat": 25.076814,
+    "lng": 121.4863784,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O50 三重國小",
+    "lat": 25.0700034,
+    "lng": 121.4973001,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O12 大橋頭",
+    "lat": 25.063198,
+    "lng": 121.5126944,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "R11／G14 中山",
+    "lat": 25.0526256,
+    "lng": 121.5203914,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線／松山新店線"
+  },
+  {
+    "name": "R12 雙連",
+    "lat": 25.057632,
+    "lng": 121.5206986,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R13／O11 民權西路",
+    "lat": 25.0628506,
+    "lng": 121.519403,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線／中和新蘆線"
+  },
+  {
+    "name": "O10 中山國小",
+    "lat": 25.062674,
+    "lng": 121.5265984,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "R14 圓山",
+    "lat": 25.0714175,
+    "lng": 121.5201361,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "G03 七張",
+    "lat": 24.9750221,
+    "lng": 121.5429203,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "G04 大坪林",
+    "lat": 24.9829295,
+    "lng": 121.5413291,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "Y07 大坪林",
+    "lat": 24.9828172,
+    "lng": 121.5416446,
+    "lineColor": "#e3bd00",
+    "lineName": "環狀線"
+  },
+  {
+    "name": "G05 景美",
+    "lat": 24.9927122,
+    "lng": 121.5407055,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "BR03 萬芳社區",
+    "lat": 24.9986089,
+    "lng": 121.5681226,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR02 木柵",
+    "lat": 24.9982458,
+    "lng": 121.5731834,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR01 動物園",
+    "lat": 24.9983168,
+    "lng": 121.5794478,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "G06 萬隆",
+    "lat": 25.0019033,
+    "lng": 121.5390234,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "G07 公館",
+    "lat": 25.0149166,
+    "lng": 121.534264,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "BR07 六張犁",
+    "lat": 25.0238183,
+    "lng": 121.5531211,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR04 萬芳醫院",
+    "lat": 24.9994306,
+    "lng": 121.558138,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR05 辛亥",
+    "lat": 25.0054814,
+    "lng": 121.5570598,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR06 麟光",
+    "lat": 25.0184395,
+    "lng": 121.5589054,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "R06 大安森林公園",
+    "lat": 25.0335619,
+    "lng": 121.5352793,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "BR08 科技大樓",
+    "lat": 25.0261012,
+    "lng": 121.5434596,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR09／R05 大安",
+    "lat": 25.0333294,
+    "lng": 121.5435546,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線／淡水信義線"
+  },
+  {
+    "name": "R04 信義安和",
+    "lat": 25.0331302,
+    "lng": 121.5527328,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "BL14／O07 忠孝新生",
+    "lat": 25.04229,
+    "lng": 121.5328383,
+    "lineColor": "#005eb8",
+    "lineName": "板南線／中和新蘆線"
+  },
+  {
+    "name": "BR10／BL15 忠孝復興",
+    "lat": 25.0415409,
+    "lng": 121.5437706,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線／板南線"
+  },
+  {
+    "name": "BL16 忠孝敦化",
+    "lat": 25.0415086,
+    "lng": 121.549479,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "R03 台北101/世貿",
+    "lat": 25.0329794,
+    "lng": 121.5624453,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R02 象山",
+    "lat": 25.0328676,
+    "lng": 121.5697576,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R01 廣慈/奉天宮",
+    "lat": 25.0374683,
+    "lng": 121.5823111,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "BL17 國父紀念館",
+    "lat": 25.0413418,
+    "lng": 121.5573918,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BL18 市政府",
+    "lat": 25.0411283,
+    "lng": 121.5660998,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BL19 永春",
+    "lat": 25.0408761,
+    "lng": 121.5757045,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "松山",
+    "lat": 25.0491542,
+    "lng": 121.5781643,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "BL20 後山埤",
+    "lat": 25.0447413,
+    "lng": 121.5823224,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "G19 松山",
+    "lat": 25.0500706,
+    "lng": 121.5774743,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "O08／G15 松江南京",
+    "lat": 25.0520141,
+    "lng": 121.5330358,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線／松山新店線"
+  },
+  {
+    "name": "O09 行天宮",
+    "lat": 25.0594133,
+    "lng": 121.5331615,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "BR11／G16 南京復興",
+    "lat": 25.051836,
+    "lng": 121.5439651,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線／松山新店線"
+  },
+  {
+    "name": "G17 台北小巨蛋",
+    "lat": 25.0516857,
+    "lng": 121.5514989,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "BR12 中山國中",
+    "lat": 25.0606868,
+    "lng": 121.5442019,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR13 松山機場",
+    "lat": 25.063086,
+    "lng": 121.5516137,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "G18 南京三民",
+    "lat": 25.0514279,
+    "lng": 121.5643061,
+    "lineColor": "#008659",
+    "lineName": "松山新店線"
+  },
+  {
+    "name": "BL21 昆陽",
+    "lat": 25.0504897,
+    "lng": 121.5933161,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BL22 南港",
+    "lat": 25.0520905,
+    "lng": 121.607192,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "南港",
+    "lat": 25.0528686,
+    "lng": 121.6072576,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "BR21 葫洲",
+    "lat": 25.0726385,
+    "lng": 121.6073633,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BL23 南港展覽館",
+    "lat": 25.0545687,
+    "lng": 121.6172189,
+    "lineColor": "#005eb8",
+    "lineName": "板南線"
+  },
+  {
+    "name": "BR24 南港展覽館",
+    "lat": 25.0553158,
+    "lng": 121.617896,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR23 南港軟體園區",
+    "lat": 25.0599458,
+    "lng": 121.6158969,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR22 東湖",
+    "lat": 25.0674198,
+    "lng": 121.6116099,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "O53 三民高中",
+    "lat": 25.0855048,
+    "lng": 121.4732993,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "O54 蘆洲",
+    "lat": 25.091278,
+    "lng": 121.465104,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "R25 關渡",
+    "lat": 25.1257006,
+    "lng": 121.4671419,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "O52 徐匯中學",
+    "lat": 25.0803359,
+    "lng": 121.4802265,
+    "lineColor": "#ec9714",
+    "lineName": "中和新蘆線"
+  },
+  {
+    "name": "R15 劍潭",
+    "lat": 25.0842913,
+    "lng": 121.5249806,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R16 士林",
+    "lat": 25.0934949,
+    "lng": 121.5262468,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R17 芝山",
+    "lat": 25.1030034,
+    "lng": 121.5225195,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R21 奇岩",
+    "lat": 25.1256031,
+    "lng": 121.5011369,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R19 石牌",
+    "lat": 25.1146071,
+    "lng": 121.5155232,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R18 明德",
+    "lat": 25.1098593,
+    "lng": 121.5187693,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R20 唭哩岸",
+    "lat": 25.1209048,
+    "lng": 121.5061304,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R26 竹圍",
+    "lat": 25.1369727,
+    "lng": 121.4595099,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R24 忠義",
+    "lat": 25.1309506,
+    "lng": 121.473374,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R27 紅樹林",
+    "lat": 25.1544087,
+    "lng": 121.4588321,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "V01 紅樹林",
+    "lat": 25.15544,
+    "lng": 121.4589125,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "R28 淡水",
+    "lat": 25.1677828,
+    "lng": 121.4455744,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "V02 竿蓁林",
+    "lat": 25.1621824,
+    "lng": 121.456225,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V03 淡金鄧公",
+    "lat": 25.1693035,
+    "lng": 121.4608263,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V04 淡江大學",
+    "lat": 25.1770757,
+    "lng": 121.4559765,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V05 淡金北新",
+    "lat": 25.1812144,
+    "lng": 121.452165,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "R23 復興崗",
+    "lat": 25.1374895,
+    "lng": 121.4854979,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R22 北投",
+    "lat": 25.1319307,
+    "lng": 121.4985934,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "R22A 新北投",
+    "lat": 25.1369644,
+    "lng": 121.5031693,
+    "lineColor": "#e3002c",
+    "lineName": "淡水信義線"
+  },
+  {
+    "name": "BR14 大直",
+    "lat": 25.0798652,
+    "lng": 121.5474402,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR15 劍南路",
+    "lat": 25.0848493,
+    "lng": 121.5556531,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR16 西湖",
+    "lat": 25.0821916,
+    "lng": 121.5673156,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR17 港墘",
+    "lat": 25.0800727,
+    "lng": 121.5752034,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR18 文德",
+    "lat": 25.0785562,
+    "lng": 121.5849416,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR19 內湖",
+    "lat": 25.0834972,
+    "lng": 121.5941892,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "BR20 大湖公園",
+    "lat": 25.0837613,
+    "lng": 121.602341,
+    "lineColor": "#b57a2d",
+    "lineName": "文湖線"
+  },
+  {
+    "name": "V27 沙崙",
+    "lat": 25.18745,
+    "lng": 121.41719,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V28 臺北海洋大學",
+    "lat": 25.1911611,
+    "lng": 121.426285,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V09 濱海沙崙",
+    "lat": 25.1904655,
+    "lng": 121.4316345,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V08 濱海義山",
+    "lat": 25.1897184,
+    "lng": 121.4373723,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V06 新市一路",
+    "lat": 25.1838978,
+    "lng": 121.4481232,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V07 淡水行政中心",
+    "lat": 25.1889533,
+    "lng": 121.4445041,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V10 淡海新市鎮",
+    "lat": 25.1956548,
+    "lng": 121.4324753,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "V11 崁頂",
+    "lat": 25.2009501,
+    "lng": 121.434621,
+    "lineColor": "#cd313a",
+    "lineName": "淡海輕軌"
+  },
+  {
+    "name": "四城",
+    "lat": 24.7868587,
+    "lng": 121.7629029,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "礁溪",
+    "lat": 24.826803,
+    "lng": 121.7754851,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "頂埔",
+    "lat": 24.8439541,
+    "lng": 121.8089699,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "頭城",
+    "lat": 24.8590462,
+    "lng": 121.822294,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "外澳",
+    "lat": 24.8836351,
+    "lng": 121.84554,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "龜山",
+    "lat": 24.9050658,
+    "lng": 121.8687456,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大溪",
+    "lat": 24.9383628,
+    "lng": 121.8898064,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大里",
+    "lat": 24.9667612,
+    "lng": 121.9225152,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "菁桐",
+    "lat": 25.023978,
+    "lng": 121.7238692,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "汐科",
+    "lat": 25.0628293,
+    "lng": 121.6486238,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "汐止",
+    "lat": 25.0674211,
+    "lng": 121.6606848,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "平溪",
+    "lat": 25.0256629,
+    "lng": 121.7400116,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "嶺腳",
+    "lat": 25.0295899,
+    "lng": 121.7484854,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "望古",
+    "lat": 25.0345064,
+    "lng": 121.7635976,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "十分",
+    "lat": 25.0410902,
+    "lng": 121.7752471,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "大華",
+    "lat": 25.0498565,
+    "lng": 121.7974777,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "三貂嶺",
+    "lat": 25.0661013,
+    "lng": 121.8223757,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "五堵",
+    "lat": 25.0779051,
+    "lng": 121.6676308,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "百福",
+    "lat": 25.0781714,
+    "lng": 121.694768,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "七堵",
+    "lat": 25.0929751,
+    "lng": 121.7138567,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "八堵",
+    "lat": 25.1084954,
+    "lng": 121.7290072,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "基隆",
+    "lat": 25.1330324,
+    "lng": 121.7392299,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "暖暖",
+    "lat": 25.1022172,
+    "lng": 121.7407264,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "四腳亭",
+    "lat": 25.1026362,
+    "lng": 121.7618206,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "三坑",
+    "lat": 25.1222174,
+    "lng": 121.7420983,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "猴硐",
+    "lat": 25.0870188,
+    "lng": 121.8272142,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "瑞芳",
+    "lat": 25.1090106,
+    "lng": 121.8065585,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "八斗子",
+    "lat": 25.135287,
+    "lng": 121.8029581,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "海科館",
+    "lat": 25.1374024,
+    "lng": 121.8000503,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "石城",
+    "lat": 24.9783178,
+    "lng": 121.9454217,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "貢寮",
+    "lat": 25.0218121,
+    "lng": 121.9088262,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "福隆",
+    "lat": 25.015692,
+    "lng": 121.9445761,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "雙溪",
+    "lat": 25.0388277,
+    "lng": 121.8669739,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "牡丹",
+    "lat": 25.0585151,
+    "lng": 121.8520609,
+    "lineColor": "#1f3d7a",
+    "lineName": "台鐵"
+  },
+  {
+    "name": "G15b 坑口",
+    "lat": 25.0864909,
+    "lng": 121.2663561,
+    "lineColor": "#009e60",
+    "lineName": "桃捷綠線"
+  },
+  {
+    "name": "LG14",
+    "lat": 24.9839,
+    "lng": 121.4263,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG15",
+    "lat": 24.9822,
+    "lng": 121.419,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG16",
+    "lat": 24.9875,
+    "lng": 121.4155,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG17",
+    "lat": 24.9945,
+    "lng": 121.4196,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG18",
+    "lat": 25.0009,
+    "lng": 121.425,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG19",
+    "lat": 25.0085,
+    "lng": 121.416,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG20",
+    "lat": 25.01528,
+    "lng": 121.4107,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  },
+  {
+    "name": "LG21",
+    "lat": 25.02208,
+    "lng": 121.4119,
+    "lineName": "萬大中和線",
+    "lineColor": "#9BCE6D"
+  }
+]

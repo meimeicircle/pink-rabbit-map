@@ -1,0 +1,142 @@
+.guide-stats {padding-top:14px}
+.guide-stats>div,.guide-features>div {position:relative;box-shadow:0 3px 0 #52334810,0 6px 12px #52334809}
+.guide-stats>div:before {content:"";position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--dot,#9a90ed);box-shadow:inset 0 2px 2px #fff8,inset 0 -2px 1px #0001}
+.guide-stats>div:nth-child(2){--dot:#58bca9}
+.guide-stats>div:nth-child(3){--dot:#ff84a7}
+.guide-stats>div:nth-child(4){--dot:#efac55}
+.guide-features>div>div:first-child{border-bottom:1px dashed currentColor;padding-bottom:8px}
+header.town-brand[class] {
+  background:#fffcf7;border-bottom:1px solid #eadfd7;
+  box-shadow:0 2px 9px #59392809;padding-block:10px;gap:8px
+}
+.town-brand .brand-home{gap:12px;min-width:0}
+.brand-mascot{width:60px;height:60px;border-radius:50%;background:#f9e9e6}
+.brand-mascot>img{transform:scale(1.13);filter:drop-shadow(0 2px 2px #693a321a)}
+.brand-pin{position:absolute;bottom:1%;right:-3%;width:36%;height:36%;color:#cf5377;stroke:#fffcf7;stroke-width:1.5;z-index:21}
+header.town-brand .brand-type h1{display:flex;align-items:center;white-space:nowrap;color:#493737;font-weight:900;font-size:26px;letter-spacing:.015em;line-height:1.2;text-shadow:none}
+.brand-type h1 span{color:#c44469}
+.brand-type h1 small{background:#fae4e7;color:#a43655;font-size:.51em;letter-spacing:0;border-radius:999px;margin-left:.45em;padding:.26em .55em}
+.brand-type>div{color:#975c65;font-size:11px;letter-spacing:.24em;font-weight:800;margin-top:4px}
+header.town-brand[class]>div:last-child button{background:#fffefa;border:1px solid #e9ded6;box-shadow:0 2px 4px #502c230a;color:#504342}
+header.town-brand[class]>div:last-child button:hover{background:#f7eee6}
+.town-brand button:first-child svg{color:#52799c}
+.town-brand button:nth-child(2) svg{color:#517b62}
+.town-brand button:last-child svg{color:#af6735}
+[data-depth=sky] .town-brand .brand-type h1 span{color:#387299}
+[data-depth=sky] .brand-type>div{color:#577590}
+[data-depth=dark] header.town-brand{background:#405e51;border-color:#314c40}
+[data-depth=dark] .town-brand .brand-type h1{color:#26382e}
+[data-depth=dark] .town-brand .brand-type h1 span,[data-depth=dark] .brand-type>div{color:#efafbb}
+.gh-life{--accent:#476d54;--wash:#e3ede1}
+.gh-region{--accent:#466681;--wash:#e0ebf4}
+.gh-manual{--accent:#965827;--wash:#fae6cf}
+.guide-heading{display:flex;align-items:center;flex:none;gap:16px;padding:15px 22px;background:#fffcf7;border-bottom:1px solid #e8e0d9;color:#373235}
+.gh-copy{flex:1;min-width:0}
+.guide-heading small{display:flex;gap:8px;align-items:center;color:var(--accent);font-size:10px;letter-spacing:.18em;font-weight:800}
+.guide-heading small:before{content:"";width:18px;height:4px;border-radius:6px;background:currentColor;opacity:.68}
+.guide-heading h2{font-size:25px;line-height:1.3;font-weight:900;color:#373235;text-shadow:none;margin-top:4px;overflow-wrap:anywhere}
+.guide-heading p{margin:5px 0 0;color:#675e5a;font-size:14px;line-height:1.5}
+.gh-scene{width:148px;height:88px;position:relative;flex:none;isolation:isolate}
+.gh-life .gh-scene{width:104px;height:76px}
+
+.gh-scene img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #53372614)}
+.guide-heading button{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;flex:none;background:var(--wash);color:var(--accent)}
+.guide-heading button:hover{filter:brightness(.96)}
+@media(max-width:767px){
+  header.town-brand[class]{padding:8px 10px;gap:4px}
+  header.town-brand .brand-mascot{width:clamp(30px,10vw,44px);height:clamp(30px,10vw,44px)}
+  header.town-brand .brand-type h1{font-size:clamp(13px,4.3vw,20px)}
+  .brand-type>div{font-size:clamp(8px,2.45vw,10px);letter-spacing:.16em;margin-top:2px}
+  header.town-brand[class]>div:last-child button{width:clamp(34px,10vw,42px);height:40px;justify-content:center;padding:0}
+  .guide-heading{gap:8px;padding:11px 14px}
+  .guide-heading h2{font-size:clamp(16px,4.9vw,21px);margin-top:2px}
+  .guide-heading small{font-size:9px;letter-spacing:.12em}
+  .guide-heading p{font-size:12px;margin-top:3px}
+  .guide-heading .gh-scene{width:clamp(60px,20vw,92px);height:59px}
+  .guide-heading button{width:36px;height:36px}
+  .guide-stats>div{padding:8px 12px}
+}
+.brand-caption{font-size:13px;font-weight:700;letter-spacing:.045em;color:#80515e;background:#fff9f6;border:1px solid #efd8da;border-radius:30px;padding:4px 14px;white-space:nowrap}
+.brand-type .brand-caption{font-size:11px;letter-spacing:.015em;line-height:1.3;padding:0;border:0;background:none;color:#725653;margin-top:2px}
+[data-depth=dark] .brand-type .brand-caption{color:#eddbd5}
+.brand-type>div[lang]{margin-top:1px;line-height:1.25}
+.welcome-model{position:relative;width:clamp(145px,26dvh,218px);aspect-ratio:1.12;margin-bottom:8px}
+.welcome-model:before{content:"";position:absolute;inset:90% 9% 1%;background:#86435b20;border-radius:50%;filter:blur(5px)}
+.welcome-model img{position:absolute;width:100%;height:auto;bottom:-5%;filter:drop-shadow(0 3px 3px #81413418)}
+@media(prefers-reduced-motion:no-preference){
+  .welcome-model img{animation:fenHop 2.6s ease-in-out infinite}
+}
+@keyframes fenHop{0%,38%,100%{transform:translateY(0)}16%{transform:translateY(-5%)}26%{transform:translateY(0)}32%{transform:translateY(-1.5%)}}
+@media(max-width:767px){
+  .brand-type .brand-caption{font-size:clamp(8px,2.42vw,10px);letter-spacing:0}
+  header.town-brand[class]{padding-block:6px}
+}
+.region-overview .region-metrics svg{color:#c68a33}
+.region-metrics>div:nth-child(2) svg{color:#5b9475}
+.region-metrics>div:nth-child(3) svg{color:#8d77b4}
+.region-metrics>div:nth-child(4) svg{color:#5680a1}
+.region-leaders b{display:inline-block;margin-left:3px;white-space:nowrap;border-radius:8px;padding:1px 5px}
+.region-leaders [data-rank=rose]{color:#ac2855;background:#ffe4ee}
+.region-leaders [data-rank=tea]{color:#805026;background:#f7e8d3}
+.region-leaders [data-rank=mist]{color:#445670;background:#e2eaf4}
+[data-depth]:not([data-depth=dark]) .region-overview .region-metrics .inset-data,
+[data-depth]:not([data-depth=dark]) .guide-stats .inset-data{background:#faf9f8;border-color:#eee9e7;box-shadow:inset 0 2px 5px #54311c0e}
+[data-depth]:not([data-depth=dark]) :is(.region-metrics,.guide-stats) .inset-data>div:last-child{color:#453d3b}
+[data-depth]:not([data-depth=dark]) .region-overview .region-leaders{background:#f1f6fa;border-color:#e2ebf2;box-shadow:inset 0 2px 5px #3857680e}
+[data-depth]:not([data-depth=dark]) .region-overview .region-leaders>div:first-child{color:#476783}
+[data-depth]:not([data-depth=dark]) .region-overview .region-leaders .raised-label{background:white;color:#493f3c;border-color:#dfe8ef;box-shadow:0 2px 3px #38576812}
+[data-depth]:not([data-depth=dark]) .region-overview .region-tags .raised-label{background:linear-gradient(#fbf8f5,#f1e9e4);border-color:#e6d7ce;color:#5c4b43;font-weight:500;border-radius:8px;box-shadow:inset 0 1px white,0 2px 2px #73443220}
+.welcome-model img.bing-cover{height:100%;object-fit:contain;bottom:0}
+[data-depth=sky] .brand-mascot{background:#dbeaf6}
+[data-depth=sky] .brand-pin{color:#4078ac}
+[data-depth=sky] .gh-scene img{transform:scale(1.08)}
+[data-depth=dark] .brand-mascot{background:#e4ebe0}
+[data-depth=dark] .brand-pin{color:#557667}
+[data-depth=dark] .town-brand .brand-type h1 span,[data-depth=dark] .brand-type>div{color:#512c3a}
+[data-depth=dark] .town-brand .brand-type .brand-caption{color:#26382e}
+
+.guide-heading.gh-life{padding-inline:14px;gap:8px;container-type:inline-size}
+.gh-life .gh-copy h2{white-space:nowrap;font-size:clamp(14px,5.7cqi,22px)}
+.gh-life .gh-copy small{letter-spacing:.08em;font-size:9px}
+.gh-life .gh-scene{width:min(28cqi,105px)}
+.gh-scene img{transform:scale(1.12)}
+.gh-region .gh-scene img{transform:scale(1.2)}
+@container (max-width:260px){.gh-life .gh-scene{width:22cqi}.gh-life .gh-copy small:before{display:none}}
+.follow-intro{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:stretch;gap:14px;max-width:100%;text-align:left}
+.follow-art{position:relative;overflow:hidden}
+/* Align the visible heart and feet, excluding transparent PNG margins. */
+.follow-art img{position:absolute;top:50%;left:50%;width:123%;height:141%;max-width:none;object-fit:contain;transform:translate(-46%,-54%)}
+@media(max-width:540px){
+  .follow-intro{grid-template-columns:clamp(70px,22vw,105px) minmax(0,1fr);gap:9px}
+  .follow-intro h3{margin-bottom:6px}
+}
+
+[data-depth=dark] .brand-type h1 small{background:#d987a0;color:#391b26}
+[data-depth=dark] .brand-type h1 span{color:#512c3a}
+[data-depth=dark] input::placeholder{color:#536658;opacity:1}
+[data-depth=dark] .text-night-pink-primary{color:#365643}
+[data-depth=dark] :is(.bg-night-600,.bg-night-pink-primary).text-white{color:#091710}
+[data-depth=dark] button.bg-night-600:hover,[data-depth=dark] button.bg-night-pink-primary:hover{background:#45594f;color:white}
+[data-depth=dark] .bg-night-700:hover.text-night-pink-primary{color:#34483d}
+[data-depth=dark] .brand-mascot{background:#f0f0e7}
+
+@media (max-height: 540px) {
+  .install-desktop { display: none }
+  .region-window[class] { height: 94dvh }
+  .region-window .gh-region, .region-window > header + div.shrink-0 { padding: 6px 14px }
+  .region-window .gh-region .gh-scene { height: 48px; width: 90px }
+  .region-window .gh-region h2 { font-size: 19px; margin: 0 }
+  .region-window .gh-region small, .region-window .guide-stats > div:before { display: none }
+  .region-window .gh-region p { font-size: 12px; margin: 0 }
+  .region-window .guide-stats { grid-template-columns: repeat(4,minmax(0,1fr)); padding: 6px 14px; gap: 6px }
+  .region-window .guide-stats > div { padding: 4px 8px }
+  .region-window .guide-stats > div > div:last-child { font-size: 16px; line-height: 1.3 }
+  main > div:has(> .phone-search) { overflow-y: auto }
+  .phone-search + .rabbit-scroll { flex: none; overflow: visible }
+}
+
+[data-depth=dark] .town-brand .brand-type h1,
+[data-depth=dark] .town-brand .brand-type .brand-caption {color:#fffdf4}
+[data-depth=dark] .town-brand .brand-type h1 span,
+[data-depth=dark] .town-brand .brand-type>div {color:#ffd0d9}
+[data-depth=dark] .appeal-sage.bg-night-600.text-white {background:#486556;color:white;border-color:#405c4c}

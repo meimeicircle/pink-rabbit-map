@@ -1,7 +1,6 @@
 
 import React from 'react';
 import { X, ExternalLink, MessageCircle } from 'lucide-react';
-import { RABBIT_AVATAR_URL } from '../constants';
 import { ThemeColor } from '../App';
 import { FluentEmoji } from '../utils/fluentEmoji';
 
@@ -29,26 +28,23 @@ const AskRabbitModal: React.FC<AskRabbitModalProps> = ({ isOpen, onClose, themeC
   const textMuted = 'text-stone-600';
   const textSub = 'text-stone-500';
   const borderColor = themeColor === 'pink' ? 'border-pink-100' : themeColor === 'sky' ? 'border-sky-100' : 'border-night-pink-primary/30';
-  const circleBorder = themeColor === 'pink' ? 'border-pink-200' : themeColor === 'sky' ? 'border-sky-200' : 'border-night-pink-primary';
 
   return (
     <div className="fixed inset-0 z-[4000] flex items-center justify-center bg-stone-900/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div className={`${modalBg} rounded-[2rem] w-full max-w-md shadow-2xl border-4 ${borderColor} flex flex-col relative overflow-hidden`}>
+      <div className={`${modalBg} rounded-[2rem] w-full max-w-md shadow-2xl border-4 ${borderColor} flex flex-col relative max-h-[92dvh] overflow-y-auto`}>
         
         {/* Header */}
         <div className={`${headerBg} p-6 text-center relative`}>
           <button 
-            onClick={onClose}
+            aria-label="關閉" onClick={onClose}
             className={`absolute top-4 right-4 p-2 bg-white/50 hover:bg-white text-stone-400 hover:text-stone-600 rounded-full transition-colors`}
           >
             <X size={20} />
           </button>
           
-          <div className={`${modalBg} w-20 h-20 rounded-full mx-auto p-1 shadow-md border-2 ${circleBorder} mb-3`}>
-             <img src={RABBIT_AVATAR_URL} alt="Rabbit" className="w-full h-full object-cover" />
-          </div>
+          <img src="/fen-thumbs-up.png" alt="" className="mx-auto object-contain" style={{width:'clamp(110px,20dvh,148px)',aspectRatio:'1',marginBlock:'-12px -4px'}} />
           <h2 className={`text-2xl font-bold ${textMain} mb-1`}>粉粉兔讓你問</h2>
-          <p className={`text-xs ${themeColor === 'pink' ? 'text-pink-500' : themeColor === 'sky' ? 'text-sky-500' : 'text-night-pink-primary'} font-bold bg-white/80 inline-block px-3 py-1 rounded-full shadow-sm`}>
+          <p className={`text-xs ${themeColor === 'pink' ? 'text-pink-700' : themeColor === 'sky' ? 'text-sky-800' : 'text-[#285344]'} font-bold bg-white/80 inline-block px-3 py-1 rounded-full shadow-sm`}>
             有問一定有回應 不知道也會直接說不知道 XD
           </p>
         </div>

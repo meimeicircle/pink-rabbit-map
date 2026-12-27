@@ -1,0 +1,25 @@
+.score-run { width:100%; padding:105px 36px 4px; text-align:center; color:#c32d68; font-weight:bold; font-size:14px }
+.score-track { position:relative; height:12px; border-radius:20px; background:#ffdae6; box-shadow:inset 0 2px 3px #ba305521,0 0 0 3px #fff9; margin-bottom:16px }
+.score-fill { height:100%; transform-origin:left; border-radius:inherit; background:linear-gradient(90deg,#ffa1b9,#ff4386); animation:pkFill 1266.67ms 200ms linear both }
+.score-runner { position:absolute; bottom:4px; width:100%; height:0; animation:pkMove 1266.67ms 200ms linear both }
+.score-pose { position:absolute; bottom:0; left:-46px; width:92px; height:92px; overflow:hidden; transform-origin:50% 90%; animation:pkCrouch 200ms,pkHop 126.67ms 200ms 10,pkStop 200ms 1466.67ms }
+.score-frames { display:flex; animation:pkStride 253.33ms 200ms steps(5,end) 5 }
+.score-frames img { flex:0 0 100%; width:100%; height:100%; object-fit:contain }
+.score-runner i { position:absolute; bottom:23px; left:-26px; color:#ffaf25; font-style:normal; opacity:0; animation:pkDust 253.33ms 240ms 5 }
+.score-runner i:nth-child(2) { bottom:9px; color:#ff6a99; animation-delay:320ms; font-size:11px }
+.score-runner i:nth-child(3) { bottom:31px; animation-delay:400ms; font-size:10px }
+.score-pop { animation:pkReveal 333.33ms both }
+@keyframes pkFill { from {transform:scaleX(0)} to {transform:scaleX(1)} }
+@keyframes pkMove { from {transform:translateX(0)} to {transform:translateX(100%)} }
+@keyframes pkStride { from {transform:translateX(-100%)} to {transform:translateX(-600%)} }
+@keyframes pkCrouch { 65% { transform:scale(1.08,.83) rotate(5deg) } }
+@keyframes pkHop { 50% { transform:translateY(-6px) rotate(4deg) } }
+@keyframes pkStop { 35% { transform:translateX(5px) rotate(-10deg) scale(1.04,.9) } 70% { transform:translateY(-5px) } }
+@keyframes pkDust { 25% {opacity:1} 100% { transform:translate(-26px,-13px) rotate(80deg) scale(.3); opacity:0 } }
+@keyframes pkReveal { 0% {opacity:0; transform:scale(.7)} 60% {opacity:1; transform:scale(1.04)} 100% {transform:scale(1)} }
+@media (prefers-reduced-motion:reduce) { .score-pop,.score-run * {animation:none!important} }
+.score-run.bing-run{color:#346ca2}
+.bing-run .score-fill{background:linear-gradient(90deg,#a5dcff,#478ada)}
+.bing-run .score-track{background:#dceffc}
+.bing-run .score-frames{height:100%;animation-duration:316.667ms;animation-iteration-count:4}
+.bing-run .score-frames img{min-width:100%}

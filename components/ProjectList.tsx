@@ -33,8 +33,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
         <div className="w-20 h-20 opacity-50 mb-4 transition-all duration-500">
           <img src={RABBIT_AVATAR_URL} alt="Nothing found" className="w-full h-full object-contain" />
         </div>
-        <p className="mb-1 font-medium">找不到符合的建案耶...</p>
-        <p className="text-xs text-stone-300">請重新搜尋或選擇其他區域</p>
+        <p className="text-sm">粉粉兔主要收錄新北市和桃園市的建案唷！</p>
       </div>
     );
   }
@@ -49,7 +48,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
         {items.map((item, i) => (
           <span 
             key={i} 
-            className={`flex items-center text-[11px] font-bold border px-2 py-0.5 rounded-md leading-tight ${themeColor === 'pink' ? 'text-pink-500 bg-pink-50 border-pink-100' : themeColor === 'sky' ? 'text-sky-500 bg-sky-50 border-sky-100' : 'text-white bg-night-600 border-night-600'}`}
+            className={`flex items-center text-[11px] font-bold border px-2 py-0.5 rounded-md leading-tight ${themeColor === 'pink' ? 'text-pink-500 bg-pink-50 border-pink-100' : themeColor === 'sky' ? 'text-sky-500 bg-sky-50 border-sky-100' : 'appeal-sage text-white bg-night-600 border-night-600'}`}
           >
             <Sparkles size={10} className="mr-1 shrink-0" fill="currentColor" />
             <TextWithFluentEmojis text={item} emojiSize={12} />
@@ -83,7 +82,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
           <div
             key={project.id}
             onClick={() => onSelect(project.id)}
-            className={getCardClasses(isSelected)}
+            data-card-active={isSelected} className={getCardClasses(isSelected)}
           >
             <div className="flex gap-3">
               
