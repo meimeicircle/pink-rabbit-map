@@ -396,6 +396,18 @@ const App: React.FC = () => {
   const hasAdvancedFilters = !!filters.publicRatioMax || !!filters.totalUnitsMin || !!filters.totalUnitsMax || !!filters.baseAreaMin || !!filters.baseAreaMax || !!filters.managementFeeMax || !!filters.floorHeightMin;
 
   const hasConditions = hasAdvancedFilters || filters.selectedMaterials.length > 0;
+  const activeFilterNames = [
+    filters.region !== initialFilters.region && filters.region,
+    filters.selectedMaterials.length > 0 && '建材',
+    filters.search.trim() && '關鍵字',
+    hasAdvancedFilters && '進階條件',
+  ].filter(Boolean).join('、');
+  const restoreMap = () => {
+    setProjects(allProjects);
+    setFilters({ ...initialFilters });
+    setSelectedId(null);
+    setMobileView('map');
+  };
   const areaPicker = (
     <div className="w-full max-w-sm text-center">
       <p className="text-sm font-bold mb-4">粉粉兔主要收錄新北市和桃園市的建案唷！</p>
@@ -437,6 +449,7 @@ const App: React.FC = () => {
       <div className="flex flex-wrap gap-3 justify-center text-pink-700">
         {hasConditions && <button onClick={() => setFilters(prev => ({ ...initialFilters, search: prev.search, region: prev.region }))}>清除篩選條件</button>}
         {filters.search.trim() && <button onClick={() => setFilters(prev => ({ ...prev, search: '' }))}>清除搜尋</button>}
+        {activeFilterNames && <button onClick={restoreMap}>一鍵清空，恢復全地圖 🐰</button>}
       </div>
     </div>
   );
@@ -766,9 +779,10 @@ const App: React.FC = () => {
 
         <div className={`flex-1 max-md:min-h-0 relative p-0 h-full ${mainContainerClass} ${mobileView === 'map' ? 'flex' : 'hidden md:flex'}`}>
            <div className="w-full h-full md:p-2">
-              {emptyHint && <div className="md:hidden absolute top-24 left-4 right-4 z-[1000]">{emptyHint}</div>}
+              {emptyHint && <div className="md:hidden absolute left-4 right-4 z-[1000]" style={{top:'35%'}}>{emptyHint}</div>}
               {!loading && !isWelcomeOpen && (
                 <RabbitMap detailOpen={!!selectedId && !walking} 
+                  filterNames={activeFilterNames} restoreMap={restoreMap}
                   projects={filteredProjects} 
                   selectedId={selectedId}
                   onSelect={handleProjectSelect}

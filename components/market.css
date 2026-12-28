@@ -1,0 +1,42 @@
+.price-panel{--tag-edge:#E5D8D2;--divider:color-mix(in srgb,var(--tag-edge) 42%,transparent);--tag-light:linear-gradient(170deg,rgb(var(--rim)/.22),transparent 48%,rgb(var(--shade)/.045));--rose:#963456;width:100%;font-variant-numeric:tabular-nums}
+.price-panel .price-front,.price-panel .price-dialog{background:#fffefd;color:#4b403e;border:1px solid #eddfdb;border-radius:24px;font-weight:600}
+.price-panel .price-front{display:block;width:100%;text-align:left;padding:15px 16px 12px;box-shadow:0 3px 0 #85545520,0 7px 14px #67353112;font-size:14px}
+.price-front:not(:disabled):hover{border-color:var(--price)}
+.price-heading,.price-foot,.price-foot b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.price-heading{padding-right:20px;font-size:15px;font-weight:800}
+.price-heading b,.price-x{border-radius:20px;background:var(--tint);color:var(--price);padding:3px 11px}
+.price-heading b{border:1px solid var(--tag-edge);padding:2px 10px}
+.price-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:6px;background:#e5f4ef}
+.price-foot b{color:var(--price)}
+.price-grid,.price-dialog table{border:1px solid var(--tag-edge);box-shadow:var(--pill);background:color-mix(in srgb,var(--tint) 32%,white);color:var(--price)}
+.price-grid{display:grid;grid-template-columns:auto 1fr;margin:11px 0 14px;border-radius:14px;overflow:hidden}
+.price-grid>*{padding:7px 10px;border-bottom:1px solid var(--divider)}
+.price-grid>*:nth-last-child(-n+2){border-bottom:none}
+.price-grid strong{text-align:right;font-size:15px}
+.price-empty{display:block;margin:12px 0}
+.price-foot{justify-content:space-between;font-size:12px;color:#645856}
+.price-foot b{gap:0}
+.price-panel .price-dialog{margin:auto;width:min(560px,96vw);max-width:96vw;max-height:90dvh;padding:0;box-shadow:0 15px 60px #26121438;overflow:auto}
+.price-dialog::backdrop{background:#251c235c;backdrop-filter:blur(3px)}
+.price-dialog .price-x{float:right;padding:9px}
+.price-tabs{display:flex;gap:4px;background:var(--tint);border-radius:16px;padding:4px;margin:16px 0 8px}
+.price-tabs button{flex:1;padding:8px;border-radius:12px;font-size:14px}
+.price-tabs button[aria-pressed=true]{background:white;color:var(--price);box-shadow:0 2px 5px #0001}
+.price-dialog table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border-radius:15px;overflow:hidden;font-size:clamp(12px,3.15vw,15px)}
+.price-dialog :is(th,td){text-align:center;padding:10px 1px;border-bottom:1px solid var(--divider);overflow-wrap:anywhere}
+.price-dialog thead th{color:var(--price);background:var(--tint)}
+.price-dialog tr>:first-child{width:22%}
+.price-grid>span,.price-dialog tr>:first-child{background:var(--tag-light) var(--tint);border-right:1px solid var(--divider)}
+.price-average,.price-dialog tr:nth-child(3) td{color:var(--rose);font-weight:800}
+.price-dialog small{display:block}
+.price-help{font-size:12px;line-height:1.7;margin-top:12px;color:#645856}
+.pk-room-picker{display:grid;grid-template-columns:auto repeat(3,1fr);gap:9px;align-items:center;width:min(94%,580px);margin:14px auto 8px;padding:10px 14px;border:1px solid #e7dacf;background:#faf6f1;border-radius:20px;box-shadow:0 3px 0 #e8ddd6,0 5px 12px #54322413}
+.pk-room-picker strong{text-align:center;color:#503e37;font-size:16px;padding:0 6px}
+.pk-room-picker button{font-size:17px;font-weight:800;min-height:44px;border-radius:14px;border:1px solid #dfd0c7;background:white;color:#594741;box-shadow:0 3px 0 #e1d5cc,inset 0 2px 2px #fff5}
+.pk-room-picker button:hover{border-color:var(--room-color)}
+.pk-room-picker button[aria-pressed=true]{background:var(--room-color);border-color:var(--room-color);color:white;box-shadow:0 3px 0 color-mix(in srgb,var(--room-color),black 23%),inset 0 2px 3px #fff4}
+@media(max-width:640px){.pk-room-picker{grid-template-columns:repeat(3,1fr);padding:9px;gap:7px}.pk-room-picker strong{grid-column:1/-1}}
+
+.office-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 6px;color:var(--price);background:var(--tint);border:1px solid var(--tag-edge);border-radius:14px;box-shadow:var(--pill);padding:8px 10px;margin:0 0 14px}
+.office-summary strong{text-align:right;font-size:15px}
+.office-summary small{grid-column:1/-1;font-size:12px}

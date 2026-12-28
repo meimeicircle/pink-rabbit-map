@@ -1,3 +1,4 @@
+import { RecentMarket } from './Market';
 import {nearby} from '../utils/stationText';
 import { splitAppealTags } from '../utils/appealTags';
 
@@ -308,6 +309,7 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
 
                    <div className={`flex flex-wrap items-center gap-3 text-sm md:text-base font-medium ${themeColor === 'dark' ? 'text-night-300' : 'text-[#7A6E6A]'}`}>
                       <div className="flex items-center gap-1"><MapPin size={16} /> {project.region}</div>
+                      <div className="w-full md:hidden"><RecentMarket name={project.name} theme={themeColor} detail /></div>
                       <section className={`w-full min-w-0 rounded-2xl p-4 border shadow-inner ${themeColor==='dark'?'bg-night-700 border-night-700 text-night-200':'bg-stone-50 border-stone-100 text-stone-700'}`}>
  <div className="flex items-center gap-2 pb-2"><img src={penguin?"/bing-guide.png":themeColor==="dark"?"/sun-guide.png":"/guide.png"} alt={mascot} width="40" height="40"/><div><strong className="text-sm">生活機能</strong><span className={`text-xs ${labelColor}`}> ・不計入跑分</span><div className={`text-xs ${labelColor}`}>收錄地點中最近的直線距離</div></div></div>
  {nearby(project).map(r=><div key={r.key} className="flex items-center gap-2 border-t border-dashed border-stone-200/50 py-2">
@@ -360,6 +362,7 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
 
              {/* RIGHT SIDE */}
              <div className="flex-1 shrink-0 flex flex-col gap-4 min-w-0">
+                <div className="hidden md:block"><RecentMarket name={project.name} theme={themeColor} detail /></div>
                 <div className={`rounded-3xl p-4 border shadow-sm ${drawerBgMain}`}>
                     <div className={`flex items-center gap-2 text-sm font-bold mb-3 ${drawerTextMain}`}>
                         <div className="p-1 bg-yellow-100 rounded text-yellow-600"><Zap size={14} fill="currentColor"/></div>

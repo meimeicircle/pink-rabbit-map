@@ -4,7 +4,12 @@
 .v2pin img{width:100%;height:100%;filter:drop-shadow(0 3px 2px #5836273b);transition:transform .2s;transform-origin:bottom}
 .v2pin:not(.chosen):hover img{transform:scale(1.07)}
 .v2pin span{position:absolute;bottom:96%;left:50%;transform:translateX(-50%);white-space:nowrap;border:2px solid white;background:#fffdfa;color:var(--tone);padding:2px 7px;border-radius:20px;box-shadow:0 2px 5px #49262333}
-.v2pin.chosen span{color:white;background:var(--tone);padding:5px 12px;font-size:16px}
+.v2pin span{visibility:hidden;pointer-events:none;color:white;background:#df4972;padding:5px 12px;font-size:16px}
+.v2pin.chosen span{visibility:visible;background:var(--tone)}
+@media (hover:hover) and (pointer:fine){
+  .v2pin:hover{z-index:3000!important}
+  .v2pin:hover span{visibility:visible;bottom:102%}
+}
 .v2pin:after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--tone);border:2px solid white;box-shadow:0 1px 4px #0003}
 .fenwalk{position:absolute;top:0;left:0;z-index:610;pointer-events:none;width:180px;height:98px}
 .fenwalk svg{opacity:0}.fenwalk.go svg{opacity:1}

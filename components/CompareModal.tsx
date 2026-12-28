@@ -1,3 +1,4 @@
+import { marketEnd, roomPrice, hasDecor, priceNote } from './Market';
 import {nearby,categories} from '../utils/stationText';
 import { splitAppealTags } from '../utils/appealTags';
 
@@ -36,7 +37,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
   const captureRef = useRef<HTMLDivElement>(null);
   const [isCapturing, setIsCapturing] = useState(false);
   
-  // Row Visibility States
+  const [room, setRoom] = useState(2);
   const [showR2, setShowR2] = useState(false);
   const [showR3, setShowR3] = useState(false);
   
@@ -53,7 +54,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
 
   // Share one export between the preview and the download, including in-flight work.
   const snapshot = React.useMemo<{job?: Promise<Blob>}>(() => ({}),
-    [isOpen, projects, themeColor, showR2, showR3, userInputs]);
+    [isOpen, projects, themeColor, room, showR2, showR3, userInputs]);
   const active = useRef(snapshot);
   React.useLayoutEffect(() => {
     active.current = snapshot;
@@ -192,6 +193,10 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
   };
 
   const allRows = [
+    {id:'sales-count', label:room+'房成交筆數', icon:<Coins size={16}/>, render:(p:EstateProject)=>roomPrice(p.name,room,'count')},
+    {id:'unit-price', label:room+'房一般均價（萬/坪）', icon:<Coins size={16}/>, render:(p:EstateProject)=>roomPrice(p.name,room,'unit')},
+    {id:'total-price', label:room+'房一般總價（萬）', icon:<Calculator size={16}/>, render:(p:EstateProject)=>roomPrice(p.name,room,'total')},
+    ...(projects.some(p=>hasDecor(p.name,room)) ? [{id:'decor-price',label:room+'房含裝潢均價（萬/坪）',icon:<Coins size={16}/>,render:(p:EstateProject)=>roomPrice(p.name,room,'decor')}] : []),
     { id: 'r2', isCalculator: true, label: '2房試算', icon: <Calculator size={16} />, render: (p: EstateProject) => renderCalculatorCell(p, 'r2') },
     { id: 'r3', isCalculator: true, label: '3房試算', icon: <Calculator size={16} />, render: (p: EstateProject) => renderCalculatorCell(p, 'r3') },
     { id: 'base', label: '基地', icon: <Ruler size={16} />, render: (p: EstateProject) => <span className={`font-bold ${textMain}`}>{p.baseArea ? `${p.baseArea}坪` : '-'}</span> },
@@ -494,7 +499,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
       window.setTimeout(() => URL.revokeObjectURL(image), 60000);
       const link = document.createElement('a');
       link.href = image;
-      link.download = `粉粉兔PK結果-${new Date().toISOString().slice(0,10)}.png`;
+      link.download = `粉粉兔PK結果-${room}房-${new Date().toISOString().slice(0,10)}.png`;
       link.click();
 
     } catch (error) { 
@@ -511,6 +516,12 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
     <div className="phone-pk fixed inset-0 z-[3000] flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div className={`${modalBg} rounded-[2rem] w-full max-w-5xl shadow-2xl border-8 ${borderColor} flex flex-col max-h-[90vh] overflow-hidden`}>
         <div className={`flex-1 overflow-y-auto rabbit-scroll ${modalBg} relative`}>
+          <div role="group" aria-label="選擇實價比較房型" className="pk-room-picker" style={{'--room-color':themeColor==='sky'?'#32689c':themeColor==='dark'?'#365e50':'#b73466'} as React.CSSProperties}>
+            <strong>🏠 選擇房型，比較實價</strong>
+            {[1,2,3].map(r=><button key={r} disabled={isCapturing} aria-pressed={room===r}
+              onClick={()=>{setRoom(r);setShowR2(false);setShowR3(false)}}
+              >{room===r && <span aria-hidden="true">✓ </span>}{r} 房</button>)}
+          </div>
           <div ref={captureRef} className={`rabbit-capture-target ${modalBg}`}>
             <div className="rabbit-pk-header w-full overflow-hidden border-b border-transparent bg-transparent">
               <img
@@ -518,6 +529,10 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
                 alt="粉粉兔PK｜@threads_看房粉粉兔"
                 className="block h-auto w-full mx-auto" style={{ marginTop: '-5%', marginBottom: '-5%' }}
               />
+            </div>
+            <div className={`text-center px-3 pt-2 ${textMain}`}>
+              <strong>{room} 房實價 PK</strong>
+              <div className="text-xs my-1">2020/01/01 ～ {marketEnd} ・ 單價扣車位，總價含所購車位<br/>{priceNote}</div>
             </div>
             <div className="capture-table-shell overflow-x-auto rabbit-scroll">
               <div className="inline-block min-w-full align-middle p-2 md:p-4">
@@ -580,20 +595,20 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
         <button onClick={onClose} className={`absolute top-4 right-4 z-50 p-2 bg-white/50 hover:bg-white text-stone-400 hover:text-stone-600 rounded-full transition-colors shadow-sm`}><X size={24} /></button>
         <div className={`p-4 ${footerBg} border-t flex flex-col md:flex-row items-center gap-3 shrink-0 z-40`}>
            <div className="flex flex-wrap items-center gap-4 mb-2 md:mb-0 mr-auto pl-1">
-             <button 
+             {room===2 && <button 
                 onClick={() => setShowR2(!showR2)}
                 className={`flex items-center gap-2 text-sm font-bold transition-colors ${showR2 ? 'text-pink-600' : 'text-stone-400'}`}
              >
                 {showR2 ? <CheckSquare size={20} className="text-pink-500" /> : <Square size={20} />}
                 <span>顯示2房試算</span>
-             </button>
-             <button 
+             </button>}
+             {room===3 && <button 
                 onClick={() => setShowR3(!showR3)}
                 className={`flex items-center gap-2 text-sm font-bold transition-colors ${showR3 ? 'text-pink-600' : 'text-stone-400'}`}
              >
                 {showR3 ? <CheckSquare size={20} className="text-pink-500" /> : <Square size={20} />}
                 <span>顯示3房試算</span>
-             </button>
+             </button>}
            </div>
            
            <button onClick={onOpenAsk} className={`flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl ${modalBg} border-2 ${askBtnClass} text-xs md:text-sm font-bold transition-colors shadow-sm w-full md:w-auto active:scale-95`}>

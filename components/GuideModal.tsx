@@ -92,12 +92,14 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
       )
     },
     {
-      title: "關於價格資訊",
+      title: "粉粉兔怎麼看房價？",
       icon: <CircleDollarSign size={20} />,
       color: `${commonCardStyle} text-yellow-600`,
       content: (
         <div className={`text-xs mt-2 leading-relaxed text-stone-600`}>
-          <span className={`font-bold text-stone-700`}>本系統無提供價格資訊</span>：房價隨時浮動，建議查詢最新實價登錄較具參考意義。
+          <p>粉粉兔認為<strong>近半年成交均價</strong>較具參考價值🐰</p>
+          <p className="mt-2">點開<strong>價格小卡</strong>即可查看全部成交價及各房型成交資訊，PK時也能依房型比較喔！</p>
+          <p className="mt-2">地圖僅收錄<strong>預售屋成交價</strong>，新成屋請另至內政部實價登錄查詢🐰。</p>
         </div>
       )
     },

@@ -23,6 +23,8 @@ L.Icon.Default.mergeOptions({
 
 interface RabbitMapProps {
   detailOpen: boolean;
+  filterNames: string;
+  restoreMap: () => void;
   projects: EstateProject[];
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -114,7 +116,30 @@ function StationLayer(){
           </Marker>
         ))}</>;
 }
+function WatchViewport({projects, report}: {projects: EstateProject[], report: (empty:boolean)=>void}) {
+  const map = useMap();
+  useEffect(() => {
+    let timer: number;
+    const check = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const bounds = map.getBounds();
+        report(!projects.some(p => bounds.contains([p.lat, p.lng])));
+      }, 300);
+    };
+    check();
+    map.on('moveend resize', check);
+    return () => {
+      map.off('moveend resize', check);
+      window.clearTimeout(timer);
+      report(false);
+    };
+  }, [map, projects, report]);
+  return null;
+}
+
 const RabbitMap: React.FC<RabbitMapProps> = ({ 
+  filterNames, restoreMap,
   projects, 
   selectedId, 
   onSelect, 
@@ -128,6 +153,9 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
   
   const defaultCenter: [number, number] = [25.045, 121.45]; 
   const selectedProject = projects.find(p => p.id === selectedId);
+  const [emptyView, setEmptyView] = React.useState(false);
+  const watch = !!filterNames && projects.length > 0 && !selectedId;
+  const accent = themeColor === 'pink' ? '#ae315b' : themeColor === 'sky' ? '#285e99' : '#38564a';
 
   return (
     <div className={`h-full w-full rounded-3xl overflow-hidden shadow-inner border-4 ${themeColor === 'pink' ? 'border-white' : themeColor === 'sky' ? 'border-sky-50' : 'border-night-800 bg-night-800'} ${detailOpen ? "map-with-detail" : "z-0"} relative`}>
@@ -141,6 +169,7 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
           updateWhenZooming updateWhenIdle={false}
         />
         <Places projects={projects} selected={selectedProject} station={showMRT} toggleStation={onToggleStation}/><Walker theme={themeColor} project={selectedProject} onArrival={onArrival}/><StableWheelZoom /><MapResizer layoutTrigger={mobileView} />
+        {watch && <WatchViewport projects={projects} report={setEmptyView}/>}
         <AutoFitBounds projects={projects} />
         <MapController selectedProject={selectedProject} mobileView={mobileView} />
         {showMRT && <StationLayer/>}
@@ -162,6 +191,13 @@ const RabbitMap: React.FC<RabbitMapProps> = ({
         }}</ProjectMarkers>
         </Pane>
       </MapContainer>
+      {watch && emptyView && (
+        <div role="status" style={{position:'absolute',bottom:32,left:'50%',transform:'translateX(-50%)',zIndex:1000,width:'min(290px, 83%)',background:'#fffdf9',color:'#483d39',textAlign:'center',fontWeight:700,fontSize:14,borderRadius:20,padding:'12px 14px',boxShadow:'0 4px 18px #49332d30'}}>
+          這裡沒有符合條件的建案 🐰
+          <div style={{fontSize:13,color:accent,margin:'3px 0 9px'}}>目前篩選了{filterNames}</div>
+          <button type="button" onClick={restoreMap} style={{background:accent,color:'white',borderRadius:14,width:'100%',minHeight:42}}>一鍵清空，恢復全地圖</button>
+        </div>
+      )}
       
       {/* Dark Mode Overlay Tint - REMOVED for clarity based on user feedback */}
     </div>

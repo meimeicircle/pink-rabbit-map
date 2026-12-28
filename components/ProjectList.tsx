@@ -1,3 +1,4 @@
+import { RecentMarket } from './Market';
 import { splitAppealTags } from '../utils/appealTags';
 
 import React from 'react';
@@ -91,9 +92,10 @@ const ProjectList: React.FC<ProjectListProps> = ({
               <div className="flex-1 min-w-0 flex flex-col gap-2">
                 
                 {/* Header: Name & Region */}
-                <div>
+                <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:5}}>
+                <div style={{minWidth:0}}>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <h3 className={`text-xl font-black leading-tight truncate ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-800'}`}>
+                    <h3 style={{overflowWrap:'anywhere'}} className={`text-xl font-black leading-tight ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-800'}`}>
                       <TextWithFluentEmojis text={project.name} emojiSize={20} />
                     </h3>
                     {project.submitter && (
@@ -111,6 +113,8 @@ const ProjectList: React.FC<ProjectListProps> = ({
                   </div>
                 </div>
 
+                <RecentMarket name={project.name} theme={themeColor} />
+                </div>
                 {/* Stats Box */}
                 <div className={`rounded-2xl p-3 grid grid-cols-2 gap-y-2 gap-x-2 border ${themeColor === 'dark' ? 'bg-night-700 border-night-600' : 'bg-stone-50 border-stone-100'}`}>
                    {/* 坪數 */}
