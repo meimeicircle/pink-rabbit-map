@@ -116,26 +116,26 @@ const ProjectList: React.FC<ProjectListProps> = ({
                 <RecentMarket name={project.name} theme={themeColor} />
                 </div>
                 {/* Stats Box */}
-                <div className={`rounded-2xl p-3 grid grid-cols-2 gap-y-2 gap-x-2 border ${themeColor === 'dark' ? 'bg-night-700 border-night-600' : 'bg-stone-50 border-stone-100'}`}>
+                <div className={`project-stats rounded-2xl p-3 grid grid-cols-2 gap-y-2 gap-x-2 border ${themeColor === 'dark' ? 'bg-night-700 border-night-600' : 'bg-stone-50 border-stone-100'}`}>
                    {/* 坪數 */}
                    <div className="flex items-center gap-1.5 min-w-0">
                       <FluentEmoji emoji="🏠" size={16} />
-                      <span className={`text-xs font-bold truncate ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.mainSquareFootage || '-'}</span>
+                      <span className={`text-xs font-bold ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.mainSquareFootage || '-'}</span>
                    </div>
                    {/* 戶數 */}
                    <div className="flex items-center gap-1.5 min-w-0">
                       <FluentEmoji emoji="👥" size={16} />
-                      <span className={`text-xs font-bold truncate ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.totalUnits ? `${project.totalUnits}戶` : '-'}</span>
+                      <span className={`text-xs font-bold ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.totalUnits ? `${project.totalUnits}戶` : '-'}</span>
                    </div>
                    {/* 基地 */}
                    <div className="flex items-center gap-1.5 min-w-0">
                       <FluentEmoji emoji="📐" size={16} />
-                      <span className={`text-xs font-bold truncate ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.baseArea ? `${project.baseArea}坪` : '-'}</span>
+                      <span className={`text-xs font-bold ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.baseArea ? `${project.baseArea}坪` : '-'}</span>
                    </div>
                    {/* 公設 */}
                    <div className="flex items-center gap-1.5 min-w-0">
                       <FluentEmoji emoji="🌳" size={16} />
-                      <span className={`text-xs font-bold truncate ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.publicRatio ? `公設 ${project.publicRatio}` : '-'}</span>
+                      <span className={`text-xs font-bold ${themeColor === 'dark' ? 'text-night-200' : 'text-stone-600'}`}>{project.publicRatio ? `公設 ${project.publicRatio}` : '-'}</span>
                    </div>
                 </div>
 

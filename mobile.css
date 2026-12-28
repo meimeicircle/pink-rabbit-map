@@ -69,3 +69,10 @@
   .phone-pk > button {right:7px;padding:5px}
   .phone-pk > button svg {width:19px;height:19px}
 }
+
+[data-card-active] .project-stats {container-type:inline-size;padding:10px 7px;column-gap:4px}
+.project-stats > div > span {min-width:0;overflow-wrap:anywhere;white-space:normal}
+@container (max-width: 205px) {
+  .project-stats > div {flex-direction:column;gap:3px;text-align:center}
+  .project-stats > div > span {text-wrap:balance;word-break:keep-all}
+}

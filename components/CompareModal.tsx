@@ -532,7 +532,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
             </div>
             <div className={`text-center px-3 pt-2 ${textMain}`}>
               <strong>{room} 房實價 PK</strong>
-              <div className="text-xs my-1">2020/01/01 ～ {marketEnd} ・ 單價扣車位，總價含所購車位<br/>{priceNote}</div>
+              <div className="text-xs my-1">2020/01/01 ～ {marketEnd}</div>
             </div>
             <div className="capture-table-shell overflow-x-auto rabbit-scroll">
               <div className="inline-block min-w-full align-middle p-2 md:p-4">
@@ -572,6 +572,7 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
               </table>
               </div>
             </div>
+            <p className="text-center px-3 py-2 text-xs leading-relaxed">單價扣車位，總價含所購車位。{priceNote}</p>
             <p className="text-center px-3 py-2 text-xs leading-relaxed">生活機能為收錄地點中最近的直線距離，不計入跑分。學校位置不代表學區。超市、學校資料 © OpenStreetMap contributors</p>
             <div className="capture-footer-zone px-2 pb-2 md:px-4 md:pb-4">
               <div className="rabbit-review-banner mx-auto mt-4 flex max-w-2xl items-center justify-center gap-3 rounded-xl border border-pink-100 bg-pink-50/70 px-4 py-2.5 text-center shadow-sm">
