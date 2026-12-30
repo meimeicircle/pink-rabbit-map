@@ -42,3 +42,6 @@
 .office-summary small{grid-column:1/-1;font-size:12px}
 
 @media(max-width:550px){.price-dialog table:has(th:nth-child(5)) .market-range{display:inline-block;max-width:6ch;overflow-wrap:normal}}
+.analysis-actions {display:flex;gap:8px;margin:12px 0;font-size:clamp(13px,3.6vw,15px)}
+.analysis-actions :is(button,a){flex:auto;padding:12px 4px;text-align:center;border-radius:15px;color:#933056;background:#ffe8ef;font-weight:800;box-shadow:0 3px 0 #f2cedb;cursor:pointer}
+.analysis-actions a{color:white;background:#ab325c}

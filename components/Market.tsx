@@ -1,10 +1,11 @@
+import {drawAnalysis} from './MarketAnalysis'
 import {ChevronRight, X} from 'lucide-react'
 import './market.css'
 import React from 'react'
 import market from './market.json'
 
-type Room = {priced:number;decor:{count:number;avg:number|null};count:number;unit:number[];total:number[];avg:number|null}
-type Item = Room & {office?:Room;officeHistory?:Room;history:Room[];half:Room[]}
+export type Room = {priced:number;decor:{count:number;avg:number|null};count:number;unit:number[];total:number[];avg:number|null}
+export type Item = Room & {office?:Room;officeHistory?:Room;history:Room[];half:Room[]}
 const lookup = (name:string): Item|undefined =>
   Object.prototype.hasOwnProperty.call(market.data,name) ? (market.data as Record<string,Item>)[name] : undefined
 export const marketEnd = market.end.replace(/-/g, '/')
@@ -39,6 +40,17 @@ const avgPrice=(v:number|null)=>v==null?'—':v.toFixed(1)
 function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:string}){
   const box=React.useRef<HTMLDialogElement>(null)
   const [recent,setRecent]=React.useState(false)
+  const [chart,setChart]=React.useState('')
+  const [busy,setBusy]=React.useState(false)
+  async function preview(){
+    if(!m) return
+    setBusy(true)
+    try {
+      setChart(await drawAnalysis(name,m,marketEnd,avgPrice))
+    } catch {
+      window.alert('圖卡製作失敗，請確認網路後再試一次。')
+    } finally { setBusy(false) }
+  }
   const homes=recent?m?.half:m?.history
   const office=recent?m?.office:m?.officeHistory
   const rows=homes && office ? [...homes,office] : homes
@@ -46,7 +58,7 @@ function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:str
   const dates=(recent?market.start.replace(/-/g,'/'):'2020/01/01')+' ～ '+marketEnd
   return <div className="price-panel" style={{'--price':ink,'--tint':paper} as React.CSSProperties}>
     <button type="button" aria-label="近半年實價" aria-haspopup="dialog" disabled={!canOpen}
-      onClick={()=>{setRecent(false);box.current?.showModal()}} className="price-front">
+      onClick={()=>{setChart('');setRecent(false);box.current?.showModal()}} className="price-front">
       <span className="price-heading"><span className="price-icon" aria-hidden="true">📊</span>近半年{m?.officeHistory && "住宅"}成交
         {m && <b className="raised-label">{m.count} 筆</b>}
       </span>
@@ -67,6 +79,17 @@ function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:str
         <button type="button" aria-label="關閉房型明細" className="price-x" onClick={()=>box.current?.close()}><X size={20}/></button>
         <div style={{fontWeight:800,fontSize:20,paddingRight:40}}>{name}</div>
         <div style={{color:ink,fontSize:14}}>預售屋房型成交明細</div>
+        {chart ? <>
+          <div className="analysis-actions">
+            <button type="button" onClick={()=>setChart('')}>回房型明細</button>
+            <a href={chart} download={name+'-成交分析-'+market.end+'.png'}>下載分析圖卡 PNG</a>
+          </div>
+          <img src={chart} alt={name+' 各房型全部成交與近半年量價對照'} style={{width:'100%',borderRadius:14}}/>
+          <p className="price-help">也可以長按圖片儲存到手機。</p>
+        </> : <>
+        <div className="analysis-actions">
+          <button type="button" disabled={busy} onClick={preview}>{busy?'製作中…':'📊 成交分析圖卡｜全部 vs 近半年'}</button>
+        </div>
         <div className="price-tabs">{['全部成交','近半年'].map((label,i)=><button type="button" key={i} aria-pressed={recent===!!i} onClick={()=>setRecent(!!i)}>{label}</button>)}</div>
         <p style={{fontSize:13,marginBottom:12}}>{dates}</p>
         <table aria-label="各房型實價"><thead><tr><th>房型</th>{[1,2,3].map(r=><th key={r}>{r} 房</th>)}{office&&<th>事務所</th>}</tr></thead>
@@ -74,7 +97,7 @@ function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:str
         {rows?.map((r,j)=><td key={j}>{[r.count+' 筆',spanPrice(r.unit,true),avgPrice(r.avg),<span className="market-range">{spanPrice(r.total).split('～').map((v,k)=><React.Fragment key={k}>{k>0&&<>～<wbr/></>}<span style={{whiteSpace:'nowrap'}}>{v}</span></React.Fragment>)}</span>][i]}</td>)}</tr>)}
         {rows?.some(r=>r.decor.count>0)&&<tr><th scope="row">含裝潢均價<small>萬/坪</small></th>{rows.map((r,j)=><td key={j}>{decorPrice(r)}</td>)}</tr>}
         </tbody></table>
-        <p className="price-help">{office&&<>事務所依實登用途及格局判定，與住宅分開統計。<br/></>}{priceNote}<br/>單價扣除車位，總價含所購車位。單價範圍省略小數，均價保留一位。<br/>「—」表示沒有符合條件的價格資料。</p>
+        <p className="price-help">{office&&<>事務所依實登用途及格局判定，與住宅分開統計。<br/></>}{priceNote}<br/>單價扣除車位，總價含所購車位。單價範圍省略小數，均價保留一位。<br/>「—」表示沒有符合條件的價格資料。</p></>}
       </div>
     </dialog>
   </div>
