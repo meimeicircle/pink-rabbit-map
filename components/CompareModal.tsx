@@ -206,10 +206,10 @@ const CompareModal: React.FC<CompareModalProps> = ({ isOpen, onClose, projects, 
     { id: 'score', label: '跑分', icon: <ArrowRightLeft size={16} />, render: (p: EstateProject) => (
         <div className="flex items-center gap-2 flex-wrap">
            <div className="flex items-center gap-1">
-             <span className={`text-2xl font-black ${p.score === maxScore && p.score && p.score > 0 ? highlightText : textMuted}`}>{p.score || '-'}</span>
-             <span className={`text-xs ${textMuted} font-bold mt-1`}>分</span>
+             <span className={`${p.annualSales?'text-sm':'text-2xl'} font-black ${p.score === maxScore && p.score && p.score > 0 ? highlightText : textMuted}`}>{p.annualSales ? '還沒看XD' : p.score || '-'}</span>
+             {!p.annualSales && <span className={`text-xs ${textMuted} font-bold mt-1`}>分</span>}
            </div>
-           {p.score === maxScore && p.score && p.score > 0 && (
+           {projects.filter(x=>x.score).length>1 && p.score === maxScore && p.score && p.score > 0 && (
              <span className="rabbit-pick-badge inline-flex items-center gap-1 rounded-full border border-pink-200 bg-pink-50 px-2 py-1 text-[10px] font-black text-pink-600">
                <Crown size={14} className="text-yellow-400 fill-yellow-400" />
                評分NO.1

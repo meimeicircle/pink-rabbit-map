@@ -10,7 +10,7 @@ export function house(p:EstateProject, active:boolean){
  const size=active?56:52;
  const label=L.DomUtil.create('span');
  label.textContent=p.name;
- return L.divIcon({className:'v2pin '+type+(active?' chosen':''),iconSize:[size,size],iconAnchor:[size/2,size],html:label.outerHTML+'<img alt="" src="/'+type+'.svg"/>'});
+ return L.divIcon({className:'v2pin '+(p.annualSales?'unvisited':type)+(active?' chosen':''),iconSize:[size,size],iconAnchor:[size/2,size],html:label.outerHTML+'<img alt="" src="/'+type+'.svg"/>'});
 }
 export function Walker({project:p,onArrival,theme}:{theme:ThemeColor;project?:EstateProject;onArrival?:(id:string)=>void}){
  const map=useMap();

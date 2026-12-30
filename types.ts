@@ -18,6 +18,8 @@ export interface EstateProject {
   priceInfo: string; // 價格資訊 (顯示用)
   
   // New Enhanced Fields for Drawer View
+  annualSales?: number; // 未實訪的年度熱銷補充案
+  source?: string;
   score?: number; // 新增：粉粉兔跑分 (0-100)
   priceRange?: string; // 總價範圍 (e.g. 4,402~16,404萬)
   unitPrice?: string; // 單價範圍 (e.g. 127.4~160.6萬)
@@ -79,6 +81,7 @@ export interface EstateProject {
 }
 
 export interface FilterState {
+  visit: 'all' | 'visited' | 'pending';
   region: string;
   search: string;
   selectedMaterials: string[]; 

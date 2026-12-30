@@ -6,6 +6,8 @@ import './mobile.css';
 import './depth.css';
 import { Search, Filter, X, Map as MapIcon, List as ListIcon, FileText, TrainFront, BookOpen, ChevronDown, ChevronUp, Tag, Trash2, MapPin, Check, ArrowLeft, ArrowRight, Palette, SlidersHorizontal, Plus, CheckSquare, MessageCircle, BarChart3 } from 'lucide-react';
 import { EstateProject, FilterState, RabbitVerdict } from './types';
+import unvisited from './components/unvisited.json';
+import { marketEnd } from './components/Market';
 import { fetchProjects } from './services/sheetService';
 import RabbitMap from './components/RabbitMap';
 import ProjectList from './components/ProjectList';
@@ -40,6 +42,7 @@ function areaFor(p: EstateProject) {
   return '其他縣市';
 }
 const initialFilters: FilterState = {
+    visit:'all',
     region: '全部',
     search: '',
     selectedMaterials: [],
@@ -116,7 +119,14 @@ const App: React.FC = () => {
     const init = async () => {
       setLoading(true);
       const data = await fetchProjects();
-      setAllProjects(data);
+      const key = (name:string) => name.normalize('NFKC').toLowerCase().replace(/[\s·．-]/g,'');
+      const existing = new Set(data.map(p=>key(p.name)));
+      const extra: EstateProject[] = unvisited.filter(p=>!existing.has(key(p.name))).map(p=>({
+        ...p, mainSquareFootage: 'mainSquareFootage' in p ? p.mainSquareFootage || '' : '',
+        developer:'', priceInfo:'', verdict:'', reason:'', shortComment:'', showOnMap:true,
+        sellingPoint:marketEnd.slice(0,4)+' 年住宅成交 '+p.annualSales+' 筆'
+      }));
+      setAllProjects([...data,...extra]);
       // Don't set displayed projects yet, wait for welcome screen
       setLoading(false);
     };
@@ -162,9 +172,10 @@ const App: React.FC = () => {
     return match ? parseFloat(match[0]) : 0;
   };
 
-  const { filteredProjects, outsideCount } = useMemo(() => {
+  const { filteredProjects, outsideCount, visitCounts } = useMemo(() => {
     const query = filters.search.trim().toLowerCase();
     let outsideCount = 0;
+    const visitCounts = {all:0, visited:0, pending:0};
     
     const filteredProjects = projects.filter(p => {
       // 1. Region Filter
@@ -243,10 +254,16 @@ const App: React.FC = () => {
       }
 
       const matches = matchesSearch && matchesMaterials && matchesAdvanced;
+      const status = p.annualSales ? 'pending' : 'visited';
+      if (matches && matchesRegion) {
+        visitCounts.all++;
+        visitCounts[status]++;
+      }
+      if (filters.visit !== 'all' && filters.visit !== status) return false;
       if (matches && !matchesRegion) outsideCount++;
       return matchesRegion && matches;
     });
-    return { filteredProjects, outsideCount };
+    return { filteredProjects, outsideCount, visitCounts };
   }, [projects, filters]);
 
   const selectedProject = useMemo(() => 
@@ -395,8 +412,9 @@ const App: React.FC = () => {
   const labelStyle = `text-xs font-bold mb-1 block ${theme === 'dark' ? 'text-night-300' : 'text-stone-400'}`;
   const hasAdvancedFilters = !!filters.publicRatioMax || !!filters.totalUnitsMin || !!filters.totalUnitsMax || !!filters.baseAreaMin || !!filters.baseAreaMax || !!filters.managementFeeMax || !!filters.floorHeightMin;
 
-  const hasConditions = hasAdvancedFilters || filters.selectedMaterials.length > 0;
+  const hasConditions = filters.visit !== 'all' || hasAdvancedFilters || filters.selectedMaterials.length > 0;
   const activeFilterNames = [
+    filters.visit !== 'all' && (filters.visit === 'visited' ? '已實訪' : '還沒看'),
     filters.region !== initialFilters.region && filters.region,
     filters.selectedMaterials.length > 0 && '建材',
     filters.search.trim() && '關鍵字',
@@ -572,6 +590,18 @@ const App: React.FC = () => {
           </div>
 
           <div className="flex-1 overflow-y-auto px-4 md:px-6 rabbit-scroll pb-4 md:pb-0">
+            <fieldset className="visit-filter">
+              <legend>🐰 粉粉兔實訪狀態</legend>
+              <div>
+                {([['all','全部建案'],['visited','已實訪'],['pending','還沒看']] as const).map(([value,label]) =>
+                  <button key={value} type="button" aria-pressed={filters.visit===value}
+                    onClick={()=>{
+                      setFilters(prev=>({...prev,visit:value}));
+                      if(selectedProject && value!=='all' && (value==='pending')!==!!selectedProject.annualSales) setSelectedId(null);
+                    }}>{label} <b>{visitCounts[value]}</b></button>
+                )}
+              </div>
+            </fieldset>
             {phone && <div className="phone-filters">
               <button aria-expanded={isMaterialFilterExpanded} onClick={() => {setIsMaterialFilterExpanded(!isMaterialFilterExpanded); setIsAdvancedFilterExpanded(false)}}>
                 <Tag size={16}/>建材篩選{filters.selectedMaterials.length ? ' (' + filters.selectedMaterials.length + ')' : ''}<ChevronDown size={14}/>

@@ -40,3 +40,5 @@
 .office-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 6px;color:var(--price);background:var(--tint);border:1px solid var(--tag-edge);border-radius:14px;box-shadow:var(--pill);padding:8px 10px;margin:0 0 14px}
 .office-summary strong{text-align:right;font-size:15px}
 .office-summary small{grid-column:1/-1;font-size:12px}
+
+@media(max-width:550px){.price-dialog table:has(th:nth-child(5)) .market-range{display:inline-block;max-width:6ch;overflow-wrap:normal}}

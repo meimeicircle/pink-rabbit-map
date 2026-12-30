@@ -51,6 +51,7 @@ const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, themeColor }) 
             <span className="w-3 h-3 rounded-full bg-gray-400 shadow-sm border border-white"></span>
             <span>跑分：<span className="font-bold text-gray-500">未滿80分</span>，<FluentEmoji emoji="🙈" size={14} /> 還行囉。</span>
           </li>
+          <li>淺灰色半透明小屋是粉粉兔還沒看的建案，點開也能查房價、加入 PK！到列表選「還沒看」就能單獨找出來。</li>
         </ul>
       )
     },

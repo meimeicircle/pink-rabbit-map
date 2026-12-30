@@ -26,6 +26,7 @@ interface ProjectDrawerProps {
 }
 
 import './ScoreRun.css';
+import {marketEnd} from './Market';
 const penguinPoses = Array.from({length:6},(_,n)=>"/score-run/bing-"+n+".png");
 const rabbitPoses = [0,1,2,3,4,5].map(n => '/score-run/' + n + '.png');
 
@@ -280,7 +281,7 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
                 <div>
                    <div className="flex items-center gap-2 mb-2">
                       <span className={`px-3 py-1 rounded-full text-sm font-bold ${style.bg} ${style.color} border ${style.border} flex items-center gap-1`}>
-                         {style.label} {project.verdict === RabbitVerdict.RECOMMEND ? <FluentEmoji emoji="💖" size={16}/> : ''}
+                         {project.annualSales?'實登補充案':style.label} {project.verdict === RabbitVerdict.RECOMMEND ? <FluentEmoji emoji="💖" size={16}/> : ''}
                       </span>
                    </div>
                    <div className="flex flex-wrap items-center gap-3 mb-2 mt-1">
@@ -366,10 +367,15 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
                 <div className={`rounded-3xl p-4 border shadow-sm ${drawerBgMain}`}>
                     <div className={`flex items-center gap-2 text-sm font-bold mb-3 ${drawerTextMain}`}>
                         <div className="p-1 bg-yellow-100 rounded text-yellow-600"><Zap size={14} fill="currentColor"/></div>
-                        <span>建材標籤</span>
+                        <span>{project.annualSales?'年度住宅成交':'建材標籤'}</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                        {project.materialTags ? project.materialTags.split('|').map((t, i) => (
+                        {project.annualSales ? <div className="text-sm leading-relaxed">
+                          <strong>{marketEnd.slice(0,4)}/01/01 ～ {marketEnd} 共 {project.annualSales} 筆</strong>
+                          <p>年度統計含 1～4 房，價格小卡與 PK 比較 1～3 房。</p>
+                          <p>{project.address}</p>
+                          <a href={project.source} target="_blank" rel="noopener noreferrer" className="underline">查看建案資料來源</a>
+                        </div> : project.materialTags ? project.materialTags.split('|').map((t, i) => (
                               <span key={i} className={`relative text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-colors cursor-default ${themeColor === 'dark' ? 'bg-night-700 text-night-200 border-night-700' : 'text-[#5C4B47] bg-[#F5EFEA] border-[#E5D8D2] hover:bg-white'}`}>
                                 <TextWithFluentEmojis text={t.trim()} emojiSize={14} />
                               </span>
@@ -382,7 +388,11 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
                       <h2 className="text-[#5C4B47] font-bold text-base">粉粉兔偽客觀評分器</h2>
                    </div>
                    <div className="p-4 flex-1 flex flex-col items-center justify-center relative z-0">
-                      {analysisStep === 0 && (
+                      {project.annualSales && <div className="text-center text-stone-700">
+                        <div className="text-2xl font-bold mb-2">還沒看XD</div>
+                        粉粉兔還沒去看，暫不評分
+                      </div>}
+                      {!project.annualSales && analysisStep === 0 && (
                          <div className="text-center space-y-4 animate-in fade-in duration-300">
                             <div className={`w-20 h-20 mx-auto flex items-center justify-center rounded-full shadow-sm border-4 ${themeColor === 'pink' ? 'bg-white border-pink-100' : themeColor === 'sky' ? 'bg-white border-sky-100' : 'bg-night-700 border-night-600'} mb-2`}>
                                 <Heart className={`w-10 h-10 ${scorerStyles.heartIcon}`} fill="currentColor" />
@@ -392,7 +402,7 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
                             </button>
                          </div>
                       )}
-                      {analysisStep === 1 && (
+                      {!project.annualSales && analysisStep === 1 && (
                         <div className={penguin?"score-run bing-run":"score-run"} role="status">
                           <div className="score-track" aria-hidden="true">
                             <div className="score-fill" />
@@ -406,7 +416,7 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
                           {mascot}心動衝刺中 ♡
                         </div>
                       )}
-                      {analysisStep === 4 && (
+                      {!project.annualSales && analysisStep === 4 && (
                          <div aria-live="polite" className="w-full h-full flex flex-col justify-between py-1 score-pop">
                             <div className="absolute top-2 left-2 text-yellow-300 animate-bounce-slow"><Sparkles size={20} fill="currentColor" /></div>
                             <div className="absolute top-6 right-4 text-yellow-300 animate-bounce-slow" style={{ animationDelay: '1s' }}><Sparkles size={14} fill="currentColor" /></div>

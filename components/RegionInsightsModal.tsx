@@ -304,14 +304,14 @@ const RegionCard: React.FC<{ insight: RegionInsight; onOpen: () => void; theme: 
       <Metric icon={<Users size={16} />} label="戶數" value={`${formatNumber(insight.avgUnits)}戶`} theme={theme} />
     </div>
 
-    {insight.projects.length > 0 && (
+    {insight.projects.some(p=>!p.annualSales) && (
       <div className={`region-leaders inset-data rounded-2xl border p-3 mb-3 ${theme.softCard}`}>
         <div className={`flex items-center gap-1.5 text-xs font-black mb-2 ${theme.accent}`}>
           <TrendingUp size={14} />
           區域高分案
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {insight.projects.slice(0, 3).map(project => (
+          {insight.projects.filter(p=>!p.annualSales).slice(0, 3).map(project => (
             <span key={project.id} className={`rounded-full border px-2.5 py-1 text-xs font-bold raised-label ${theme.chip}`}>
               {project.name} {project.score ? <b data-rank={project.score >= 90 ? "rose" : project.score >= 80 ? "tea" : "mist"}>{project.score}分</b> : null}
             </span>
@@ -379,7 +379,7 @@ const RegionDetail: React.FC<{
               </div>
 
               <div className="relative z-10 flex h-full min-w-max items-end gap-4 px-2 pt-8 pb-2">
-                {insight.projects.map(project => {
+                {insight.projects.filter(p=>!p.annualSales).map(project => {
                   const score = project.score || 0;
                   const normalizedScore = Math.max(SCORE_BASELINE, Math.min(SCORE_MAX, score));
                   const barHeight = `${Math.max(3, ((normalizedScore - SCORE_BASELINE) / scoreRange) * 100)}%`;
@@ -428,7 +428,7 @@ const RegionDetail: React.FC<{
                   >
                     <TextWithFluentEmojis text={project.name} emojiSize={16} />
                   </button>
-                  <div className={`shrink-0 text-lg font-black ${score >= 90 ? theme.accent : theme.muted}`}>{score || '-'}分</div>
+                  <div className={`shrink-0 text-lg font-black ${score >= 90 ? theme.accent : theme.muted}`}>{project.annualSales?'還沒看XD':(score || '-')+'分'}</div>
                 </div>
                 <ProjectFacts project={project} theme={theme} />
                 <div className="mt-3 flex flex-wrap gap-2">

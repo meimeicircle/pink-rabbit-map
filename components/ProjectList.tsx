@@ -150,10 +150,10 @@ const ProjectList: React.FC<ProjectListProps> = ({
                  {/* Material Tags (Top Right) */}
                  <div>
                     <div className={`flex items-center gap-1 text-[10px] font-bold ${themeColor === 'dark' ? 'text-night-300' : 'text-stone-400'} mb-1.5`}>
-                       <Zap size={10} fill="currentColor"/> 建材標籤
+                       <Zap size={10} fill="currentColor"/> {project.annualSales?'實登補充案':'建材標籤'}
                     </div>
                     <div className="flex flex-col gap-1.5 items-start">
-                      {project.materialTags ? (
+                      {project.annualSales ? <span className="text-xs">待實訪</span> : project.materialTags ? (
                         project.materialTags.split('|').slice(0, 3).map((tag, i) => (
                            <span key={i} className={`relative text-[10px] px-1.5 py-0.5 rounded-md border truncate max-w-full block ${themeColor === 'dark' ? 'bg-night-900 text-white border-night-900' : 'bg-stone-100 text-stone-600 border-stone-200'}`}>
                               <TextWithFluentEmojis text={tag.trim()} emojiSize={12} />
@@ -171,7 +171,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
                  {/* Score (Bottom Right) */}
                  <div className="mt-2 flex justify-end">
                     <div className={`w-14 h-14 rounded-2xl flex flex-col items-center justify-center bg-gradient-to-br border-2 shadow-sm ${themeColor === 'pink' ? 'from-white to-white border-pink-100' : themeColor === 'sky' ? 'from-white to-white border-sky-100' : 'from-night-700 to-night-700 border-night-600'}`}>
-                        {revealed.has(project.id) ? <strong className="text-lg" style={{color:themeColor==='dark'?'#244832':themeColor==='sky'?'#14597c':'#a42c58'}}>{project.score ?? 0}分</strong> : <><span className={`text-2xl font-black leading-none ${themeColor === 'pink' ? 'text-pink-300' : themeColor === 'sky' ? 'text-sky-300' : 'text-night-400'}`}>?</span>
+                        {project.annualSales ? <strong className="text-xs text-center text-teal-800">還沒看<br/>XD</strong> : revealed.has(project.id) ? <strong className="text-lg" style={{color:themeColor==='dark'?'#244832':themeColor==='sky'?'#14597c':'#a42c58'}}>{project.score ?? 0}分</strong> : <><span className={`text-2xl font-black leading-none ${themeColor === 'pink' ? 'text-pink-300' : themeColor === 'sky' ? 'text-sky-300' : 'text-night-400'}`}>?</span>
                         <span className={`text-[9px] font-bold mt-0.5 ${themeColor === 'pink' ? 'text-pink-400' : themeColor === 'sky' ? 'text-sky-400' : 'text-night-300'}`}>
                           點擊揭曉
                         </span></>}

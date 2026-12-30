@@ -4,7 +4,7 @@ import React from 'react'
 import market from './market.json'
 
 type Room = {priced:number;decor:{count:number;avg:number|null};count:number;unit:number[];total:number[];avg:number|null}
-type Item = Room & {office?:{count:number;avg:number};history:Room[];half:Room[]}
+type Item = Room & {office?:Room;officeHistory?:Room;history:Room[];half:Room[]}
 const lookup = (name:string): Item|undefined =>
   Object.prototype.hasOwnProperty.call(market.data,name) ? (market.data as Record<string,Item>)[name] : undefined
 export const marketEnd = market.end.replace(/-/g, '/')
@@ -39,13 +39,15 @@ const avgPrice=(v:number|null)=>v==null?'—':v.toFixed(1)
 function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:string}){
   const box=React.useRef<HTMLDialogElement>(null)
   const [recent,setRecent]=React.useState(false)
-  const rows=recent?m?.half:m?.history
-  const canOpen=m?.history.some(r=>r.count)
+  const homes=recent?m?.half:m?.history
+  const office=recent?m?.office:m?.officeHistory
+  const rows=homes && office ? [...homes,office] : homes
+  const canOpen=!!m?.officeHistory || m?.history.some(r=>r.count)
   const dates=(recent?market.start.replace(/-/g,'/'):'2020/01/01')+' ～ '+marketEnd
   return <div className="price-panel" style={{'--price':ink,'--tint':paper} as React.CSSProperties}>
     <button type="button" aria-label="近半年實價" aria-haspopup="dialog" disabled={!canOpen}
       onClick={()=>{setRecent(false);box.current?.showModal()}} className="price-front">
-      <span className="price-heading"><span className="price-icon" aria-hidden="true">📊</span>近半年成交
+      <span className="price-heading"><span className="price-icon" aria-hidden="true">📊</span>近半年{m?.officeHistory && "住宅"}成交
         {m && <b className="raised-label">{m.count} 筆</b>}
       </span>
       {m?.count ? <span className="price-grid">
@@ -53,8 +55,8 @@ function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:str
         <span>平均單價</span><strong className="price-average">{avgPrice(m.avg)} 萬/坪</strong>
         <span>總價範圍</span><strong>{spanPrice(m.total)} 萬</strong>
         {m.decor.count>0&&<><span>含裝潢均價</span><strong>{avgPrice(m.decor.avg)} 萬/坪（{m.decor.count} 筆）</strong></>}
-      </span> : <span className="price-empty">{m?'近半年無符合條件的成交':'尚無可用行情'}</span>}
-      {m?.office && <span className="office-summary">
+      </span> : <span className="price-empty">{m?'近半年無符合條件的住宅成交':'尚無可用行情'}</span>}
+      {m?.office && m.office.count>0 && <span className="office-summary">
         <span>事務所均價</span><strong>{avgPrice(m.office.avg)} 萬/坪</strong>
         <small>近半年另計 {m.office.count} 筆・依實登用途及格局判定</small>
       </span>}
@@ -67,12 +69,12 @@ function MarketCard({name,m,ink,paper}:{name:string;m?:Item;ink:string;paper:str
         <div style={{color:ink,fontSize:14}}>預售屋房型成交明細</div>
         <div className="price-tabs">{['全部成交','近半年'].map((label,i)=><button type="button" key={i} aria-pressed={recent===!!i} onClick={()=>setRecent(!!i)}>{label}</button>)}</div>
         <p style={{fontSize:13,marginBottom:12}}>{dates}</p>
-        <table aria-label="各房型實價"><thead><tr><th>房型</th>{[1,2,3].map(r=><th key={r}>{r} 房</th>)}</tr></thead>
+        <table aria-label="各房型實價"><thead><tr><th>房型</th>{[1,2,3].map(r=><th key={r}>{r} 房</th>)}{office&&<th>事務所</th>}</tr></thead>
         <tbody>{['成交筆數','一般單價','一般均價','一般總價'].map((label,i)=><tr key={label}><th scope="row">{label}{i>0&&<small>{i===3?'萬':'萬/坪'}</small>}</th>
-        {rows?.map((r,j)=><td key={j}>{[r.count+' 筆',spanPrice(r.unit,true),avgPrice(r.avg),spanPrice(r.total)][i]}</td>)}</tr>)}
+        {rows?.map((r,j)=><td key={j}>{[r.count+' 筆',spanPrice(r.unit,true),avgPrice(r.avg),<span className="market-range">{spanPrice(r.total).split('～').map((v,k)=><React.Fragment key={k}>{k>0&&<>～<wbr/></>}<span style={{whiteSpace:'nowrap'}}>{v}</span></React.Fragment>)}</span>][i]}</td>)}</tr>)}
         {rows?.some(r=>r.decor.count>0)&&<tr><th scope="row">含裝潢均價<small>萬/坪</small></th>{rows.map((r,j)=><td key={j}>{decorPrice(r)}</td>)}</tr>}
         </tbody></table>
-        <p className="price-help">{priceNote}<br/>單價扣除車位，總價含所購車位。單價範圍省略小數，均價保留一位。<br/>「—」表示沒有符合條件的價格資料。</p>
+        <p className="price-help">{office&&<>事務所依實登用途及格局判定，與住宅分開統計。<br/></>}{priceNote}<br/>單價扣除車位，總價含所購車位。單價範圍省略小數，均價保留一位。<br/>「—」表示沒有符合條件的價格資料。</p>
       </div>
     </dialog>
   </div>
