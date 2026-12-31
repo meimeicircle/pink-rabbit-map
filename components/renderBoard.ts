@@ -1,4 +1,9 @@
-type Snapshot={monthly:boolean;partial:boolean;previous:number|null;title:string;heading:string;scopeText:string;date:string;trend:boolean;total:number;end:string;note:string;prices:string
+export function span(a:number,b:number,unit=false){
+    const format=(n:number)=>(unit?Math.floor(n):Math.round(n)).toLocaleString('zh-TW')
+    return [...new Set([format(a),format(b)])].join('～')
+  }
+
+type Snapshot={lines:string[][];title:string;heading:string;scopeText:string;date:string;trend:boolean;total:number;end:string;note:string;prices:string
  rows:{limits:number[];rank:number;name:string;score:string;area:string;count:number;price:string}[]
  bars:{m:string;n:number}[];metrics:string[][]}
 
@@ -52,26 +57,6 @@ export async function renderBoard(s:Snapshot){
   return [canvas.toDataURL('image/png')]
 }
 
-// 同一張圖的角色台詞、表格與統計期間都來自目前的篩選結果。
-function commentary(s:Snapshot){
-  const first=s.rows[0],second=s.rows[1]
-  const ties=s.rows.filter(r=>r.rank===1).length
-  const fen=ties>1?['居然有 '+ties+' 案並列第一！','都成交了 '+first.count+' 筆耶！']
-    :second&&first.count-second.count===1?['第一名賣了 '+first.count+' 筆！','只贏第二名 1 筆耶！']
-    :second?['冠軍成交 '+first.count+' 筆！','比第二名多 '+(first.count-second.count)+' 筆～']
-    :['這次只有一案上榜','成交 '+first.count+' 筆喔！']
-  const total=s.total.toLocaleString('zh-TW')
-  let bing=['這段期間共 '+total+' 筆','來看看誰上榜啦！']
-  if(s.partial)bing=['這個月已有 '+total+' 筆','還沒整月，再等等喔！']
-  else if(s.monthly&&s.previous!=null){
-    const delta=s.total-s.previous
-    bing=['這個月共 '+total+' 筆',delta===0?'跟上個月一樣耶！':'比上個月'+(delta>0?'多 ':'少 ')+Math.abs(delta)+' 筆'+(delta>0?'！':'喔～')]
-  }else if(!s.monthly&&s.total){
-    bing=['這段期間共 '+total+' 筆','冠軍占了 '+(first.count/s.total*100).toFixed(1)+'%！']
-  }
-  return [fen,bing]
-}
-
 function rankingCard(s:Snapshot,fen:HTMLImageElement,bing:HTMLImageElement,page:number,pages:number,perPage:number){
   const rows=s.rows.slice(page*perPage,(page+1)*perPage)
   const canvas=document.createElement('canvas')
@@ -112,7 +97,7 @@ function rankingCard(s:Snapshot,fen:HTMLImageElement,bing:HTMLImageElement,page:
     circle(x,339,21+i%5*3,i%2?'#95cfae':'#70b9a2')
   }
   box(0,340,W,20,0,'#91ccdb')
-  const [left,right]=commentary(s)
+  const [left,right]=s.lines
   function bubble(x:number,lines:string[],accent:string,side:number){
     const tail=x+side*160
     box(x-235,49,470,153,60,accent)
@@ -144,10 +129,7 @@ function rankingCard(s:Snapshot,fen:HTMLImageElement,bing:HTMLImageElement,page:
     box(-34,19,68,6,3,dark);text(String(rank),0,3,32,'#492d24')
     c.restore()
   }
-  function span(a:number,b:number,unit=false){
-    const format=(n:number)=>(unit?Math.floor(n):Math.round(n)).toLocaleString('zh-TW')
-    return [...new Set([format(a),format(b)])].join('～')
-  }
+
   rows.forEach((r,i)=>{
     const y=top+i*h,mid=y+h/2,sz=Math.min(38,h*.57)
     if(i%2)box(38,y,2024,h,10,'#fff5f7')
