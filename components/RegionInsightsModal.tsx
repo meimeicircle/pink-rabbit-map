@@ -1,9 +1,12 @@
+import './salesBoard.css'
 import GuideHeading from './GuideHeading';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Building2, Crown, Layers3, MapPin, Search, Swords, Tags, TrendingUp, Users } from 'lucide-react';
 import { EstateProject } from '../types';
 import type { ThemeColor } from '../App';
 import { TextWithFluentEmojis } from '../utils/fluentEmoji';
+
+const SalesBoard=React.lazy(()=>import('./SalesBoard'))
 
 interface RegionInsightsModalProps {
   isOpen: boolean;
@@ -146,6 +149,7 @@ const RegionInsightsModal: React.FC<RegionInsightsModalProps> = ({
   onRemoveFromCompare,
   themeColor,
 }) => {
+  const [page,setPage]=useState(0)
   const [query, setQuery] = useState('');
   const [activeRegion, setActiveRegion] = useState<string | null>(null);
   const theme = getThemeClasses(themeColor);
@@ -213,10 +217,18 @@ const RegionInsightsModal: React.FC<RegionInsightsModalProps> = ({
 
       <section className={`region-window relative z-10 w-full md:w-[980px] max-w-[calc(100vw-24px)] h-[88dvh] md:h-[82vh] rounded-t-[2rem] md:rounded-[2rem] border-4 shadow-2xl overflow-hidden flex flex-col ${theme.panel}`}>
         <header className={`shrink-0 border-b ${theme.header}`}>
-          <GuideHeading theme={themeColor} kind="region" close={onClose}
-            title={selectedInsight ? selectedInsight.region+' 分數分布' : '粉粉兔區域情報站'}
-            hint={selectedInsight ? '以 70 分為基準看差距，點柱子可以直接開建案。' : '先選區域，再看這區建案的分數柱狀圖。'}/>
-          {!selectedInsight && (
+          <div className={'sb-wrap station '+themeColor}>
+            <img alt="" src={'/board/'+[5,6,7][page]+'.png'}/>
+            <div><h2>{selectedInsight ? selectedInsight.region+' 分數分布' : '粉粉兔區域情報站'}</h2>
+              <p>{selectedInsight?'點柱子看建案': ['這個月，誰抱走成交王？','跟冰冰一起看每月成交量','選個區域，看看粉粉給幾分！'][page]}</p>
+            </div>
+            <img alt="" src={'/board/'+[9,2,1][page]+'.png'}/>
+            <button aria-label="關閉區域情報站" onClick={onClose}>×</button>
+          </div>
+          {!selectedInsight&&<nav className={'sb-wrap sb-tabs '+themeColor} aria-label="情報站分類">
+            {['成交排行榜','成交量趨勢','建案評分'].map((title,i)=><button key={title} aria-pressed={page===i} onClick={()=>setPage(i)}><img alt="" src={'/board/'+[3,2,4][i]+'.png'}/>{title}</button>)}
+          </nav>}
+          {page===2&&!selectedInsight && (
             <div className="guide-stats px-4 md:px-5 pb-4 grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
               <SummaryCard label="區域數" value={overall.regions} theme={theme} />
               <SummaryCard label="建案數" value={overall.projects} theme={theme} />
@@ -226,7 +238,12 @@ const RegionInsightsModal: React.FC<RegionInsightsModalProps> = ({
           )}
         </header>
 
-        {!selectedInsight && (
+        {page!==2&&<div className={'sb-wrap flex-1 overflow-y-auto rabbit-scroll '+themeColor}>
+          <React.Suspense fallback={<p className="p-5">整理成交資料中…</p>}>
+            <SalesBoard trend={page===1} projects={projects} compareList={compareList} open={onSelectProject} add={onAddToCompare} remove={onRemoveFromCompare}/>
+          </React.Suspense>
+        </div>}
+        {page===2&&!selectedInsight && (
           <div className={`shrink-0 p-4 md:px-5 md:py-4 border-b ${themeColor === 'dark' ? 'border-night-700 bg-night-900' : 'border-stone-100 bg-white'}`}>
             <label className={`flex items-center gap-2 rounded-2xl border-2 px-3 py-2 ${themeColor === 'dark' ? 'bg-night-800 border-night-600' : 'bg-stone-50 border-stone-100'}`}>
               <Search size={18} className={theme.accent} />
@@ -240,7 +257,7 @@ const RegionInsightsModal: React.FC<RegionInsightsModalProps> = ({
           </div>
         )}
 
-        <div className={`flex-1 overflow-y-auto rabbit-scroll p-4 md:p-5 ${themeColor === 'dark' ? 'bg-night-900' : 'bg-stone-50/60'}`}>
+        <div hidden={page!==2} className={`flex-1 overflow-y-auto rabbit-scroll p-4 md:p-5 ${themeColor === 'dark' ? 'bg-night-900' : 'bg-stone-50/60'}`}>
           {selectedInsight ? (
             <RegionDetail
               insight={selectedInsight}
