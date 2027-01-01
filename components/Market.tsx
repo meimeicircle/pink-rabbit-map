@@ -8,6 +8,15 @@ export type Room = {priced:number;decor:{count:number;avg:number|null};count:num
 export type Item = Room & {office?:Room;officeHistory?:Room;history:Room[];half:Room[]}
 const lookup = (name:string): Item|undefined =>
   Object.prototype.hasOwnProperty.call(market.data,name) ? (market.data as Record<string,Item>)[name] : undefined
+// 與房型明細的「全部成交」共用資料，不受近半年成交量限制。
+export function matchesMarket(name:string, keyword:string):boolean {
+  const key=keyword.trim()
+  if(!key) return false
+  const item=lookup(name)
+  if(!item) return false
+  return ('事務所'.includes(key) && (item.officeHistory?.count ?? 0)>0)
+    || ('含裝潢'.includes(key) && (item.history.some(room=>room.decor.count>0) || (item.officeHistory?.decor.count ?? 0)>0))
+}
 export const marketEnd = market.end.replace(/-/g, '/')
 export function RecentMarket({name,theme,detail=false}:{name:string;theme:string;detail?:boolean}) {
   const m=lookup(name)

@@ -7,7 +7,7 @@ import './depth.css';
 import { Search, Filter, X, Map as MapIcon, List as ListIcon, FileText, TrainFront, BookOpen, ChevronDown, ChevronUp, Tag, Trash2, MapPin, Check, ArrowLeft, ArrowRight, Palette, SlidersHorizontal, Plus, CheckSquare, MessageCircle, BarChart3 } from 'lucide-react';
 import { EstateProject, FilterState, RabbitVerdict } from './types';
 import unvisited from './components/unvisited.json';
-import { marketEnd } from './components/Market';
+import { marketEnd, matchesMarket } from './components/Market';
 import { fetchProjects } from './services/sheetService';
 import RabbitMap from './components/RabbitMap';
 import ProjectList from './components/ProjectList';
@@ -195,7 +195,7 @@ const App: React.FC = () => {
         p.constructionType,
         p.submitter?.name || '' // Add submitter search
       ].join(' ').toLowerCase();
-      const matchesSearch = contentToSearch.includes(query);
+      const matchesSearch = contentToSearch.includes(query) || matchesMarket(p.name, query);
       
       // 3. Custom Keyword Filter
       const matchesMaterials = filters.selectedMaterials.length === 0 || filters.selectedMaterials.every(selectedTag => {
@@ -203,7 +203,7 @@ const App: React.FC = () => {
         const tagLower = selectedTag.toLowerCase();
         if (selectedTag === 'Panasonic (國際牌)') return projectTags.includes('panasonic') || projectTags.includes('國際牌');
         if (selectedTag === 'Electrolux (伊萊克斯)') return projectTags.includes('electrolux') || projectTags.includes('伊萊克斯');
-        return projectTags.includes(tagLower);
+        return projectTags.includes(tagLower) || matchesMarket(p.name, tagLower);
       });
 
       // 4. Advanced Numeric Filters
