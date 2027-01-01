@@ -59,7 +59,7 @@ const MRT_COLORS = {
   PURPLE: '#8246AF',
   SANYING: '#79BCE8', // 三鶯線淺藍
   TY_GREEN: '#009E60', // 桃園綠線
-  TRA: '#1F3D7A', // 台鐵深藍
+  TRA: '#4A2E1F', // 台鐵咖啡色
   DANHAI: '#CD313A', // 淡海輕軌朱紅
   WANDA: '#9BCE6D', // 萬大中和線淺綠
 };
@@ -67,7 +67,7 @@ const MRT_COLORS = {
 // Major MRT Stations Data
 import verifiedStations from './rail-stations.json';
 export const MRT_STATIONS: MRTStation[] = [
-  ...verifiedStations,
+  ...verifiedStations.map(s => s.lineName === '台鐵' ? {...s, lineColor: MRT_COLORS.TRA} : s),
   { name: 'LG01 中正紀念堂', lat: 25.0328381, lng: 121.517753, lineColor: MRT_COLORS.WANDA, lineName: '萬大中和線' },
   { name: 'LG02 植物園', lat: 25.0307299, lng: 121.5096581, lineColor: MRT_COLORS.WANDA, lineName: '萬大中和線' },
   { name: 'LG03 廈安', lat: 25.0300661, lng: 121.5041807, lineColor: MRT_COLORS.WANDA, lineName: '萬大中和線' },

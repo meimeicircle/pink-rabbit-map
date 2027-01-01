@@ -458,5 +458,21 @@
     "publicRatio": "34%",
     "city": "桃園市",
     "district": "龍潭區"
+  },
+  {
+    "id": "unvisited-桃園區-大河吾疆",
+    "name": "大河吾疆",
+    "address": "桃園市桃園區春日路601號等",
+    "region": "桃園",
+    "annualSales": 46,
+    "lat": 25.00642403,
+    "lng": 121.3117846,
+    "source": "https://newhouse.591.com.tw/141793/detail",
+    "totalUnits": "140",
+    "baseArea": "833.01",
+    "mainSquareFootage": "26~50坪",
+    "publicRatio": "33.81~33.86%",
+    "city": "桃園市",
+    "district": "桃園區"
   }
 ]
